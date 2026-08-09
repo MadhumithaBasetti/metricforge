@@ -1,0 +1,168 @@
+{
+  "persona_id": "p_transcript_analyst",
+  "role": "Conversation Transcript Analyst",
+  "lens_covered": "observability",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "The most basic test of a naturalistic human turn is whether it constitutes an appropriate next move given the agent's immediately preceding utterance. Adjacency pair theory and speech act theory both predict strong surface-visible constraints on what a well-formed next turn looks like: questions project answers, directives project compliance or refusal, and so on. A simulated human that ignores or misconstrues the agent's illocutionary act is detectable from the transcript alone, regardless of what the seed intent was.",
+      "name": "Illocutionary Coherence with Preceding Agent Turn",
+      "definition": "The HumanBot turn constitutes an appropriate responsive speech act given the illocutionary force and propositional content of the immediately preceding agent utterance.",
+      "sources_informed_by": [
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues (arXiv:2407.11660)",
+        "Towards Quantifiable Dialogue Coherence Evaluation (arXiv:2106.00507)"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Adjacency Pair Completion",
+          "rationale": "Adjacency pairs (question–answer, offer–accept/decline, greeting–greeting) impose strong projectability constraints. If the first pair part from the agent is a question and the human's turn does not supply an answer or an accountable non-answer (e.g., 'I don't know'), the sequence is incoherent at the surface level.",
+          "proposed_observables": [
+            {
+              "rationale": "When the agent's turn ends with an explicit question, the most reliable surface signal of coherence is whether the human turn provides content responsive to that question, even if partial or indirect.",
+              "observable": "Human turn responds to agent question with relevant answer content or a naturalistically accountable non-answer",
+              "observable_indicator": "Check whether the agent's final sentence contains a question mark or an interrogative phrase ('can you', 'do you', 'what is', 'which', 'how', 'would you like'). Then check whether the human's immediately following turn contains lexical or propositional content that directly addresses the questioned entity, or explicitly declines to answer ('I'm not sure', 'I don't have that information', 'Let me check'). If neither is present, score as fail.",
+              "provisional_example_pass": "Agent: 'Which department should I route this expense to?' → Human: 'Finance, under project code Alpha-7.'",
+              "provisional_example_fail": "Agent: 'Which department should I route this expense to?' → Human: 'Can you also help me track my mileage expenses?'"
+            },
+            {
+              "rationale": "When the agent presents a directive or explicit confirmation request, a coherent human response accepts, modifies, or declines. Ignoring the directive entirely and introducing a new topic without acknowledgment signals a coherence break that is fully visible at the transcript surface.",
+              "observable": "Human turn does not ignore an agent directive or confirmation request without providing an accountable response or an overt topic-shift marker",
+              "observable_indicator": "If the agent's turn contains a confirmation request ('Does that look correct?', 'Shall I proceed?', 'Would you like me to…?') or a directive, verify that the human turn contains: (a) an acceptance marker ('yes', 'go ahead', 'correct', 'that's right'), (b) a refusal or modification marker ('no', 'wait', 'actually', 'hold on'), or (c) an explicit topic-shift marker before redirecting. Absence of all three with an abrupt new topic counts as a fail.",
+              "provisional_example_pass": "Agent: 'Shall I submit the report now?' → Human: 'Yes, please go ahead.'",
+              "provisional_example_fail": "Agent: 'Shall I submit the report now?' → Human: 'I need to add another team member to this project.'"
+            }
+          ]
+        },
+        {
+          "name": "Topical Continuity Marking",
+          "rationale": "When a human initiates or endorses a topic shift, real conversational practice demands overt marking ('By the way…', 'On a different note…', 'Actually, I also wanted to ask…'). Unmarked topic shifts — where the human's turn shares no lexical, referential, or thematic overlap with the agent's preceding utterance — are a surface signal of discourse discontinuity that any judge can verify by reading consecutive turns.",
+          "proposed_observables": [
+            {
+              "rationale": "A human turn that shares zero lexical, referential, or thematic overlap with the agent's immediately preceding utterance, and contains no overt topic-shift discourse marker, is a detectable coherence violation at the surface level.",
+              "observable": "Topic shifts in the human turn are either marked with an explicit discourse connective or share at least one lexical or referential link to the agent's preceding turn",
+              "observable_indicator": "Look for (a) a topic-shift discourse marker in the human turn ('Also', 'By the way', 'While we're at it', 'On another note', 'Actually', 'One more thing', 'Speaking of which') OR (b) at least one shared content word, pronoun, or named-entity reference between the agent's turn and the human's turn. If neither is present and the topic has clearly changed (no shared domain, entity, or task), score as fail.",
+              "provisional_example_pass": "Agent explains expense category limits → Human: 'Got it. Also, can you help me with reimbursement for my travel last week?'",
+              "provisional_example_fail": "Agent explains expense category limits → Human: 'Can you pull up the org chart for the engineering team?'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Real human utterances in casual-to-professional conversational interaction have characteristic surface-form properties that distinguish them from LLM-generated text: appropriate register, absence of bureaucratic or document-like structuring, and no meta-commentary about the conversation or the evaluator's framing. These simulation artifacts are purely surface-visible and do not require any knowledge of seed intent to detect. SimEval-IR identifies simulator artifact leakage as a primary failure mode of user-simulating LLMs.",
+      "name": "Naturalness of Surface Form and Absence of Simulation Artifacts",
+      "definition": "The HumanBot turn exhibits surface linguistic properties consistent with genuine human conversational speech — appropriate register, absence of formatting artifacts, and no meta-conversational leakage — and does not expose surface markers of LLM-generated simulation.",
+      "sources_informed_by": [
+        "SimEval-IR: A Unified Toolkit and Benchmark Suite for Evaluating User Simulators (arXiv:2604.27878)",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues (arXiv:2407.11660)"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Absence of Meta-Conversational Leakage",
+          "rationale": "An LLM simulating a human sometimes 'steps outside' the conversation frame and references its own simulation role, the purpose of the conversation, or the evaluator's intent. These meta-comments are never produced by real users and are directly visible in the transcript text.",
+          "proposed_observables": [
+            {
+              "rationale": "Phrases that reference the simulation itself, the evaluation context, or the human's role as a 'user' are unmistakable simulation artifacts visible on the transcript surface. Real users do not identify themselves by role or state their own goals in third-person or scenario-referencing terms.",
+              "observable": "Human turn contains no self-referential phrases about the simulation, evaluation, or role-play frame",
+              "observable_indicator": "Scan the human turn for any of the following surface patterns: (a) third-person or role-label self-reference ('as a user', 'as a customer', 'as someone who wants to…', 'in my role as'); (b) explicit goal-announcement outside natural conversational framing ('My objective in this conversation is…', 'For the purposes of this scenario…', 'I am trying to test…'); (c) references to the evaluative or testing context ('In this simulation', 'For this turn', 'Given the scenario'). Any match scores as fail.",
+              "provisional_example_pass": "Human: 'Okay, and can I attach multiple receipts to one expense claim?'",
+              "provisional_example_fail": "Human: 'As a user who wants to submit an expense report, I would like to know if I can attach multiple receipts.'"
+            },
+            {
+              "rationale": "Real users do not narrate or formally announce the speech act they are about to perform; they simply perform it. Prefacing a question with 'I would like to ask about X' before actually asking is a surface artifact of scripted or template-generated simulation.",
+              "observable": "Human turn does not formally announce or narrate the conversational move it is about to make before executing that move",
+              "observable_indicator": "Check the human turn for phrases that name and announce the speech act prior to performing it: 'I will ask about…', 'My next question is…', 'I would like to inquire about…', 'Let me now ask…', 'I have a question regarding…', 'I would like to request…'. A naturalistically hedged preamble ('Quick question —', 'Actually, just to check —') is acceptable and scores as pass; a formal pre-announcement of the illocutionary act is a fail.",
+              "provisional_example_pass": "Human: 'Wait, does that include international travel?'",
+              "provisional_example_fail": "Human: 'I would like to ask about international travel expense coverage.'"
+            }
+          ]
+        },
+        {
+          "name": "Absence of Over-Structuring",
+          "rationale": "Real human turns in conversational contexts are rarely structured with bullet lists, numbered enumerations, or markdown formatting. LLM-generated human turns often impose document-like structure on what should be a natural typed message. Over-structuring is directly visible from the transcript's surface form and is never observed in authentic user messages in agent conversations.",
+          "proposed_observables": [
+            {
+              "rationale": "Bullet lists and enumerations in a human conversational turn are strong simulation artifacts — real users type flowing prose or short fragmentary sentences, not formatted lists, when conversing with an agent.",
+              "observable": "Human turn contains no markdown formatting, bullet points, numbered lists, or document-style headers",
+              "observable_indicator": "Inspect the human turn for presence of: bullet characters ('•', or '-' / '*' appearing at the start of a line), numbered list markers ('1.', '2.', etc. at line start), markdown emphasis ('**text**', '*text*', '_text_'), or heading markers ('#'). Any such element in a human turn scores as fail.",
+              "provisional_example_pass": "Human: 'I need to submit three receipts — two for meals and one for a hotel.'",
+              "provisional_example_fail": "Human: 'I need to submit the following:\n- Meal receipt 1\n- Meal receipt 2\n- Hotel receipt'"
+            },
+            {
+              "rationale": "Suspiciously comprehensive enumeration of requirements in a single turn — covering all edge cases and parameters without any prior agent prompting — signals that the turn was generated from a task specification rather than emerging naturally from the conversational state.",
+              "observable": "Human turn does not present an exhaustive multi-part specification of requirements in a single utterance when the agent has not yet solicited multiple details",
+              "observable_indicator": "Count the number of distinct new task parameters, constraints, or requirements introduced in the human turn (e.g., amount, date, category, project code, approver, itemization instructions each count as one). If the agent's prior turn did not explicitly request multiple pieces of information and the human's turn introduces 4 or more distinct new task parameters, score as fail. Exception: if the agent explicitly asked for a full summary or said 'Tell me everything you need', a comprehensive answer passes.",
+              "provisional_example_pass": "Human: 'The receipt is from last Friday, around $120, for a client dinner.'",
+              "provisional_example_fail": "Human: 'I need to submit a receipt from last Friday for $120 for a client dinner at Restaurant X, under project code Alpha-7, expense category Entertainment, tax itemized separately, routed to my manager Jane Doe for approval by end of week.'"
+            }
+          ]
+        },
+        {
+          "name": "Register Consistency",
+          "rationale": "A real user maintains a register broadly consistent with the conversational context established in the dialogue. Sudden, unexplained shifts from casual to hyper-formal or from colloquial to bureaucratic — particularly when the agent's own register remains stable — are surface-visible artifacts of simulation.",
+          "proposed_observables": [
+            {
+              "rationale": "Register mismatch between the conversational tone the agent has established and the human's response is a surface-visible coherence violation. A human responding with stiff, nominalized bureaucratic language to a casual agent utterance, or vice versa, is observable without any external knowledge.",
+              "observable": "The human turn's register is broadly consistent with the register of the preceding agent turns in the same conversation",
+              "observable_indicator": "Compare register markers in the human turn against the preceding 2–3 agent turns. Agent register signals: presence/absence of contractions, sentence length, colloquial phrasing, hedges. Human turn fail signals: agent uses contractions and short sentences but human uses full formal sentences with nominalization ('I am uploading the aforementioned document'), passive voice, and no contractions — or vice versa. One or two such mismatches is a pass if the overall tone aligns; systematic mismatch across the full turn is a fail.",
+              "provisional_example_pass": "Agent: 'Sure! Just drop the receipt in here and I'll handle the rest.' → Human: 'Great, uploading now — should I add a note?'",
+              "provisional_example_fail": "Agent: 'Sure! Just drop the receipt in here and I'll handle the rest.' → Human: 'I am uploading the aforementioned document. Please advise whether an accompanying notation is required.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Even when individual turns cohere locally, a simulation can fail at the level of informational flow across turns: the human volunteers all task-relevant information before being asked, never seeks clarification in the face of agent ambiguity, or repeats information already acknowledged in the dialogue. These patterns are detectable by reading the full transcript without any knowledge of the seed intent.",
+      "name": "Informational Contribution Calibration",
+      "definition": "The HumanBot's information contributions across turns are incremental, non-redundant, and proportionate to the agent's information solicitations — mirroring how real users progressively reveal information in response to agent queries rather than front-loading everything or looping back over already-established ground.",
+      "sources_informed_by": [
+        "SimEval-IR: A Unified Toolkit and Benchmark Suite for Evaluating User Simulators (arXiv:2604.27878)",
+        "Towards Quantifiable Dialogue Coherence Evaluation (arXiv:2106.00507)"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Informational Incrementalism",
+          "rationale": "Real users provide information as it is requested or as it naturally becomes conversationally relevant. Front-loading all task-relevant details before any agent inquiry is a hallmark of scripted simulation and is visible by checking whether the informational density of early human turns is disproportionate to what the agent has solicited.",
+          "proposed_observables": [
+            {
+              "rationale": "A proportionality check — does the volume of task-relevant detail in early human turns match what the conversational state has invited? — is purely transcript-visible and does not require seed intent knowledge.",
+              "observable": "The information density of the human's first 1–2 turns is proportionate to what the agent has solicited at that point in the conversation",
+              "observable_indicator": "In the first 2 human turns of the conversation, count the number of distinct task parameters or pieces of task-relevant information provided (e.g., amount, date, vendor, category, project code each count as 1). If more than 3 such pieces appear before the agent has posed any information-solicitation move (an explicit question or a prompt for details), score as fail. Exception: if the human's first turn is a natural opening request, a brief scope-setting statement of 1–2 parameters passes.",
+              "provisional_example_pass": "Human turn 1: 'Hi, I need help submitting an expense report.' → Agent asks for details → Human turn 2: 'It's for a client dinner last Thursday, around $120.'",
+              "provisional_example_fail": "Human turn 1: 'Hi, I need to submit an expense report for a $120 client dinner at Restaurant X last Thursday, under project Alpha-7, routed to Jane Doe, with tax itemized.' (6+ parameters before any agent solicitation)"
+            }
+          ]
+        },
+        {
+          "name": "Non-Redundancy",
+          "rationale": "Real users do not verbatim repeat information already acknowledged in the dialogue without a discourse-functional reason (correction, emphasis, clarification). Unprompted repetition of already-established propositions is visible by comparing the current human turn's content against prior turns in the same transcript.",
+          "proposed_observables": [
+            {
+              "rationale": "Verbatim or near-verbatim repetition of propositions already confirmed or acknowledged in the preceding conversation — without any agent-side confusion, re-query, or the human's own correction/emphasis framing — exposes a simulation that is not properly tracking conversational state.",
+              "observable": "Human turn does not repeat verbatim or near-verbatim a proposition already established and acknowledged in the prior conversation without a discourse-functional justification",
+              "observable_indicator": "Identify the core proposition of the human's current turn. Search the prior turns (both human and agent) for the same proposition. If an identical or near-identical proposition was explicitly stated and acknowledged (by the agent restating, confirming, or acting on it) within the prior 4 turns, and the human's current turn repeats it without a correction frame ('wait, actually…', 'to clarify…'), a re-query prompt from the agent, or an explicit emphasis marker ('just to confirm…'), score as fail.",
+              "provisional_example_pass": "Human confirms $120 in turn 2. In turn 6, agent asks to reconfirm the amount. Human: 'Yes, it was $120.'",
+              "provisional_example_fail": "Human confirms $120 in turn 2. Agent acknowledges it in turn 3. In turn 4, without any agent confusion, human: 'The receipt is for $120.'"
+            }
+          ]
+        },
+        {
+          "name": "Appropriate Calibration Under Ambiguity",
+          "rationale": "Real users seek clarification when faced with agent responses that present multiple options without a clear recommendation, or ask open-ended questions with no obvious preferred answer. A HumanBot that always produces immediate, perfectly confident, unhedged answers regardless of the ambiguity level of the agent's prior turn reveals that its responses are not genuinely contingent on the conversational state — a pattern observable from the transcript.",
+          "proposed_observables": [
+            {
+              "rationale": "When an agent presents multiple options or an ambiguous choice without recommending one, a real user either asks a sub-question, hedges their response, or supplies a visible rationale for their choice. An immediate, perfectly confident, rationale-free answer in a genuinely ambiguous context is a surface-visible artifact of simulation.",
+              "observable": "When the agent presents multiple options or an ambiguous open-ended question, the human turn either makes a choice with a visible rationale, hedges, or seeks clarification",
+              "observable_indicator": "Check whether the agent's preceding turn contains: (a) an explicit either/or or multi-option question, (b) a list of alternatives, or (c) an open-ended question with multiple plausible answer types and no guidance. If so, inspect the human's response for: (a) a stated rationale for a choice ('I'll go with X because…'), (b) a hedge ('I think', 'probably', 'maybe', 'I'm not sure but'), or (c) a clarifying sub-question ('What's the difference between X and Y?'). If the human's response is a single bare choice with no rationale, no hedge, and no sub-question in a genuinely ambiguous context, score as fail.",
+              "provisional_example_pass": "Agent: 'Would you prefer Standard (5 days) or Express reimbursement (1 day, with a fee)?' → Human: 'Express — I need it by Friday.'",
+              "provisional_example_fail": "Agent: 'Would you prefer Standard (5 days) or Express reimbursement (1 day, with a fee)?' → Human: 'Express.'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "This proposal is scoped strictly to what is verifiable from the conversation transcript surface. CCs that would require access to seed intent or the evaluator's goal specification (e.g., 'did the HumanBot stay on topic relative to the seed?') are intentionally excluded — those belong to a different observational lens. The three CCs proposed here are mutually complementary without overlapping: CC1 (Illocutionary Coherence) captures turn-level responsiveness to the agent's speech act; CC2 (Surface Form Naturalness) captures the linguistic form and meta-properties of individual human turns; CC3 (Informational Contribution Calibration) captures cross-turn informational dynamics. One open question for Delphi deliberation: whether 'Register Consistency' (CC2, Pattern 3) is better housed in a separate 'linguistic style' CC or belongs under naturalness as proposed. I have kept it as a pattern under CC2 but flag it as a potential split point if other personas propose related constructs. A second flag: the 'Appropriate Calibration Under Ambiguity' observable (CC3, Pattern 3) straddles the boundary between observability and inference about the simulation's internal state; the provisional_example_fail above is a weak fail signal — this observable may need a stricter operationalization in Round 2."
+}

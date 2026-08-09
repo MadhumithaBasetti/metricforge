@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "metricforge-benchmarks"
+version = "0.1.0"
+description = "Reproducible synthetic reliability experiments for MetricForge"
+requires-python = ">=3.11"
+dependencies = [
+    "github-copilot-sdk>=1.0.8,<2",
+    "krippendorff>=0.8.1",
+    "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+]
+
+[project.scripts]
+metricforge-exp = "metricforge_exp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/metricforge_exp"]
+
+[tool.pytest.ini_options]
+addopts = "-q -p no:cacheprovider"
+testpaths = ["tests"]
+asyncio_mode = "auto"

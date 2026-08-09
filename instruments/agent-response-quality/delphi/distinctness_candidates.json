@@ -1,0 +1,78 @@
+{
+  "warn_threshold": 0.55,
+  "n_candidates": 9,
+  "candidates": [
+    {
+      "level": "observable",
+      "a_id": "CC1.P1.O2",
+      "a_name": "No Spurious Tool Calls",
+      "b_id": "CC1.P1.O3",
+      "b_name": "No Missing Required Tool Calls",
+      "similarity": 0.654
+    },
+    {
+      "level": "pattern",
+      "a_id": "CC1.P3",
+      "a_name": "Error Detection and Recovery",
+      "b_id": "CC3.P1",
+      "b_name": "Prior Context Retention and Reuse",
+      "similarity": 0.623
+    },
+    {
+      "level": "pattern",
+      "a_id": "CC2.P2",
+      "a_name": "Citation Record Integrity",
+      "b_id": "CC4.P3",
+      "b_name": "Citation Usability",
+      "similarity": 0.605
+    },
+    {
+      "level": "observable",
+      "a_id": "CC1.P2.O2",
+      "a_name": "Parameter Type and Constraint Conformance",
+      "b_id": "CC1.P2.O3",
+      "b_name": "Parameter Values Grounded in Conversation Context",
+      "similarity": 0.6
+    },
+    {
+      "level": "observable",
+      "a_id": "CC4.P4.O1",
+      "a_name": "Follow-up Suggestions Are Contextually Specific",
+      "b_id": "CC4.P4.O2",
+      "b_name": "Follow-up Suggestions Map to Actual Connector Capabilities",
+      "similarity": 0.59
+    },
+    {
+      "level": "pattern",
+      "a_id": "CC1.P2",
+      "a_name": "Parameter Formation Quality",
+      "b_id": "CC4.P3",
+      "b_name": "Citation Usability",
+      "similarity": 0.578
+    },
+    {
+      "level": "observable",
+      "a_id": "CC2.P1.O2",
+      "a_name": "Aggregate and Superlative Claims Match Payload",
+      "b_id": "CC2.P3.O2",
+      "b_name": "Recency and Causal Claims Grounded in Payload",
+      "similarity": 0.571
+    },
+    {
+      "level": "pattern",
+      "a_id": "CC2.P1",
+      "a_name": "Claim-Source Traceability",
+      "b_id": "CC4.P3",
+      "b_name": "Citation Usability",
+      "similarity": 0.558
+    },
+    {
+      "level": "observable",
+      "a_id": "CC5.P1.O1",
+      "a_name": "Turn Duration Within Complexity-Tier Threshold",
+      "b_id": "CC5.P2.O1",
+      "b_name": "Time-to-First-Token Within Interactive Threshold",
+      "similarity": 0.553
+    }
+  ]
+}

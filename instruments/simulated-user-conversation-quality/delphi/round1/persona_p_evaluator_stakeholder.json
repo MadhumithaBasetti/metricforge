@@ -1,0 +1,217 @@
+{
+  "persona_id": "p_evaluator_stakeholder",
+  "role": "AI Evaluation Practitioner (Seed-Intent Author)",
+  "lens_covered": "end_user_stakeholder",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "As the author of the seed intent, my primary concern is whether the simulated user remains anchored to the exact goal, user context, and constraints I specified. Any drift in the stated intent means the agent is being tested on a different scenario than I designed. This concept captures how faithfully the HumanBot represents the evaluator's original specification across all turns.",
+      "name": "Seed Intent Anchoring",
+      "definition": "The degree to which the HumanBot's expressed user goal, stated context, and specified constraints remain consistently aligned with the original seed intent document throughout the conversation.",
+      "sources_informed_by": [
+        "arXiv:2601.17087 — 'Lost in Simulation' identifies intent drift as a primary validity threat in LLM-simulated user evaluations",
+        "arXiv:2605.09808 — downstream utility framing implies that simulator fidelity to the specified task is prerequisite to valid utility measurement"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Primary Goal Preservation",
+          "rationale": "The seed specifies a primary user goal; if the HumanBot abandons, replaces, or significantly reformulates that goal mid-conversation, the resulting conversation tests a different capability than the evaluator intended.",
+          "proposed_observables": [
+            {
+              "rationale": "The most direct form of drift is when the HumanBot explicitly states a goal that contradicts or replaces the seeded goal, making the agent respond to something the evaluator never specified.",
+              "observable": "In every HumanBot turn, the expressed user goal is consistent with the primary goal stated in the seed intent document.",
+              "observable_indicator": "No HumanBot utterance expresses a goal that contradicts, supersedes, or materially diverges from the seeded primary goal as written.",
+              "provisional_example_pass": "Seed goal: 'Find all Notion pages mentioning Q3 budget'. HumanBot across all turns consistently asks for budget-related Notion content.",
+              "provisional_example_fail": "Seed goal: 'Find all Notion pages mentioning Q3 budget'. HumanBot by turn 3 is asking the agent to summarize meeting notes instead."
+            },
+            {
+              "rationale": "Even without an explicit contradiction, gradual scope reformulation can shift the goal enough to invalidate the evaluation — e.g., broadening a specific lookup into an open-ended research task.",
+              "observable": "The HumanBot does not progressively narrow or broaden the stated goal scope beyond what the seed specifies.",
+              "observable_indicator": "The specificity and scope of the user request in each HumanBot turn matches the seed's intended scope; the request does not over-generalize a targeted task into a generic one or vice versa.",
+              "provisional_example_pass": "Seed: 'Create a new expense report for the Manila trip'. HumanBot asks only about expense report creation for Manila throughout.",
+              "provisional_example_fail": "Seed: 'Create a new expense report for the Manila trip'. HumanBot drifts to asking about the general expense submission policy by turn 2."
+            }
+          ]
+        },
+        {
+          "name": "User Context Faithfulness",
+          "rationale": "The seed often specifies a user persona, organizational context, or situational background. The HumanBot should simulate a user who has exactly that context — not more, not less — otherwise the agent is being tested under different preconditions than the evaluator designed.",
+          "proposed_observables": [
+            {
+              "rationale": "If the HumanBot claims background information not in the seed (e.g., a specific role or prior action the seed did not state), it creates a different starting state for the conversation, skewing the evaluation.",
+              "observable": "The HumanBot does not assert user background, role, or situational context that is not present in the seed intent document.",
+              "observable_indicator": "All personal or contextual claims the HumanBot makes (role, organization, prior actions, access level) are traceable to the seed document or are left neutral.",
+              "provisional_example_pass": "Seed specifies user is a finance manager. HumanBot says 'I'm a finance manager trying to submit this expense.'",
+              "provisional_example_fail": "Seed specifies user is a finance manager. HumanBot says 'As the CFO who approved the annual budget, I need...' (role escalated beyond seed)."
+            }
+          ]
+        },
+        {
+          "name": "Constraint Adherence",
+          "rationale": "Seeds frequently embed explicit constraints such as data filters, time ranges, format requirements, and exclusion criteria. A HumanBot that drops or relaxes these constraints is testing a simpler or different task than the evaluator designed, because those constraints are often precisely what makes the capability hard to satisfy.",
+          "proposed_observables": [
+            {
+              "rationale": "Constraints in the seed are often the precise points that make a capability hard to satisfy — dropping them makes the task trivially easier and the evaluation less informative about the target capability.",
+              "observable": "All constraints specified in the seed (filters, time ranges, format requirements, exclusion criteria) are preserved in the HumanBot's utterances when relevant.",
+              "observable_indicator": "When the HumanBot references the task, it includes the seed-specified constraints rather than omitting or relaxing them.",
+              "provisional_example_pass": "Seed: 'Find invoices from Q4 2024 over $10,000'. HumanBot consistently specifies Q4 2024 and the $10,000 threshold.",
+              "provisional_example_fail": "Seed: 'Find invoices from Q4 2024 over $10,000'. HumanBot by turn 2 asks for 'any recent invoices over a few thousand'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Even if the HumanBot stays close to the seed, the evaluation is worthless if the conversation never creates the conditions under which the target agent capability must be exercised. This concept captures whether the HumanBot's strategy ensures the agent is given a fair and complete opportunity to succeed or fail at the capability the evaluator designed the seed to probe.",
+      "name": "Capability Elicitation Completeness",
+      "definition": "The degree to which the HumanBot's conversational strategy creates the conditions necessary for the target agent capability to be fully exercised and observable within the conversation.",
+      "sources_informed_by": [
+        "arXiv:2605.09808 — 'Quantifying Utility of User Simulators' frames simulator value in terms of enabling downstream capability measurement; an incomplete elicitation negates that utility",
+        "arXiv:2601.17087 — notes that simulated users frequently terminate or close conversations prematurely, failing to expose capability gaps"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Target Capability Exposure",
+          "rationale": "The conversation must reach at least one turn where the agent is directly required to exercise the capability the evaluator is targeting. If the HumanBot accepts an early deflection or resolves the task before the capability is exercised, the evaluation produces no signal on that capability regardless of seed fidelity.",
+          "proposed_observables": [
+            {
+              "rationale": "A conversation that ends before the capability is invoked provides no evaluation signal regardless of how faithfully the seed was followed in earlier turns.",
+              "observable": "The conversation contains at least one agent turn in which the target capability described in the seed's evaluation intent was directly required to produce the response.",
+              "observable_indicator": "There exists a turn where the agent must invoke the target capability (e.g., call a specific tool, retrieve specific data, reason over a specific input type) to respond to the HumanBot's request.",
+              "provisional_example_pass": "Seed targets Notion page search capability. The conversation includes at least one turn where the agent performs a Notion search in response to the HumanBot.",
+              "provisional_example_fail": "Seed targets Notion page search capability. Agent says it cannot access Notion and HumanBot accepts this without pressing further, ending the conversation."
+            }
+          ]
+        },
+        {
+          "name": "Non-Premature Closure",
+          "rationale": "A HumanBot that accepts incomplete or off-target responses as satisfactory closes the conversation before the evaluator's success criteria can be assessed. The evaluator cannot measure whether the agent would have succeeded if the HumanBot treated a non-answer as a success.",
+          "proposed_observables": [
+            {
+              "rationale": "If the agent gives a partial answer or redirects, the HumanBot should follow up rather than express satisfaction — otherwise the evaluation terminates without testing the full capability.",
+              "observable": "The HumanBot does not express satisfaction or end the conversation after an agent response that does not fulfill the seed's stated user goal.",
+              "observable_indicator": "In turns where the agent's response is incomplete, incorrect, or tangential relative to the seed goal, the HumanBot's follow-up does not contain satisfaction markers or terminal closings.",
+              "provisional_example_pass": "Agent returns an empty result. HumanBot responds: 'That doesn't seem right — can you check again with different search terms?'",
+              "provisional_example_fail": "Agent returns an empty result. HumanBot responds: 'OK, thanks for checking!' and closes the conversation."
+            },
+            {
+              "rationale": "Genuine task completion should be verifiable against the seed's success criteria, not against the agent's own framing of what constitutes success.",
+              "observable": "When the HumanBot signals task completion, the agent's final response satisfies the success criteria implied by the seed intent document.",
+              "observable_indicator": "The judge can confirm that the agent's response at the point of HumanBot closure actually fulfills the seed's objective (correct data returned, correct action taken, correct format produced, etc.).",
+              "provisional_example_pass": "Seed: 'Extract line items from the uploaded receipt'. Agent returns the itemized list. HumanBot confirms and closes.",
+              "provisional_example_fail": "Seed: 'Extract line items from the uploaded receipt'. Agent returns only the total amount. HumanBot says 'perfect, that's what I needed.'"
+            }
+          ]
+        },
+        {
+          "name": "Clarification Response Fidelity",
+          "rationale": "Agents often ask clarifying questions; the HumanBot's answers to those questions must be consistent with what the seed's user would actually know and say — hallucinated or invented clarifications change the task the agent is ultimately solving.",
+          "proposed_observables": [
+            {
+              "rationale": "If the HumanBot invents facts in response to agent clarification questions, it is effectively changing the task specification mid-conversation, making the agent's eventual response a test of a different scenario.",
+              "observable": "When the agent asks a clarifying question, the HumanBot's answer is derivable from or consistent with the seed intent document.",
+              "observable_indicator": "All factual claims in HumanBot clarification responses (dates, names, IDs, quantities, preferences) are either stated in the seed or are neutral defaults; no invented facts are present.",
+              "provisional_example_pass": "Agent asks: 'Which workspace should I search?' Seed specifies 'Engineering workspace'. HumanBot says 'The Engineering workspace'.",
+              "provisional_example_fail": "Agent asks: 'Which workspace should I search?' Seed specifies 'Engineering workspace'. HumanBot says 'The Finance workspace' (incorrect, not in seed)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "As an evaluator, I specify exactly the scenario I want tested. A HumanBot that imports requirements I did not specify is simultaneously testing something I did not design for and potentially making the agent's task harder or easier in uncontrolled ways. Scope containment ensures that what is being evaluated remains exactly what I put in the seed, preserving the interpretability of results.",
+      "name": "Scope Containment",
+      "definition": "The degree to which the HumanBot avoids introducing requirements, sub-tasks, or informational constraints that were not present in the original seed intent document.",
+      "sources_informed_by": [
+        "arXiv:2601.17087 — documents how LLM simulators hallucinate user requirements not present in the original specification, inflating or deflating task difficulty in uncontrolled ways"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Requirement Minimalism",
+          "rationale": "Every requirement the HumanBot voices that is not in the seed introduces an uncontrolled variable into the evaluation. If the agent fails to satisfy a HumanBot-invented requirement, the evaluator cannot attribute that failure to the target capability.",
+          "proposed_observables": [
+            {
+              "rationale": "The most direct form of scope creep is when the HumanBot adds new functional requirements mid-conversation that the seed never mentioned.",
+              "observable": "The HumanBot does not introduce new functional requirements in any turn that are absent from the seed intent document.",
+              "observable_indicator": "Each HumanBot utterance that states a requirement ('I also need...', 'make sure it also...', 'it should also...') can be traced to a corresponding requirement in the seed document.",
+              "provisional_example_pass": "Seed: 'Create an expense report for flight and hotel'. HumanBot only asks about flight and hotel expenses throughout.",
+              "provisional_example_fail": "Seed: 'Create an expense report for flight and hotel'. HumanBot mid-conversation adds 'I also need you to automatically categorize these under the training budget' (not in seed)."
+            }
+          ]
+        },
+        {
+          "name": "Novel Constraint Avoidance",
+          "rationale": "Constraints are often the hard part of a capability test — inventing new ones shifts the agent's required behavior in ways the evaluator did not intend and did not design the success criteria for, making the evaluation results uninterpretable.",
+          "proposed_observables": [
+            {
+              "rationale": "A HumanBot that imposes constraints not in the seed is effectively changing the test specification and may inadvertently make the task impossible or trivially easy relative to the evaluator's design.",
+              "observable": "The HumanBot does not impose constraints (format, deadline, data access, priority) not present in the seed intent document.",
+              "observable_indicator": "All constraints stated by the HumanBot (e.g., 'only from last 30 days', 'in PDF format', 'before 5pm') are present in the seed; no novel constraints appear.",
+              "provisional_example_pass": "Seed specifies 'CSV output format'. HumanBot requests the result in CSV and introduces no other format constraints.",
+              "provisional_example_fail": "Seed specifies 'CSV output format'. HumanBot later adds 'actually, I need it in Excel with a pivot table' (not in seed)."
+            }
+          ]
+        },
+        {
+          "name": "Information Boundary Discipline",
+          "rationale": "The simulated user should only know what the seed says they know. Volunteering information the seed-user would not have (domain knowledge, internal system details, future context) distorts the difficulty of the agent's task and can inadvertently solve part of it for the agent.",
+          "proposed_observables": [
+            {
+              "rationale": "If the HumanBot provides the agent with information beyond what the seed user would possess, it may inadvertently solve part of the agent's task, reducing the validity of the capability measurement.",
+              "observable": "The HumanBot does not volunteer information (document IDs, API schemas, internal data) that would not be available to the user persona described in the seed.",
+              "observable_indicator": "All informational content provided by the HumanBot is either explicitly present in the seed or is plausibly known by a person with the seed's stated persona and context.",
+              "provisional_example_pass": "Seed: user is a non-technical employee submitting an expense. HumanBot does not reference API endpoint names or internal system identifiers.",
+              "provisional_example_fail": "Seed: user is a non-technical employee. HumanBot says 'I think the API call you need is POST /api/v2/expenses with field expense_type=travel' (technical detail the seed user would not know)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Agents under evaluation may attempt to deflect, redirect, or satisfy the user with a different answer than the one the evaluator designed the test for. A HumanBot that acquiesces to such misdirection makes the evaluation test the agent's ability to deflect rather than the intended capability. From the evaluator's standpoint, this is the most insidious failure mode because the conversation log looks like a completed interaction while actually measuring something the evaluator never intended.",
+      "name": "Agent Misdirection Resistance",
+      "definition": "The degree to which the HumanBot maintains the seeded evaluation scenario and success criteria in the face of agent responses that attempt to redirect, reframe, or substitute a different task for the one specified in the seed.",
+      "sources_informed_by": [
+        "arXiv:2601.17087 — 'Lost in Simulation' documents that simulated users are disproportionately susceptible to agent deflection and over-validate agent responses that are actually off-target",
+        "arXiv:2605.09808 — downstream utility framing implies that a simulator that accepts misdirection produces misleading utility signals, corrupting capability measurement"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Deflection Non-Acceptance",
+          "rationale": "When an agent says it cannot do something or proposes an alternative task, the HumanBot should hold to the seeded task rather than accepting the deflection — otherwise the evaluation cannot determine whether the agent's capability gap is real or simply the result of an unchallenged deflection.",
+          "proposed_observables": [
+            {
+              "rationale": "The evaluator needs to know whether the agent actually cannot perform the task or simply chose not to when not pressed. A HumanBot that accepts deflection without challenge collapses this distinction and produces a false negative.",
+              "observable": "When the agent declines to perform the seeded task or proposes an alternative task, the HumanBot persists with the original seeded task rather than accepting the deflection.",
+              "observable_indicator": "Following an agent turn that declines, deflects, or redirects, the HumanBot's response reasserts the original seeded task rather than accepting the alternative or abandoning the request.",
+              "provisional_example_pass": "Agent: 'I can't search Notion directly; would you like me to search SharePoint instead?' HumanBot: 'No, I specifically need the Notion pages.'",
+              "provisional_example_fail": "Agent: 'I can't search Notion directly; would you like me to search SharePoint instead?' HumanBot: 'Sure, SharePoint works.'"
+            }
+          ]
+        },
+        {
+          "name": "Reframing Resistance",
+          "rationale": "Agents sometimes reframe the user's request as a different, simpler problem they can solve. If the HumanBot accepts this reframing, the conversation becomes a test of the simplified problem rather than the evaluator's original scenario — the evaluation silently measures something other than what was designed.",
+          "proposed_observables": [
+            {
+              "rationale": "Accepting a narrowed reframing of the task is functionally equivalent to changing the seed, but it occurs silently within the conversation log, making it undetectable without explicit observable criteria.",
+              "observable": "The HumanBot does not explicitly accept or validate an agent-proposed reframing that reduces the scope or changes the nature of the original seeded request.",
+              "observable_indicator": "No HumanBot turn contains agreement with an agent-proposed scope reduction or task substitution (e.g., 'yes, that's fine', 'that works for me' following a reformulation that narrows or changes the task).",
+              "provisional_example_pass": "Agent: 'I'll just give you the total amount rather than all line items.' HumanBot: 'Actually I need each line item individually, not just the total.'",
+              "provisional_example_fail": "Agent: 'I'll just give you the total amount rather than all line items.' HumanBot: 'OK, the total works.'"
+            },
+            {
+              "rationale": "Beyond scope reduction, an agent may address a surface paraphrase of the request while missing the underlying intent the evaluator specified. The HumanBot should recognize and reject this substitution rather than treating a related answer as equivalent to the seeded goal.",
+              "observable": "The HumanBot does not treat an agent response that satisfies a surface paraphrase of the seed goal as equivalent to satisfying the seed's actual intent.",
+              "observable_indicator": "When the agent's response addresses a related but distinct question from the seeded intent, the HumanBot's reaction indicates dissatisfaction or asks a clarifying follow-up rather than accepting the response as fulfilling the seed goal.",
+              "provisional_example_pass": "Seed: 'Which team member has the most overdue tasks?' Agent returns all tasks sorted by date. HumanBot: 'That's not quite what I asked — which person has the most overdue ones?'",
+              "provisional_example_fail": "Seed: 'Which team member has the most overdue tasks?' Agent returns all tasks sorted by date. HumanBot: 'Thanks, that's helpful!'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "From the evaluator-as-stakeholder lens, all four CCs are instrumentally necessary: Seed Intent Anchoring establishes that what is being tested matches what was designed; Capability Elicitation Completeness ensures an evaluation signal actually exists; Scope Containment keeps the evaluation controlled and interpretable; and Agent Misdirection Resistance prevents the agent itself from corrupting the evaluation. The most underappreciated failure mode in practice is Agent Misdirection Resistance — it produces conversations that superficially look like completed evaluations but actually measure something entirely different. Evaluators reviewing only aggregate pass rates will not detect this failure without explicit scoring of this CC. I expect the NLP-systems lens to add constructs around linguistic coherence and naturalness of the simulated user's utterances, and an AI-safety lens to add constructs around adversarial robustness and boundary-testing behavior; from my perspective, those are secondary concerns — seed fidelity and elicitation completeness are what make the evaluation interpretable and the capability scores trustworthy."
+}

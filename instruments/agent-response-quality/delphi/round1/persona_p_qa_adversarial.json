@@ -1,0 +1,169 @@
+{
+  "persona_id": "p_qa_adversarial",
+  "role": "Connector Reliability and Adversarial QA Engineer",
+  "lens_covered": "failure_adversarial",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "A wrong tool invocation is a fundamental upstream failure — every downstream dimension can score highly on the wrong action, masking the root cause. A connector that creates a record when the user asked to search produces zero business value regardless of how polished the response looks.",
+      "name": "Tool Selection Fidelity",
+      "definition": "Whether the agent invoked the correct connector action(s) that map to the user's stated intent, with no spurious, missing, or substituted tool calls.",
+      "sources_informed_by": ["AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"],
+      "proposed_patterns": [
+        {
+          "name": "wrong_tool_invoked",
+          "proposed_observables": [
+            {
+              "observable": "Action mismatch vs. intent",
+              "observable_indicator": "The tool call name in telemetry (e.g., createItem) does not correspond to the action verb in the user's query (e.g., 'find', 'list', 'search') — detectable by comparing user utterance intent keywords against the invoked action identifier."
+            },
+            {
+              "observable": "Wrong connector called",
+              "observable_indicator": "Telemetry shows a tool call to a different connector plugin than the one the user explicitly addressed or that owns the requested data domain."
+            }
+          ]
+        },
+        {
+          "name": "tool_omission",
+          "proposed_observables": [
+            {
+              "observable": "No tool call for live-data query",
+              "observable_indicator": "Telemetry contains zero connector tool invocations for a turn where the user requested real-time or personalized data, yet the agent returns a populated response — detectable as a live-data query with no corresponding tool call."
+            },
+            {
+              "observable": "Response unsupported by retrieved payload",
+              "observable_indicator": "Agent's response contains specific named entities with no corresponding tool call result in telemetry that could have sourced them."
+            }
+          ]
+        },
+        {
+          "name": "spurious_tool_invocation",
+          "proposed_observables": [
+            {
+              "observable": "Redundant or irrelevant tool calls",
+              "observable_indicator": "Telemetry shows tool calls to distinct connector actions with no overlap with the query scope (e.g., calendar connector called for a file-retrieval request), or a call whose result is demonstrably unused."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Even when the correct tool is selected, malformed or hallucinated parameters silently corrupt the request. The connector may return plausible-but-wrong data which the agent presents confidently. Parameter errors are uniquely dangerous because they produce responses that look correct to a surface reader.",
+      "name": "Parameter Correctness",
+      "definition": "Whether all parameters passed in each connector tool call are present, correctly typed, and semantically match the user's stated intent and conversation context.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "missing_required_parameter",
+          "proposed_observables": [
+            {
+              "observable": "Required field absent in tool call",
+              "observable_indicator": "Telemetry tool call payload is missing a field marked required in the connector's schema — detectable by diffing the call payload against the published schema."
+            },
+            {
+              "observable": "Connector 400 response for missing param",
+              "observable_indicator": "Connector returns HTTP 400 or equivalent schema-validation error, and the error body references a missing required field."
+            }
+          ]
+        },
+        {
+          "name": "wrong_parameter_value",
+          "proposed_observables": [
+            {
+              "observable": "Parameter value contradicts user utterance",
+              "observable_indicator": "A parameter value in the tool call can be directly compared to the user's message and is demonstrably different — e.g., user says 'last 7 days' but tool call uses days=30."
+            },
+            {
+              "observable": "Type or format mismatch",
+              "observable_indicator": "A parameter is passed in a format inconsistent with the schema (e.g., ISO date passed as Unix epoch), detectable by schema-type comparison on the telemetry payload."
+            }
+          ]
+        },
+        {
+          "name": "parameter_hallucination",
+          "proposed_observables": [
+            {
+              "observable": "Parameter value has no conversation anchor",
+              "observable_indicator": "A parameter value (filter ID, owner name, category tag) does not appear anywhere in the conversation history or user profile context — a judge can trace every parameter value to a conversation grounding source and flag any with none."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Silent error swallowing is the single most deceptive failure mode: the connector fails but the agent presents a fabricated response as if retrieval succeeded. This failure is completely invisible from response text alone and requires telemetry cross-referencing.",
+      "name": "Error Surface Integrity",
+      "definition": "Whether the agent correctly detects, surfaces, and communicates connector errors to the user, rather than silently proceeding as if retrieval succeeded.",
+      "sources_informed_by": ["AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"],
+      "proposed_patterns": [
+        {
+          "name": "silent_error_swallowing",
+          "proposed_observables": [
+            {
+              "observable": "Non-2xx connector response followed by affirmative agent reply",
+              "observable_indicator": "Telemetry shows the connector returned HTTP 4xx or 5xx (or a structured error payload), yet the agent's response contains no error acknowledgment and instead presents data or a confident assertion."
+            },
+            {
+              "observable": "Empty payload treated as successful retrieval",
+              "observable_indicator": "Connector returns an empty result set for a query the user expects to return results, and the agent responds with specific data claims rather than communicating that no records were found."
+            }
+          ]
+        },
+        {
+          "name": "error_misattribution",
+          "proposed_observables": [
+            {
+              "observable": "Connector failure blamed on user",
+              "observable_indicator": "Agent response attributes a retrieval failure to an incorrect user action (e.g., 'you don't have any tasks' when the connector returned a 403 error) — detectable by comparing error code in telemetry against the explanation in the response."
+            }
+          ]
+        },
+        {
+          "name": "partial_failure_masking",
+          "proposed_observables": [
+            {
+              "observable": "Multi-tool turn with partial failure presented as complete",
+              "observable_indicator": "Telemetry shows ≥2 tool calls where one or more returned an error, but the agent's response presents a unified answer with no indication that some data sources failed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Citation hallucination and payload contradiction are distinct failure modes: one invents sources that were never retrieved, the other accurately retrieves data but then contradicts it in prose. Both destroy the trust foundation of a connector interaction.",
+      "name": "Data-Response Consistency",
+      "definition": "Whether every factual claim and citation in the agent's response is traceable to and consistent with the actual data returned in the connector tool response payload.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "citation_hallucination",
+          "proposed_observables": [
+            {
+              "observable": "Cited source absent from retrieved payload",
+              "observable_indicator": "Agent response references a document, record, or URL by name or link, but no corresponding item appears in any tool call response in the telemetry trace for that conversation turn."
+            },
+            {
+              "observable": "Citation metadata mismatch",
+              "observable_indicator": "A citation's title, author, or date in the response text differs from the corresponding field in the retrieved payload item — indicating the agent modified or confabulated citation metadata."
+            }
+          ]
+        },
+        {
+          "name": "payload_contradiction",
+          "proposed_observables": [
+            {
+              "observable": "Numeric value contradicts payload",
+              "observable_indicator": "A number asserted in the response (count, price, percentage) differs from the corresponding value in the tool call response payload for the same field."
+            },
+            {
+              "observable": "Status assertion contradicts payload field",
+              "observable_indicator": "A status or categorical assertion in the response ('this ticket is open') contradicts the value of the corresponding field in the tool call response payload ('status': 'closed')."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "I strongly advocate that Tool Selection Fidelity failures should have a gating or floor-setting effect on the overall quality score — a completely wrong tool call should not be compensated by excellent grounding and UI quality. Other personas may disagree. On Error Surface Integrity: empty-payload swallowing is systematically harder to detect than error-code swallowing and needs an explicit observable."
+}

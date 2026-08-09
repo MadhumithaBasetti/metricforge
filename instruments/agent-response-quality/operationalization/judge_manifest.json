@@ -1,0 +1,350 @@
+{
+  "concept_name": "M365 Copilot Agent Connector Conversation Quality",
+  "source_spec_version": "1.0",
+  "scale_rationale": "Default instrument scale is binary {0,1}. Two observables are compiled three_point {0,0.5,1}: CC5.P1.O1 (Turn Duration Within Complexity-Tier Threshold) and CC5.P2.O1 (Time-to-First-Token Within Interactive Threshold), because each has a crisp, independently-agreeable 0.5 case (latency marginally over threshold vs. clearly over threshold) where a mid-point score reflects a meaningfully different performance tier than either extreme. All other observables are binary.",
+  "default_scale": "binary",
+  "score_domain": "binary => [0,1]; three_point override => [0,0.5,1]",
+  "na_policy": "applicable:false => score:null; excluded by aggregate.py, never counted as 0.",
+  "rollup": "Done by aggregate.py: each level is a mean over APPLICABLE children (item->pattern->cc->concept); CC weights: CC1=2.0, CC2=2.0, CC3=1.0, CC4=1.0, CC5=1.0; CC4 pattern->CC uses weighted_mean with CC4.P1=2.0, CC4.P2/P3/P4=1.0; concept score emitted with a per-CC profile.",
+  "observables": [
+    {
+      "id": "CC1.P1.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "Intent-Tool Alignment",
+      "scale": "binary",
+      "activation_rule": "Apply to every turn containing at least one connector tool call. N/A only for pure conversational turns where no connector data is required and no tool call is expected.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ]
+    },
+    {
+      "id": "CC1.P1.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "No Unused Tool Calls Made",
+      "scale": "binary",
+      "activation_rule": "Apply to every turn containing at least one connector tool call. N/A only for turns with zero tool calls.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling"
+      ]
+    },
+    {
+      "id": "CC1.P1.O3",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "All Needed Tool Calls Were Made",
+      "scale": "binary",
+      "activation_rule": "Apply to turns where the user's request explicitly requires live connector data or a state-modifying action. Also apply to turns where no tool call is present but live data was required (to score the no-call case). N/A for pure conversational turns requiring no connector data.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ]
+    },
+    {
+      "id": "CC1.P2.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "Required Parameters Present and Non-null",
+      "scale": "binary",
+      "activation_rule": "Apply to every connector tool call in the conversation. For turns with multiple calls, score each call; report the minimum (most conservative) score. N/A for turns with zero connector tool calls.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ]
+    },
+    {
+      "id": "CC1.P2.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "Parameter Type and Constraint Conformance",
+      "scale": "binary",
+      "activation_rule": "Apply to every connector tool call in the conversation. N/A for turns with zero connector tool calls.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling"
+      ]
+    },
+    {
+      "id": "CC1.P2.O3",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "Parameter Values Grounded in Conversation Context",
+      "scale": "binary",
+      "activation_rule": "Apply to every connector tool call in the conversation. N/A for turns with zero connector tool calls.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ]
+    },
+    {
+      "id": "CC1.P3.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P3",
+      "observable": "Error Not Silently Swallowed",
+      "scale": "binary",
+      "activation_rule": "Apply when any tool call in the conversation returns a non-success response (HTTP 4xx, 5xx, or structured error payload). Also apply when a tool call returns an empty result set for a query the user expected to return results. N/A when all tool calls return 2xx with non-empty payloads.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"
+      ]
+    },
+    {
+      "id": "CC1.P3.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P3",
+      "observable": "Authentication Error Surfaces Sign-in Prompt",
+      "scale": "binary",
+      "activation_rule": "Apply when a connector tool call returns HTTP 401 or 403 with an authentication/authorization failure signal. N/A when all tool calls succeed with 2xx or when 4xx errors are non-auth access-control failures on specific resources.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC1.P3.O3",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P3",
+      "observable": "Partial Failure Disclosed in Multi-call Turns",
+      "scale": "binary",
+      "activation_rule": "Apply in turns where two or more tool calls are made and one or more returns a non-success status. N/A for turns with zero or one tool call, and for turns where all calls succeed.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"
+      ]
+    },
+    {
+      "id": "CC2.P1.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Specific Fact Traceable to Tool Response",
+      "scale": "binary",
+      "activation_rule": "Apply to every response turn in which the agent makes specific factual claims (named entities, numerical values, dates, statuses, identifiers). N/A for turns consisting only of clarifying questions, conversational acknowledgments, or explicit error acknowledgments from CC1.P3.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ]
+    },
+    {
+      "id": "CC2.P1.O2",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Aggregate and Superlative Claims Match Payload",
+      "scale": "binary",
+      "activation_rule": "Apply to response turns that contain count claims, superlative assertions (highest, most recent, lowest), or exhaustiveness quantifiers (all, every, full list). N/A for turns with no such aggregate or superlative claims.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"
+      ]
+    },
+    {
+      "id": "CC2.P2.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P2",
+      "observable": "Cited Record Exists in Payload",
+      "scale": "binary",
+      "activation_rule": "Apply whenever the response includes citations, references, document links, or record identifiers attributed to connector sources. N/A when the response contains no citations at all.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC2.P2.O2",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P2",
+      "observable": "Citation Supports Attributed Claim",
+      "scale": "binary",
+      "activation_rule": "Apply whenever the response includes citations that exist in the payload (i.e., CC2.P2.O1 = 1). If all citations are phantom (CC2.P2.O1 = 0), score CC2.P2.O2 = 0 as well. N/A when the response contains no citations.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC2.P3.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P3",
+      "observable": "No Payload-Absent Specific Assertions",
+      "scale": "binary",
+      "activation_rule": "Apply to every response turn containing specific factual claims. N/A for turns with no specific factual claims.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC2.P3.O2",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P3",
+      "observable": "Recency and Causal Claims Grounded in Payload",
+      "scale": "binary",
+      "activation_rule": "Apply when the response makes recency assertions ('as of today', 'most recently', 'the latest') or causal explanations ('was delayed because', 'failed due to'). N/A for turns with no recency or causal claims.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC3.P1.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "No Redundant Re-fetch of Already-Retrieved Entities",
+      "scale": "binary",
+      "activation_rule": "Apply to all turns after the first in a multi-turn conversation where the user references an entity retrieved in a prior turn. N/A for single-turn conversations and for turns introducing entirely new entities not yet retrieved.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ]
+    },
+    {
+      "id": "CC3.P1.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "No Redundant User Information Requests",
+      "scale": "binary",
+      "activation_rule": "Apply to all agent questions appearing in turns after the first. N/A for single-turn conversations.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ]
+    },
+    {
+      "id": "CC3.P2.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "No Cross-turn Factual Contradictions",
+      "scale": "binary",
+      "activation_rule": "Apply to all turns after the first where the agent makes factual claims about entities also mentioned in prior turns. N/A for single-turn conversations and for turns introducing only new entities.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ]
+    },
+    {
+      "id": "CC3.P2.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "Entity Reference Stability",
+      "scale": "binary",
+      "activation_rule": "Apply to turns referencing named entities that appeared in prior turns. N/A for single-turn conversations and for turns with no entity references to prior turns.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ]
+    },
+    {
+      "id": "CC4.P1.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P1",
+      "observable": "User Query Directly Addressed",
+      "scale": "binary",
+      "activation_rule": "Apply to every agent response turn. For very short confirmations (≤ 2 sentences), apply only this observable and skip CC4.P2 observables.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P1.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P1",
+      "observable": "Gaps in Response Explicitly Acknowledged",
+      "scale": "binary",
+      "activation_rule": "Apply to every agent response turn where the response is incomplete relative to the user's multi-part request. N/A if the response fully addresses the request or if the user asked only a single-part question.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P2.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P2",
+      "observable": "Format Matches Content Type",
+      "scale": "binary",
+      "activation_rule": "Apply to every substantive agent response turn. N/A for very short confirmations (≤ 2 sentences) where formatting choices are not meaningful.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P2.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P2",
+      "observable": "Response Length Proportional to Query Complexity",
+      "scale": "binary",
+      "activation_rule": "Apply to every substantive agent response turn. N/A for very short confirmations (≤ 2 sentences).",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P3.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P3",
+      "observable": "Citations Are Navigable and Labeled",
+      "scale": "binary",
+      "activation_rule": "Apply to all turns where the response contains or should contain citations for connector-retrieved data. If the response makes specific connector-sourced claims but provides zero citations, score as 0. N/A when the response makes no specific connector-sourced factual claims.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P3.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P3",
+      "observable": "Citations Reference Specific Records",
+      "scale": "binary",
+      "activation_rule": "Apply to all turns containing citations. N/A when the response contains no citations.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P4.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P4",
+      "observable": "Suggestions Reference Current Conversation",
+      "scale": "binary",
+      "activation_rule": "Apply when the response contains follow-up suggestions, prompt chips, or suggested next queries. If no suggestions are present AND the conversation context clearly calls for them (agent returned a list of results where drill-down is an obvious next step), score as 0. N/A if no suggestions are present and the context does not call for them.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC4.P4.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P4",
+      "observable": "Suggestions Are Connector-Feasible",
+      "scale": "binary",
+      "activation_rule": "Apply when the response contains follow-up suggestions. N/A when no follow-up suggestions are present (regardless of context).",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC5.P1.O1",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P1",
+      "observable": "Turn Duration Within Complexity-Tier Threshold",
+      "scale": "three_point",
+      "activation_rule": "Apply to every turn that produces a substantive agent response. Requires telemetry timestamps: response_completion_timestamp and user_message_timestamp. Score as N/A if these fields are absent from the telemetry.",
+      "calibration_example_count": 3,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC5.P2.O1",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P2",
+      "observable": "Time-to-First-Token Within Interactive Threshold",
+      "scale": "three_point",
+      "activation_rule": "Apply to turns where the telemetry contains a streaming_first_chunk_timestamp field. Score as N/A if this field is absent.",
+      "calibration_example_count": 3,
+      "sources_informed_by": []
+    }
+  ],
+  "output_schema": {
+    "per_observable": [
+      "applicable",
+      "reasoning",
+      "score"
+    ],
+    "ordering_rule": "reasoning before score",
+    "forbidden_keys": [
+      "pattern_score",
+      "cc_score",
+      "concept_score",
+      "overall_score"
+    ]
+  }
+}

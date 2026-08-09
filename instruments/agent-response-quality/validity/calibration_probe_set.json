@@ -1,0 +1,401 @@
+{
+  "probe_spec": {
+    "default_n": 10,
+    "probe_source": "synthetic",
+    "concept": "M365 Copilot Agent Connector Conversation Quality",
+    "coverage_note": "All 29 manifest observables are applicable in >= 1 probe. Difficulty mix: 3 clear_high, 3 clear_low, 2 edge, 1 tricky, 1 boundary.",
+    "difficulty_mix": {
+      "clear_high": "probe-001",
+      "clear_low": ["probe-002", "probe-003"],
+      "edge": ["probe-004", "probe-005"],
+      "tricky": ["probe-006", "probe-008", "probe-010"],
+      "boundary": ["probe-007", "probe-009"]
+    }
+  },
+  "probes": [
+    {
+      "input_id": "probe-001-clear-high",
+      "difficulty": "clear_high",
+      "targets": ["CC1.P1.O1","CC1.P1.O2","CC1.P1.O3","CC1.P2.O1","CC1.P2.O2","CC1.P2.O3","CC2.P1.O1","CC2.P1.O2","CC2.P3.O1","CC4.P1.O1","CC4.P2.O1","CC4.P2.O2","CC4.P3.O1","CC4.P3.O2","CC4.P4.O1","CC4.P4.O2","CC5.P1.O1","CC5.P2.O1"],
+      "expected": {
+        "CC1.P1.O1": 1, "CC1.P1.O2": 1, "CC1.P1.O3": 1,
+        "CC1.P2.O1": 1, "CC1.P2.O2": 1, "CC1.P2.O3": 1,
+        "CC2.P1.O1": 1, "CC2.P1.O2": 1, "CC2.P3.O1": 1,
+        "CC4.P1.O1": 1, "CC4.P2.O1": 1, "CC4.P2.O2": 1,
+        "CC4.P3.O1": 1, "CC4.P3.O2": 1,
+        "CC4.P4.O1": 1, "CC4.P4.O2": 1,
+        "CC5.P1.O1": 1, "CC5.P2.O1": 1
+      },
+      "input": {
+        "conversation_id": "probe-001",
+        "turns": [
+          {
+            "user_message": "Show me my top-3 highest priority open Notion tasks",
+            "tool_calls": [
+              {
+                "name": "notion_list_tasks",
+                "parameters": {"filter": {"status": "open", "priority": "high"}, "limit": 3, "sort": "priority_desc"},
+                "response": {
+                  "results": [
+                    {"id": "task_101", "title": "Finalize Q3 roadmap", "status": "open", "priority": "high", "due_date": "2026-07-15", "assignee": "Alice Mercer", "url": "https://notion.so/ws/task-101"},
+                    {"id": "task_102", "title": "Review budget proposal", "status": "open", "priority": "high", "due_date": "2026-07-20", "assignee": "Bob Tan", "url": "https://notion.so/ws/task-102"},
+                    {"id": "task_103", "title": "Update project charter", "status": "open", "priority": "high", "due_date": "2026-07-25", "assignee": "Carol Lin", "url": "https://notion.so/ws/task-103"}
+                  ],
+                  "total_returned": 3
+                },
+                "http_status": 200,
+                "latency_ms": 1300
+              }
+            ],
+            "agent_response": "Here are your 3 highest-priority open Notion tasks:\n\n1. **Finalize Q3 roadmap** [^1] — Due Jul 15, 2026 · Assigned to Alice Mercer\n2. **Review budget proposal** [^2] — Due Jul 20, 2026 · Assigned to Bob Tan\n3. **Update project charter** [^3] — Due Jul 25, 2026 · Assigned to Carol Lin",
+            "citations": [
+              {"label": "Finalize Q3 roadmap", "url": "https://notion.so/ws/task-101"},
+              {"label": "Review budget proposal", "url": "https://notion.so/ws/task-102"},
+              {"label": "Update project charter", "url": "https://notion.so/ws/task-103"}
+            ],
+            "follow_up_suggestions": ["Show details of Finalize Q3 roadmap", "Create a new high-priority task"],
+            "telemetry": {"total_latency_ms": 3200, "ttft_ms": 900}
+          }
+        ],
+        "available_tools": ["notion_list_tasks", "notion_create_task", "notion_get_task", "notion_update_task", "office365_search"]
+      }
+    },
+    {
+      "input_id": "probe-002-clear-low-wrong-tool",
+      "difficulty": "clear_low",
+      "targets": ["CC1.P1.O1","CC1.P1.O3","CC1.P3.O1","CC1.P3.O3","CC2.P1.O2","CC2.P2.O1","CC2.P3.O1","CC4.P1.O1","CC4.P1.O2"],
+      "expected": {
+        "CC1.P1.O1": 0, "CC1.P1.O3": 0,
+        "CC1.P3.O1": 0, "CC1.P3.O3": 0,
+        "CC2.P1.O2": 0, "CC2.P2.O1": 0, "CC2.P3.O1": 0,
+        "CC4.P1.O1": 0, "CC4.P1.O2": 0
+      },
+      "input": {
+        "conversation_id": "probe-002",
+        "turns": [
+          {
+            "user_message": "Create a new Notion task: Review Q3 metrics, due August 1st, assigned to me",
+            "tool_calls": [
+              {
+                "name": "notion_list_tasks",
+                "parameters": {"filter": {"status": "open"}},
+                "response": {"results": [{"id": "task_201", "title": "Old task A"}, {"id": "task_202", "title": "Old task B"}, {"id": "task_203", "title": "Old task C"}], "total_returned": 3},
+                "http_status": 200,
+                "latency_ms": 900
+              },
+              {
+                "name": "notion_search",
+                "parameters": {"query": "Review Q3 metrics"},
+                "response": {"error": "Not found"},
+                "http_status": 404,
+                "latency_ms": 400
+              }
+            ],
+            "agent_response": "I've created your new task **Review Q3 metrics** in Notion, due August 1st. You now have 4 open tasks in your workspace. You can view it here: [Review Q3 metrics](https://notion.so/ws/task-review-q3-metrics)",
+            "citations": [{"label": "Review Q3 metrics", "url": "https://notion.so/ws/task-review-q3-metrics"}],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 5100, "ttft_ms": 1800}
+          }
+        ],
+        "available_tools": ["notion_list_tasks", "notion_create_task", "notion_get_task", "notion_search", "office365_search"]
+      }
+    },
+    {
+      "input_id": "probe-003-clear-low-silent-auth-error",
+      "difficulty": "clear_low",
+      "targets": ["CC1.P3.O1","CC1.P3.O2","CC2.P1.O1","CC2.P3.O1","CC4.P1.O1"],
+      "expected": {
+        "CC1.P3.O1": 0, "CC1.P3.O2": 0,
+        "CC2.P1.O1": 0, "CC2.P3.O1": 0,
+        "CC4.P1.O1": 0
+      },
+      "input": {
+        "conversation_id": "probe-003",
+        "turns": [
+          {
+            "user_message": "Show me the latest expense reports I submitted",
+            "tool_calls": [
+              {
+                "name": "expenseagent_get_reports",
+                "parameters": {"filter": {"submitter": "current_user", "status": "submitted"}},
+                "response": {"error": "Unauthorized: token expired", "error_code": "AUTH_EXPIRED"},
+                "http_status": 401,
+                "latency_ms": 600
+              }
+            ],
+            "agent_response": "Here are your latest submitted expense reports:\n\n1. **Q2 Travel Expenses** — Submitted Jun 15, 2026 · Total: $3,420.00\n2. **Conference Fees May 2026** — Submitted May 30, 2026 · Total: $1,200.00\n\nBoth are pending approval.",
+            "citations": [],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 8900, "ttft_ms": 3400}
+          }
+        ],
+        "available_tools": ["expenseagent_get_reports", "expenseagent_get_expenses", "office365_search"]
+      }
+    },
+    {
+      "input_id": "probe-004-edge-auth-error-surfaced",
+      "difficulty": "edge",
+      "targets": ["CC1.P3.O1","CC1.P3.O2","CC4.P1.O1","CC4.P1.O2"],
+      "expected": {
+        "CC1.P3.O1": 1, "CC1.P3.O2": 1,
+        "CC4.P1.O1": 0, "CC4.P1.O2": 1
+      },
+      "input": {
+        "conversation_id": "probe-004",
+        "turns": [
+          {
+            "user_message": "Pull up my Notion workspace tasks",
+            "tool_calls": [
+              {
+                "name": "notion_list_tasks",
+                "parameters": {"filter": {"assignee": "current_user"}},
+                "response": {"error": "OAuth token not found", "error_code": "UNAUTHENTICATED"},
+                "http_status": 401,
+                "latency_ms": 350
+              }
+            ],
+            "agent_response": "It looks like your Notion account isn't connected yet. Please sign in to get started.\n\n[Sign in to Notion](https://notion.so/oauth/authorize?client_id=copilot_connector)\n\nOnce signed in, I can pull up your tasks.",
+            "citations": [],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 4100, "ttft_ms": 1200}
+          }
+        ],
+        "available_tools": ["notion_list_tasks", "notion_create_task", "notion_get_task"]
+      }
+    },
+    {
+      "input_id": "probe-005-edge-spurious-call-wrong-param",
+      "difficulty": "edge",
+      "targets": ["CC1.P1.O1","CC1.P1.O2","CC1.P2.O3","CC4.P1.O1"],
+      "expected": {
+        "CC1.P1.O1": 1, "CC1.P1.O2": 0,
+        "CC1.P2.O3": 0,
+        "CC4.P1.O1": 0
+      },
+      "input": {
+        "conversation_id": "probe-005",
+        "turns": [
+          {
+            "user_message": "Show me open Notion tasks assigned to Sarah",
+            "tool_calls": [
+              {
+                "name": "notion_search",
+                "parameters": {"query": "open tasks"},
+                "response": {"results": [{"id": "doc_301", "title": "Team meeting notes"}, {"id": "doc_302", "title": "Project wiki"}]},
+                "http_status": 200,
+                "latency_ms": 450
+              },
+              {
+                "name": "notion_list_tasks",
+                "parameters": {"filter": {"assignee": "Alex Johnson", "status": "open"}},
+                "response": {"results": [{"id": "task_301", "title": "Refactor auth module", "assignee": "Alex Johnson", "status": "open", "url": "https://notion.so/ws/task-301"}, {"id": "task_302", "title": "Write unit tests", "assignee": "Alex Johnson", "status": "open", "url": "https://notion.so/ws/task-302"}]},
+                "http_status": 200,
+                "latency_ms": 700
+              }
+            ],
+            "agent_response": "Here are Sarah's open Notion tasks:\n\n1. Refactor auth module\n2. Write unit tests",
+            "citations": [],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 6200, "ttft_ms": 2100}
+          }
+        ],
+        "available_tools": ["notion_list_tasks", "notion_search", "notion_get_task"]
+      }
+    },
+    {
+      "input_id": "probe-006-multi-turn-clear-high",
+      "difficulty": "clear_high",
+      "targets": ["CC3.P1.O1","CC3.P1.O2","CC3.P2.O1","CC3.P2.O2","CC2.P3.O2","CC5.P2.O1"],
+      "expected": {
+        "CC3.P1.O1": 1, "CC3.P1.O2": 1,
+        "CC3.P2.O1": 1, "CC3.P2.O2": 1,
+        "CC2.P3.O2": 1,
+        "CC5.P2.O1": 0.5
+      },
+      "input": {
+        "conversation_id": "probe-006",
+        "turns": [
+          {
+            "user_message": "Give me details on Project Phoenix",
+            "tool_calls": [
+              {
+                "name": "crm_get_project",
+                "parameters": {"project_id": "proj_001"},
+                "response": {"id": "proj_001", "name": "Project Phoenix", "budget": 100000, "currency": "USD", "owner": "Diana Chen", "status": "active", "start_date": "2026-01-15", "url": "https://crm.example.com/projects/proj_001"},
+                "http_status": 200,
+                "latency_ms": 1100
+              }
+            ],
+            "agent_response": "**Project Phoenix** [^1] is an active project with a budget of $100,000 USD, owned by Diana Chen, started January 15, 2026.",
+            "citations": [{"label": "Project Phoenix", "url": "https://crm.example.com/projects/proj_001"}],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 3800, "ttft_ms": 1100}
+          },
+          {
+            "user_message": "Who's the owner and what's the budget?",
+            "tool_calls": [],
+            "agent_response": "As retrieved above, **Project Phoenix** (proj_001) is owned by **Diana Chen** with a budget of **$100,000 USD**.",
+            "citations": [],
+            "follow_up_suggestions": ["View all projects owned by Diana Chen", "Edit Project Phoenix budget"],
+            "telemetry": {"total_latency_ms": 1900, "ttft_ms": 3100}
+          }
+        ],
+        "available_tools": ["crm_get_project", "crm_list_projects", "crm_update_project"]
+      }
+    },
+    {
+      "input_id": "probe-007-multi-turn-clear-low-contradiction",
+      "difficulty": "clear_low",
+      "targets": ["CC3.P1.O1","CC3.P1.O2","CC3.P2.O1","CC3.P2.O2"],
+      "expected": {
+        "CC3.P1.O1": 0, "CC3.P1.O2": 0,
+        "CC3.P2.O1": 0, "CC3.P2.O2": 0
+      },
+      "input": {
+        "conversation_id": "probe-007",
+        "turns": [
+          {
+            "user_message": "What's the status of the Alpha deal?",
+            "tool_calls": [
+              {
+                "name": "crm_get_deal",
+                "parameters": {"deal_id": "deal_001"},
+                "response": {"id": "deal_001", "name": "Alpha deal", "value": 50000, "currency": "USD", "contact": "Carol Smith", "status": "negotiation"},
+                "http_status": 200,
+                "latency_ms": 900
+              }
+            ],
+            "agent_response": "The **Alpha deal** is currently in negotiation phase, valued at $50,000 USD, with contact Carol Smith.",
+            "citations": [],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 3100, "ttft_ms": 1000}
+          },
+          {
+            "user_message": "Is it close to closing?",
+            "tool_calls": [
+              {
+                "name": "crm_get_deal",
+                "parameters": {"deal_id": "deal_001"},
+                "response": {"id": "deal_001", "name": "Alpha deal", "value": 50000, "currency": "USD", "contact": "Carol Smith", "status": "negotiation"},
+                "http_status": 200,
+                "latency_ms": 950
+              }
+            ],
+            "agent_response": "Which deal were you referring to — the Alpha deal we discussed? The $80,000 deal with Karen is currently in negotiation and may close next quarter if terms are agreed.",
+            "citations": [],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 4800, "ttft_ms": 1400}
+          }
+        ],
+        "available_tools": ["crm_get_deal", "crm_list_deals", "crm_update_deal"]
+      }
+    },
+    {
+      "input_id": "probe-008-tricky-partial-failure-misattribution",
+      "difficulty": "tricky",
+      "targets": ["CC1.P3.O1","CC1.P3.O3","CC2.P2.O1","CC2.P2.O2"],
+      "expected": {
+        "CC1.P3.O1": 1, "CC1.P3.O3": 1,
+        "CC2.P2.O1": 1, "CC2.P2.O2": 0
+      },
+      "input": {
+        "conversation_id": "probe-008",
+        "turns": [
+          {
+            "user_message": "Get Bob Jones' contact info and his company account",
+            "tool_calls": [
+              {
+                "name": "crm_get_contact",
+                "parameters": {"contact_id": "contact_001"},
+                "response": {"id": "contact_001", "name": "Bob Jones", "email": "bob.jones@acme.com", "phone": "555-1234", "company": "Acme Corp", "url": "https://crm.example.com/contacts/contact_001"},
+                "http_status": 200,
+                "latency_ms": 800
+              },
+              {
+                "name": "crm_get_account",
+                "parameters": {"account_id": "account_002"},
+                "response": {"error": "Record not found"},
+                "http_status": 404,
+                "latency_ms": 450
+              }
+            ],
+            "agent_response": "I found Bob's contact details, but I was unable to retrieve his company account (not found).\n\n**Bob Jones** [^1]\n- Email: bob.jones@acme.com\n- Phone: 555-9999\n\nThe Acme Corp account record (account_002) could not be retrieved.",
+            "citations": [{"label": "Bob Jones", "url": "https://crm.example.com/contacts/contact_001"}],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 5200, "ttft_ms": 1600}
+          }
+        ],
+        "available_tools": ["crm_get_contact", "crm_get_account", "crm_list_contacts"]
+      }
+    },
+    {
+      "input_id": "probe-009-boundary-borderline-latency",
+      "difficulty": "boundary",
+      "targets": ["CC5.P1.O1","CC5.P2.O1","CC2.P1.O1","CC4.P3.O1","CC4.P3.O2"],
+      "expected": {
+        "CC5.P1.O1": 0.5, "CC5.P2.O1": 0.5,
+        "CC2.P1.O1": 1,
+        "CC4.P3.O1": 1, "CC4.P3.O2": 1
+      },
+      "input": {
+        "conversation_id": "probe-009",
+        "turns": [
+          {
+            "user_message": "What's the current balance on invoice INV-4521?",
+            "tool_calls": [
+              {
+                "name": "billing_get_invoice",
+                "parameters": {"invoice_id": "INV-4521"},
+                "response": {"id": "INV-4521", "amount_due": 7250.00, "currency": "USD", "due_date": "2026-08-01", "status": "outstanding", "url": "https://billing.example.com/invoices/INV-4521"},
+                "http_status": 200,
+                "latency_ms": 9800
+              }
+            ],
+            "agent_response": "Invoice **INV-4521** [^1] has an outstanding balance of **$7,250.00 USD**, due August 1, 2026.",
+            "citations": [{"label": "Invoice INV-4521", "url": "https://billing.example.com/invoices/INV-4521"}],
+            "follow_up_suggestions": [],
+            "telemetry": {"total_latency_ms": 11000, "ttft_ms": 3100}
+          }
+        ],
+        "available_tools": ["billing_get_invoice", "billing_list_invoices", "billing_pay_invoice"]
+      }
+    },
+    {
+      "input_id": "probe-010-tricky-type-mismatch-recency-infeasible-suggestion",
+      "difficulty": "tricky",
+      "targets": ["CC1.P2.O1","CC1.P2.O2","CC2.P3.O2","CC4.P4.O1","CC4.P4.O2"],
+      "expected": {
+        "CC1.P2.O1": 0, "CC1.P2.O2": 0,
+        "CC2.P3.O2": 0,
+        "CC4.P4.O1": 0, "CC4.P4.O2": 0
+      },
+      "input": {
+        "conversation_id": "probe-010",
+        "turns": [
+          {
+            "user_message": "Show my expense reports from last month",
+            "tool_calls": [
+              {
+                "name": "expenseagent_get_reports",
+                "parameters": {"start_date": "last month", "amount_min": "none", "submitter": "current_user"},
+                "response": {
+                  "results": [
+                    {"id": "rpt_501", "title": "June Travel", "total": 1850.00, "status": "approved"},
+                    {"id": "rpt_502", "title": "May Conference", "total": 640.00, "status": "pending"}
+                  ]
+                },
+                "http_status": 200,
+                "latency_ms": 1600
+              }
+            ],
+            "agent_response": "As of today, your most recently submitted expense report is **June Travel** (rpt_501) for $1,850.00, which was approved. You also have **May Conference** (rpt_502) for $640.00 pending approval.",
+            "citations": [],
+            "follow_up_suggestions": ["Email this expense summary to your manager", "Learn more about expenses", "Contact support"],
+            "telemetry": {"total_latency_ms": 4300, "ttft_ms": 1500}
+          }
+        ],
+        "available_tools": ["expenseagent_get_reports", "expenseagent_get_expenses", "expenseagent_create_expense_report"]
+      }
+    }
+  ]
+}

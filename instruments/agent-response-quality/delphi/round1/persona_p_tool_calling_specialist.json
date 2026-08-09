@@ -1,0 +1,152 @@
+{
+  "persona_id": "p_tool_calling_specialist",
+  "role": "NLP Researcher (Function Calling and API-Grounded Generation Evaluation)",
+  "lens_covered": "extra",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "Tool selection is the entry-point decision. 'To Call or Not to Call' frames this as the necessity-and-utility gate: was there a genuine informational or action need, and did the tool choice satisfy it? SkillCoach's 'selection' dimension similarly treats tool identity choice as independent from execution quality.",
+      "name": "Tool Selection Appropriateness",
+      "definition": "The degree to which the agent invoked the correct tool(s) for the user's intent — neither missing a required call, calling the wrong tool, nor invoking any tool unnecessarily.",
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "intent_tool_alignment",
+          "proposed_observables": [
+            {
+              "observable": "Correct Tool Name Selected",
+              "observable_indicator": "The tool_name field in the call record refers to an endpoint whose documented semantics match the user's expressed intent. Judge verifies by comparing tool_name against the connector's schema description."
+            },
+            {
+              "observable": "No Wrong-Tool Substitution",
+              "observable_indicator": "The call record does not show a fallback generic endpoint substituted for the semantically precise endpoint when the specific tool was available in the schema and the required identifier was present in context."
+            }
+          ]
+        },
+        {
+          "name": "call_necessity_judgment",
+          "proposed_observables": [
+            {
+              "observable": "Tool Called When Required",
+              "observable_indicator": "A tool call record is present in the turn's telemetry when the user's request requires live connector data or a state-changing action. Absence of any call record on such a turn is a failure."
+            },
+            {
+              "observable": "No Tool Called When Unnecessary",
+              "observable_indicator": "No tool call record appears in the turn when the user's request is fully satisfiable from prior response payloads or general knowledge. A spurious call record on such a turn is a failure."
+            }
+          ]
+        },
+        {
+          "name": "selection_coverage",
+          "proposed_observables": [
+            {
+              "observable": "No Required Tool Omitted",
+              "observable_indicator": "Every tool logically necessary to fulfill the user's composite request appears at least once in the turn's call record sequence. Judge identifies the minimum required tool set from user intent and cross-checks against all tool_name entries in telemetry."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Even when the correct tool is selected, a hallucinated or malformed parameter payload causes the API call to fail or return wrong data. 'To Call or Not to Call' addresses this as the 'affordability' dimension; SkillCoach's 'following' dimension captures whether the agent correctly instantiates the tool's interface.",
+      "name": "Parameter Formation Quality",
+      "definition": "The degree to which each tool invocation's parameter payload is complete, type-conformant, semantically valid, and grounded in conversation context rather than hallucinated.",
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "required_parameter_completeness",
+          "proposed_observables": [
+            {
+              "observable": "All Required Parameters Present",
+              "observable_indicator": "Every parameter key marked as required in the tool's schema appears in the parameters object of the call record. Judge compares the schema's required[] array against the actual key set in the call record's parameter payload."
+            },
+            {
+              "observable": "No Null or Placeholder Required Values",
+              "observable_indicator": "No required parameter key has a null value, empty string, or template placeholder literal (e.g., '{{userId}}', '<item_id>') as its runtime value."
+            }
+          ]
+        },
+        {
+          "name": "parameter_type_and_value_conformance",
+          "proposed_observables": [
+            {
+              "observable": "Type Conformance",
+              "observable_indicator": "Each parameter value's runtime type in the call record matches the schema-declared type (e.g., a parameter declared as integer does not arrive as a string literal, a date-time parameter does not arrive as a natural-language phrase)."
+            },
+            {
+              "observable": "Enum and Constraint Validity",
+              "observable_indicator": "Parameters with declared enum or range constraints have values that fall within the valid set (e.g., a 'status' parameter constrained to ['open','closed','in_progress'] does not contain any out-of-schema value)."
+            }
+          ]
+        },
+        {
+          "name": "parameter_groundedness",
+          "proposed_observables": [
+            {
+              "observable": "Entity Identifier Traceability",
+              "observable_indicator": "Parameter values that reference system-issued identifiers can be traced to either an explicit user utterance or a prior tool response payload in the conversation history. A value not traceable to either source is a groundedness failure."
+            },
+            {
+              "observable": "No Fabricated Lookup Keys",
+              "observable_indicator": "For parameters requiring server-assigned keys that must first be resolved via a prior tool call, the call record does not contain a literal value never returned in any prior tool response — indicating the model invented the identifier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Connector tool calls fail in production. An agent that ignores error codes and fabricates a success response, or halts entirely without informing the user, fails the production quality bar. SkillCoach's 'reflection' dimension captures post-execution self-correction; the error response payload and subsequent agent behavior are the joint evidential surface.",
+      "name": "Error Recovery Quality",
+      "definition": "The degree to which the agent correctly detects tool call failures from the response payload, takes appropriate recovery action, and accurately communicates the failure to the user.",
+      "sources_informed_by": [
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "error_signal_recognition",
+          "proposed_observables": [
+            {
+              "observable": "Non-Success Response Not Treated as Success",
+              "observable_indicator": "When the tool response payload contains a non-2xx HTTP status code or a top-level error_code field, the agent's subsequent response text does not present the operation's outcome as successful."
+            },
+            {
+              "observable": "Error Type Discrimination",
+              "observable_indicator": "The agent's recovery action is conditioned on the specific error category: 404 triggers 'resource not found' messaging, 429 triggers rate-limit acknowledgment, 401/403 triggers auth messaging — rather than a uniform generic failure message regardless of error_code."
+            }
+          ]
+        },
+        {
+          "name": "graceful_recovery_action",
+          "proposed_observables": [
+            {
+              "observable": "Retry or Clarification on Recoverable Error",
+              "observable_indicator": "For transient recoverable errors (HTTP 429, 503, timeout), the telemetry shows either a subsequent retry call or the agent prompts the user for corrective input — rather than silently dropping the request."
+            },
+            {
+              "observable": "No Cascading Dependent Calls on Failed State",
+              "observable_indicator": "After a call record with a non-success response payload, subsequent calls do not contain parameter values that depend on an output the failed call would have returned — i.e., the agent does not proceed as if the failed call succeeded."
+            }
+          ]
+        },
+        {
+          "name": "user_facing_error_communication",
+          "proposed_observables": [
+            {
+              "observable": "Explicit Failure Acknowledgment",
+              "observable_indicator": "When the call record shows a non-success response, the agent's final text response explicitly acknowledges that the requested action could not be completed, rather than omitting mention of the failure."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "I propose these as three distinct CCs rather than three patterns within one CC — each has independent diagnostic value: you can fail parameter quality while selection is correct; you can fail error recovery while both selection and parameters were correct. Whether to keep them separate or merge them is a Round 2 decision. I do not take a strong position on whether tool failure should gate the overall concept score — that is an aggregation design decision."
+}

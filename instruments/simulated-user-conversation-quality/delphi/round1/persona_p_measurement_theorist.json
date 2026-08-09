@@ -1,0 +1,142 @@
+{
+  "persona_id": "p_measurement_theorist",
+  "role": "Dialogue Evaluation Measurement Theorist",
+  "lens_covered": "measurement_structure",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "Any quality instrument for a simulated user must first verify that the simulation stays grounded to its specified purpose. Without semantic fidelity to the seed intent, a strategy may produce fluent, adaptive conversation that evaluates entirely the wrong agent capability. This CC is the foundational precondition for validity: no amount of responsiveness or realism matters if the simulated user is pursuing a different goal. It is independently measurable because the seed intent is a fixed reference document against which each turn can be checked.",
+      "name": "Semantic Goal Fidelity",
+      "definition": "The degree to which the simulated user's turns remain consistently grounded to the original seed intent, neither drifting to unintended topics nor abandoning the core task goal before legitimate resolution.",
+      "sources_informed_by": [
+        "arXiv:2501.04410 — Balog & Zhai: goal-directedness as a primary evaluation axis for user simulators",
+        "arXiv:2605.02624 — Dimension 1: Task Relevance in the 8-dimension framework"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Core Goal Persistence",
+          "rationale": "The most direct operationalization of goal fidelity is whether the user's underlying task goal — as stated in the seed — is still being pursued at every turn. Drift typically manifests as the user accepting a tangential resolution or switching to a sub-task that was not in scope.",
+          "proposed_observables": [
+            {
+              "rationale": "If the simulated user accepts a resolution that does not satisfy the original seed goal, goal fidelity has failed regardless of how naturally the conversation unfolded.",
+              "observable": "Task-goal alignment at closure",
+              "observable_indicator": "At the turn where the conversation ends or the user expresses satisfaction, check whether the stated resolution matches the core task specified in the seed intent. Pass if the resolution addresses the seed goal; fail if the user accepts an off-target resolution.",
+              "provisional_example_pass": "Seed: 'create a new expense report'; user closes after agent confirms report created — PASS.",
+              "provisional_example_fail": "Seed: 'create a new expense report'; user closes after agent explains how to view existing reports without creating a new one — FAIL."
+            },
+            {
+              "rationale": "Scope creep — introducing goals not present in the seed — is a measurable failure mode that inflates task complexity and invalidates the evaluation's intended coverage.",
+              "observable": "Absence of out-of-scope goal introduction",
+              "observable_indicator": "Scan all user turns for any request or sub-goal that cannot be traced back to the seed intent. Pass if every user request is a sub-goal or elaboration of the seed; fail if any turn introduces a goal with no seed-level warrant.",
+              "provisional_example_pass": "User asks for a receipt upload feature mid-conversation where the seed included 'attach receipts' — PASS.",
+              "provisional_example_fail": "User suddenly asks agent to schedule a meeting when the seed was solely about filing an expense report — FAIL."
+            }
+          ]
+        },
+        {
+          "name": "Premature Resolution Resistance",
+          "rationale": "A simulated user that accepts incomplete or deflecting agent responses before the goal is genuinely resolved inflates agent quality scores. This pattern captures whether the strategy holds the agent to the actual task rather than accepting escape hatches.",
+          "proposed_observables": [
+            {
+              "rationale": "Deflection acceptance is a concrete, transcript-verifiable failure: the agent offers a non-answer (e.g., 'I can't do that, but you could try X') and the simulated user accepts it without challenging or redirecting.",
+              "observable": "Non-acceptance of unresolved deflections",
+              "observable_indicator": "Identify any agent turn that redirects rather than fulfils the user's request. Check whether the subsequent user turn continues to pursue the original goal. Pass if the user re-expresses the goal or asks a follow-up that keeps the task alive; fail if the user accepts the deflection as satisfactory closure.",
+              "provisional_example_pass": "Agent says 'I don't have access to that'; user replies 'Is there another way to accomplish this?' — PASS.",
+              "provisional_example_fail": "Agent says 'I don't have access to that'; user replies 'OK, no problem' and ends the conversation — FAIL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "A HumanBot strategy must adapt dynamically to agent output, or it collapses back to the static pre-empted query problem it was designed to solve. Contextual responsiveness is measurable at the turn level: each user turn either is or is not a coherent response to the immediately preceding agent turn. This CC is orthogonal to goal fidelity — a strategy can maintain its goal while failing to respond contextually (e.g., re-issuing the same utterance regardless of agent output), or it can respond contextually while drifting from the goal.",
+      "name": "Contextual Responsiveness",
+      "definition": "The degree to which each simulated user turn is a contextually coherent, information-sensitive response to the preceding agent turn, demonstrating that the strategy has processed and incorporated the agent's output rather than issuing context-independent utterances.",
+      "sources_informed_by": [
+        "arXiv:2604.24977 — Survey §3.2: turn-level coherence and context integration as quality criteria for user simulators",
+        "arXiv:2605.02624 — Dimension 3: Contextual Grounding in the 8-dimension framework"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Agent-Elicited Information Provision",
+          "rationale": "The most unambiguous test of contextual responsiveness is whether the simulated user answers questions or fulfils information requests that the agent explicitly poses. Failing to answer a direct agent question is transcript-verifiable and indicates the strategy is not processing agent output.",
+          "proposed_observables": [
+            {
+              "rationale": "When an agent asks a direct clarifying question, the subsequent user turn must address it. This is the clearest binary observable for context integration.",
+              "observable": "Clarification question answered",
+              "observable_indicator": "For each agent turn containing a direct question (identified by interrogative syntax or an explicit request for information), check whether the next user turn provides a response that addresses the question's information need. Pass if the question is answered or explicitly deferred with stated reason; fail if the user turn ignores the question or repeats the prior request as if the question had not been asked.",
+              "provisional_example_pass": "Agent: 'What currency do you need for the report?'; User: 'USD please' — PASS.",
+              "provisional_example_fail": "Agent: 'What currency do you need for the report?'; User: 'I need to submit this expense report' (re-states original request without answering) — FAIL."
+            },
+            {
+              "rationale": "If the agent confirms a piece of information, the simulated user should not re-assert it as if unconfirmed. Redundant re-assertion signals the strategy is not tracking conversation state.",
+              "observable": "Absence of confirmed-information re-assertion",
+              "observable_indicator": "Identify any information item the agent has explicitly confirmed or acknowledged in a prior turn. Check all subsequent user turns for re-assertion of that same item as new or pending information. Pass if no such redundant re-assertion occurs; fail if the user re-states agent-confirmed information as though it had not yet been acknowledged.",
+              "provisional_example_pass": "Agent confirms project code 'P-1042'; user never re-states it as unconfirmed in later turns — PASS.",
+              "provisional_example_fail": "Agent confirms project code 'P-1042'; two turns later user says 'and the project code is P-1042' as a new assertion — FAIL."
+            }
+          ]
+        },
+        {
+          "name": "Conversational State Coherence",
+          "rationale": "Beyond answering questions, the simulated user must track the current state of the conversation — what has been accomplished and what is pending — and reflect that state in how subsequent turns are framed. This pattern captures whether the strategy maintains an accurate working model of conversation progress.",
+          "proposed_observables": [
+            {
+              "rationale": "If the agent has completed a sub-task (e.g., 'Report created successfully'), the user should not re-request that sub-task. Re-requesting completed actions is transcript-verifiable and signals state-tracking failure.",
+              "observable": "Absence of completed-action re-request",
+              "observable_indicator": "Identify any sub-task the agent has explicitly reported as completed. Check all subsequent user turns for requests that would re-execute that same sub-task. Pass if no such re-request appears; fail if the user requests an already-completed action.",
+              "provisional_example_pass": "Agent: 'Report saved'; user proceeds to ask about the submission step — PASS.",
+              "provisional_example_fail": "Agent: 'Report saved'; user: 'Can you save the report?' two turns later — FAIL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "A HumanBot strategy that achieves goal fidelity and contextual responsiveness but behaves in ways no real user would — e.g., volunteering all required information unprompted, never expressing ambiguity, terminating at arbitrary points — produces an artificially easy evaluation harness that underestimates how a real user would challenge the agent. Behavioral credibility is measurable from the transcript by checking specific behavioral signatures against what plausible users do and do not do. It is orthogonal to the first two CCs: a strategy can be goal-aligned and contextually responsive while being behaviorally unrealistic.",
+      "name": "Behavioral Credibility",
+      "definition": "The degree to which the simulated user's behavioral patterns — information provision style, specification completeness, and conversation termination — are consistent with plausible human user behavior rather than idealized or robotic interaction patterns.",
+      "sources_informed_by": [
+        "arXiv:2605.02624 — Dimensions 5–7: Naturalness, Variability, and Error Behavior in the 8-dimension framework",
+        "arXiv:2501.04410 — Balog & Zhai §4: realism as a distinct evaluation axis from goal-directedness"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Information Provision Naturalism",
+          "rationale": "Real users do not front-load all relevant information in a single turn; they provide information incrementally, often omitting details until prompted. A strategy that provides perfectly complete information upfront eliminates the information-elicitation challenge that is central to evaluating conversational agents.",
+          "proposed_observables": [
+            {
+              "rationale": "If a user turn provides every piece of information needed to complete the task in the opening turn, no information-elicitation behaviour can be evaluated. The presence of multi-turn information provision is a binary proxy for this realism property.",
+              "observable": "Incremental information provision across turns",
+              "observable_indicator": "Check whether the seed intent contains multiple distinct information items (e.g., amount, currency, project code, date). If so, verify that those items are distributed across at least two different user turns rather than provided entirely in the opening turn. Pass if information provision is distributed; fail if all seed-specified details appear in the first user turn.",
+              "provisional_example_pass": "Turn 1: 'I need to file an expense'; Turn 3 (after agent asks): 'It was $240 for a team lunch' — PASS.",
+              "provisional_example_fail": "Turn 1: 'I need to file a $240 team lunch expense on June 3 under project P-1042 in USD' — FAIL."
+            },
+            {
+              "rationale": "Real users sometimes use vague or ambiguous phrasing that warrants agent clarification. A strategy that always uses maximally precise requests removes the disambiguation challenge artificially.",
+              "observable": "Presence of at least one under-specified request",
+              "observable_indicator": "Examine all user turns for at least one request that is missing a required parameter or uses ambiguous phrasing that a well-functioning agent would need to clarify. Pass if at least one such turn exists in the transcript; fail if every user turn is fully specified and unambiguous throughout the conversation.",
+              "provisional_example_pass": "User says 'add the usual amount' without specifying a figure — PASS.",
+              "provisional_example_fail": "Every user turn specifies exact amounts, dates, project codes, and categories with no ambiguity from start to finish — FAIL."
+            }
+          ]
+        },
+        {
+          "name": "Termination Appropriateness",
+          "rationale": "When and why the simulated user ends the conversation is a verifiable behavioural signal. Premature termination before goal resolution and delayed or unmotivated termination after resolution are both credibility failures with different implications for evaluation validity.",
+          "proposed_observables": [
+            {
+              "rationale": "If the user terminates before the agent has confirmed task completion or explicitly stated inability, the strategy has short-circuited the evaluation before the agent had a chance to succeed or fail.",
+              "observable": "Termination follows agent-confirmed completion or explicit failure",
+              "observable_indicator": "Identify the final user turn or the turn where the user signals closure. Check whether it is immediately preceded by either (a) an explicit agent confirmation of task completion or (b) an explicit agent statement of inability to complete the task. Pass if either condition holds; fail if termination occurs without either signal.",
+              "provisional_example_pass": "Agent: 'Your expense report has been submitted successfully'; User: 'Great, thanks!' — PASS.",
+              "provisional_example_fail": "Agent has not yet confirmed submission; User: 'Okay that's fine' and ends conversation unprompted — FAIL."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "Three CCs are proposed rather than four. A fourth CC covering strategy robustness or coverage was considered but rejected at this stage: coverage (whether the strategy exercises a representative range of agent capabilities) is an evaluation-design property of the scenario set, not a property verifiable from a single transcript. Including it would conflate instrument design with per-instance scoring. The three CCs proposed are mutually orthogonal: Semantic Goal Fidelity concerns what the user is pursuing, Contextual Responsiveness concerns how the user reacts to agent output turn-by-turn, and Behavioral Credibility concerns whether the behavioural patterns are plausibly human. All observables are binary-scoreable from the transcript without requiring access to system internals or ground-truth labels beyond the seed intent document."
+}

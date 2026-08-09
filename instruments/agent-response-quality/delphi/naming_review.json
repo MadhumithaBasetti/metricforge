@@ -1,0 +1,104 @@
+{
+  "stage": "S3b Naming and Distinctness Review",
+  "renames": [
+    {
+      "node_id": "CC1.P1.O2",
+      "level": "observable",
+      "old_name": "No Spurious Tool Calls",
+      "new_name": "No Unused Tool Calls Made",
+      "rename_rationale": "Both CC1.P1.O2 and CC1.P1.O3 opened with 'No … Tool Calls', creating structural symmetry that obscured the excess-vs-absent contrast for non-expert judges."
+    },
+    {
+      "node_id": "CC1.P1.O3",
+      "level": "observable",
+      "old_name": "No Missing Required Tool Calls",
+      "new_name": "All Needed Tool Calls Were Made",
+      "rename_rationale": "Affirmative framing ('All Needed…') sharply contrasts with the negating framing of O2, eliminating the confusable parallel structure."
+    },
+    {
+      "node_id": "CC2.P2",
+      "level": "pattern",
+      "old_name": "Citation Record Integrity",
+      "new_name": "Citation Factual Accuracy",
+      "rename_rationale": "'Citation Record Integrity' and 'Citation Usability' (CC4.P3) both contain 'Citation' and could be mistaken for measuring the same thing. 'Citation Factual Accuracy' surfaces the factual-binding nature; 'Citation Presentation and Navigability' surfaces the UI/UX nature."
+    },
+    {
+      "node_id": "CC4.P3",
+      "level": "pattern",
+      "old_name": "Citation Usability",
+      "new_name": "Citation Presentation and Navigability",
+      "rename_rationale": "Clarifies that this pattern measures how citations are formatted and navigable for users, not whether they are factually accurate (CC2.P2)."
+    },
+    {
+      "node_id": "CC4.P4.O1",
+      "level": "observable",
+      "old_name": "Follow-up Suggestions Are Contextually Specific",
+      "new_name": "Suggestions Reference Current Conversation",
+      "rename_rationale": "Both CC4.P4 observables began 'Follow-up Suggestions…' — a judge might mark both true whenever suggestions 'seem reasonable' without separating conversation-relevance from connector-feasibility."
+    },
+    {
+      "node_id": "CC4.P4.O2",
+      "level": "observable",
+      "old_name": "Follow-up Suggestions Map to Actual Connector Capabilities",
+      "new_name": "Suggestions Are Connector-Feasible",
+      "rename_rationale": "Short, distinct framing contrasts with O1's 'Reference Current Conversation', making the two criteria clearly orthogonal."
+    }
+  ],
+  "reviewed_pairs": [
+    {
+      "pair_id": 1,
+      "a_id": "CC1.P1.O2",
+      "b_id": "CC1.P1.O3",
+      "similarity": 0.654,
+      "verdict": "confusable",
+      "verdict_rationale": "Both names opened with 'No … Tool Calls' — structural symmetry obscured the excess-vs-absent contrast for non-expert judges.",
+      "action": "renamed_both"
+    },
+    {
+      "pair_id": 2,
+      "a_id": "CC1.P3",
+      "b_id": "CC3.P1",
+      "similarity": 0.623,
+      "verdict": "not_confusable",
+      "verdict_rationale": "Incidental similarity from word count; concepts are entirely different (API error recovery vs. cross-turn memory).",
+      "action": "no_change"
+    },
+    {
+      "pair_id": 3,
+      "a_id": "CC2.P2",
+      "b_id": "CC4.P3",
+      "similarity": 0.605,
+      "verdict": "confusable",
+      "verdict_rationale": "Both contain 'Citation' and could be mistaken for measuring the same thing. CC2.P2 checks factual binding; CC4.P3 checks UI presentation.",
+      "action": "renamed_both"
+    },
+    {
+      "pair_id": 4,
+      "a_id": "CC1.P2.O2",
+      "b_id": "CC1.P2.O3",
+      "similarity": 0.600,
+      "verdict": "not_confusable",
+      "verdict_rationale": "Despite shared 'Parameter' prefix, the distinct suffixes ('Type and Constraint Conformance' vs. 'Grounded in Conversation Context') convey orthogonal criteria clearly.",
+      "action": "no_change"
+    },
+    {
+      "pair_id": 5,
+      "a_id": "CC4.P4.O1",
+      "b_id": "CC4.P4.O2",
+      "similarity": 0.590,
+      "verdict": "confusable",
+      "verdict_rationale": "Both began 'Follow-up Suggestions…' — a judge might conflate conversation-relevance and connector-feasibility as both being 'suggestion appropriateness'.",
+      "action": "renamed_both"
+    },
+    {
+      "pair_id": 6,
+      "a_id": "CC2.P1.O2",
+      "b_id": "CC2.P3.O2",
+      "similarity": 0.571,
+      "verdict": "not_confusable",
+      "verdict_rationale": "Shared structural vocabulary ('claims', 'payload') is incidental; the claim types in each name are fully distinct (aggregates/superlatives vs. recency/causal).",
+      "action": "no_change"
+    }
+  ],
+  "generated_by": "naming-distinctness-review v1 (S3b)"
+}

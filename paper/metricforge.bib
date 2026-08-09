@@ -1,0 +1,222 @@
+%% ==========================================================================
+%% metricforge.bib — references for the MetricForge CODS-YRS 2026 paper
+%% Style: ACM-Reference-Format
+%%
+%% Only entries actually \cite{}-d in main.tex render in the reference list.
+%% Verified entries are active; the "STAGED" block at the bottom holds extra
+%% ammunition (survey + bias literature). Un-comment an entry AND add a
+%% \cite in the text to make it appear — but VERIFY its author list first.
+%% ==========================================================================
+
+@inproceedings{wallach2025,
+  author    = {Wallach, Hanna and Desai, Meera and Cooper, A. Feder and
+               Wang, Angelina and Atalla, Chad and Barocas, Solon and
+               Blodgett, Su Lin and Chouldechova, Alexandra and Corvi, Emily and
+               Dow, P. Alex and Garcia-Gathright, Jean and Olteanu, Alexandra and
+               Pangakis, Nicholas and Reed, Stefanie and Sheng, Emily and
+               Vann, Dan and Vaughan, Jennifer Wortman and Vogel, Matthew and
+               Washington, Hannah and Jacobs, Abigail Z.},
+  title     = {Position: Evaluating Generative {AI} Systems Is a Social Science
+               Measurement Challenge},
+  booktitle = {Proceedings of the 42nd International Conference on Machine
+               Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  year      = {2025},
+  publisher = {PMLR},
+  eprint    = {2502.00561},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CY}
+}
+
+@techreport{krippendorff2011,
+  author      = {Krippendorff, Klaus},
+  title       = {Computing {Krippendorff's} Alpha-Reliability},
+  institution = {University of Pennsylvania, Annenberg School for Communication},
+  type        = {Departmental Papers (ASC)},
+  year        = {2011},
+  note        = {\url{https://repository.upenn.edu/asc_papers/43}}
+}
+
+@inproceedings{liu2023geval,
+  author    = {Liu, Yang and Iter, Dan and Xu, Yichong and Wang, Shuohang and
+               Xu, Ruochen and Zhu, Chenguang},
+  title     = {{G-Eval}: {NLG} Evaluation Using {GPT-4} with Better Human
+               Alignment},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in
+               Natural Language Processing},
+  year      = {2023},
+  address   = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  pages     = {2511--2522},
+  doi       = {10.18653/v1/2023.emnlp-main.153}
+}
+
+@inproceedings{zheng2023,
+  author    = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and
+               Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and
+               Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and
+               Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
+  title     = {Judging {LLM-as-a-Judge} with {MT-Bench} and {Chatbot Arena}},
+  booktitle = {Advances in Neural Information Processing Systems 36
+               (NeurIPS 2023) Datasets and Benchmarks Track},
+  year      = {2023},
+  eprint    = {2306.05685},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@inproceedings{shankar2024,
+  author    = {Shankar, Shreya and Zamfirescu-Pereira, J.D. and
+               Hartmann, Bj\"orn and Parameswaran, Aditya G. and Arawjo, Ian},
+  title     = {Who Validates the Validators? Aligning {LLM}-Assisted Evaluation
+               of {LLM} Outputs with Human Preferences},
+  booktitle = {Proceedings of the 37th Annual ACM Symposium on User Interface
+               Software and Technology (UIST '24)},
+  year      = {2024},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3654777.3676450},
+  eprint    = {2404.12272},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.HC}
+}
+
+%% --- LLM-as-a-judge application domains + survey (cited in Intro/Related) ---
+@inproceedings{saadfalcon2024ares,
+  author    = {Saad-Falcon, Jon and Khattab, Omar and Potts, Christopher and
+               Zaharia, Matei},
+  title     = {{ARES}: An Automated Evaluation Framework for
+               Retrieval-Augmented Generation Systems},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter
+               of the Association for Computational Linguistics: Human Language
+               Technologies (NAACL-HLT)},
+  year      = {2024},
+  eprint    = {2311.09476},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@article{es2024ragas,
+  author  = {Es, Shahul and James, Jithin and Espinosa-Anke, Luis and
+             Schockaert, Steven},
+  title   = {{RAGAS}: Automated Evaluation of Retrieval Augmented Generation},
+  journal = {arXiv preprint arXiv:2309.15217},
+  year    = {2023},
+  eprint  = {2309.15217},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@article{zhuge2024agent,
+  author  = {Zhuge, Mingchen and Zhao, Changsheng and Ashley, Dylan and Wang,
+             Wenyi and Khizbullin, Dmitrii and Xiong, Yunyang and Liu, Zechun
+             and Chang, Ernie and Krishnamoorthi, Raghuraman and others},
+  title   = {{Agent-as-a-Judge}: Evaluate Agents with Agents},
+  journal = {arXiv preprint arXiv:2410.10934},
+  year    = {2024},
+  eprint  = {2410.10934},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+
+@article{gu2024survey,
+  author  = {Gu, Jiawei and others},
+  title   = {A Survey on {LLM-as-a-Judge}},
+  journal = {arXiv preprint arXiv:2411.15594},
+  year    = {2024},
+  eprint  = {2411.15594},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+%% --- Actionability / practitioner evals + multi-turn + user simulators -----
+@misc{hamel2024evals,
+  author       = {Husain, Hamel},
+  title        = {{LLM} Evals: Everything You Need to Know},
+  year         = {2024},
+  howpublished = {\url{https://hamel.dev/blog/posts/evals-faq/}},
+  note         = {Accessed 2026-08-07}
+}
+
+@article{laban2025lost,
+  author  = {Laban, Philippe and Hayashi, Hiroaki and Zhou, Yingbo and
+             Neville, Jennifer},
+  title   = {{LLMs} Get Lost in Multi-Turn Conversation},
+  journal = {arXiv preprint arXiv:2505.06120},
+  year    = {2025},
+  eprint  = {2505.06120},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@inproceedings{dou2025simulatorarena,
+  author    = {Dou, Yao and Galley, Michel and Peng, Baolin and Kedzie, Chris
+               and Cai, Weixin and Ritter, Alan and Quirk, Chris and Xu, Wei
+               and Gao, Jianfeng},
+  title     = {{SimulatorArena}: Are User Simulators Reliable Proxies for
+               Multi-Turn Evaluation of {AI} Assistants?},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in
+               Natural Language Processing (EMNLP)},
+  year      = {2025},
+  eprint    = {2510.05444},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@article{mehri2025goalalign,
+  author  = {Mehri, Shuhaib and Yang, Xiaocheng and Kim, Takyoung and
+             Tur, Gokhan and Mehri, Shikib and Hakkani-T\"ur, Dilek},
+  title   = {Goal Alignment in {LLM}-Based User Simulators for
+             Conversational {AI}},
+  journal = {arXiv preprint arXiv:2507.20152},
+  year    = {2025},
+  eprint  = {2507.20152},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+%% --- Opportunity score (product management) grounding for Case 3 -----------
+@misc{carrascal2021oppscore,
+  author       = {Carrascal, Juan Pablo},
+  title        = {What Is the Opportunity Score? (And How to Calculate It)},
+  year         = {2021},
+  howpublished = {\url{https://medium.com/uxr-microsoft/what-is-the-opportunity-score-and-how-to-obtain-it-bb81fcbf79b7}},
+  note         = {UXR @ Microsoft, Medium. Accessed 2026-08-07}
+}
+
+@misc{jtbd2020oppscore,
+  author       = {{Jobs-to-be-Done (jtbd.one)}},
+  title        = {How to Use the Opportunity Score to Prioritize Your Product
+                  Roadmap},
+  howpublished = {\url{https://www.jtbd.one/p/how-to-use-the-opportunity-score}},
+  note         = {Accessed 2026-08-07}
+}
+
+%% ==========================================================================
+%% STAGED (present but uncited) — extra grounding if you want it. arXiv IDs are
+%% verified. BibTeX ignores uncited entries, so these stay inert until you add a
+%% \cite. NOTE: `%` is NOT a comment in BibTeX, so these are kept as valid
+%% entries rather than percent-commented. VERIFY each full author list (replace
+%% the "and others" placeholders) before you cite it.
+%% ==========================================================================
+
+@article{positionbias2024,
+  author  = {Shi, Lin and others},
+  title   = {Judging the Judges: A Systematic Study of Position Bias in
+             {LLM-as-a-Judge}},
+  journal = {arXiv preprint arXiv:2406.07791},
+  year    = {2024},
+  eprint  = {2406.07791},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@article{selfpreference2024,
+  author  = {Wu, Xinyi and others},
+  title   = {Self-Preference Bias in {LLM-as-a-Judge}},
+  journal = {arXiv preprint arXiv:2410.21819},
+  year    = {2024},
+  eprint  = {2410.21819},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}

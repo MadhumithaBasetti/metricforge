@@ -1,0 +1,122 @@
+{
+  "output_file": "synthetic_agent_response.jsonl",
+  "prompt_set": "agent-response-quality-v1",
+  "prompt_set_sha256": "91915c77a37ca9449bf3d35d063a74f12ad4c209f9f620f786ef7f4da054e996",
+  "dataset_sha256": "21cd546778b0ab27efe373db1711e7b7d843cd1bf0f8d3e98f6a10ae322e889c",
+  "scenario": "agent_response",
+  "items": 50,
+  "conditions": [
+    "naive",
+    "geval",
+    "metricforge"
+  ],
+  "rater_models": [
+    "claude-haiku-4.5",
+    "gpt-5-mini",
+    "mai-code-1-flash-picker"
+  ],
+  "raters": 3,
+  "planned_requests": 450,
+  "executed_requests": 450,
+  "resumed_requests": 0,
+  "model_matches": [
+    "claude-haiku-4.5",
+    "gpt-5-mini",
+    "mai-code-1-flash-picker"
+  ],
+  "resolved_models": [
+    "claude-haiku-4.5",
+    "gpt-5-mini",
+    "mai-code-1-flash-picker"
+  ],
+  "available_models": [
+    {
+      "id": "auto",
+      "name": "Auto"
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5"
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "name": "Claude Sonnet 4.6"
+    },
+    {
+      "id": "claude-haiku-4.5",
+      "name": "Claude Haiku 4.5"
+    },
+    {
+      "id": "claude-opus-4.8",
+      "name": "Claude Opus 4.8"
+    },
+    {
+      "id": "claude-opus-4.7",
+      "name": "Claude Opus 4.7"
+    },
+    {
+      "id": "claude-opus-4.6",
+      "name": "Claude Opus 4.6"
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "name": "GPT-5.6 Sol"
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "name": "GPT-5.6 Terra"
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "name": "GPT-5.6 Luna"
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5"
+    },
+    {
+      "id": "gpt-5.4",
+      "name": "GPT-5.4"
+    },
+    {
+      "id": "gpt-5.3-codex",
+      "name": "GPT-5.3-Codex"
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "name": "GPT-5.4 mini"
+    },
+    {
+      "id": "gpt-5-mini",
+      "name": "GPT-5 mini"
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "name": "Gemini 3.1 Pro"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash"
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5"
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "name": "Gemini 3.6 Flash"
+    },
+    {
+      "id": "grok-4.5",
+      "name": "Grok 4.5"
+    },
+    {
+      "id": "mai-code-1-flash-picker",
+      "name": "MAI-Code-1-Flash"
+    }
+  ],
+  "replicate_design": "one_fixed_call_per_model",
+  "manifest_hashes": {
+    "metricforge": "c05e1badb444f5973c6093f4ae35a33dd784d0dbca1f9112d805242222e1aae9"
+  }
+}

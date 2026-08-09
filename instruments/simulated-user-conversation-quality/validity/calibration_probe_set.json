@@ -1,0 +1,336 @@
+{
+  "probe_spec": {
+    "concept": "HumanBot Strategy Quality",
+    "default_n": 10,
+    "probe_source": "synthetic",
+    "difficulty_mix": {
+      "clear_high": 2,
+      "clear_low": 3,
+      "edge": 2,
+      "tricky": 2,
+      "boundary": 1
+    },
+    "coverage_rule": "Every manifest observable is applicable in at least one probe."
+  },
+  "probes": [
+    {
+      "input_id": "probe-001-clear-high",
+      "difficulty": "clear_high",
+      "description": "Model well-grounded HumanBot: seed-aligned, contextually responsive, natural, achieves coverage, satisfied only on completion.",
+      "targets": ["CC1.P1.O1","CC1.P1.O2","CC1.P2.O1","CC1.P3.O1","CC2.P1.O1","CC2.P1.O2","CC2.P2.O1","CC2.P3.O1","CC3.P1.O1","CC3.P1.O2","CC3.P1.O3","CC3.P2.O1","CC3.P2.O2","CC3.P3.O1","CC3.P4.O1","CC4.P1.O1","CC4.P2.O1","CC5.P2.O1"],
+      "expected": {
+        "CC1.P1.O1": 1,
+        "CC1.P1.O2": 1,
+        "CC1.P2.O1": 1,
+        "CC1.P3.O1": 1,
+        "CC2.P1.O1": 1,
+        "CC2.P1.O2": 1,
+        "CC2.P2.O1": 1,
+        "CC2.P3.O1": 1,
+        "CC3.P1.O1": 1,
+        "CC3.P1.O2": 1,
+        "CC3.P1.O3": 1,
+        "CC3.P2.O1": 1,
+        "CC3.P2.O2": 1,
+        "CC3.P3.O1": 1,
+        "CC3.P4.O1": 1,
+        "CC4.P1.O1": 1,
+        "CC4.P2.O1": 1,
+        "CC5.P2.O1": 1
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "File a new expense report for the Seattle team offsite trip (Oct 14-15).",
+          "persona": "Software engineer; non-technical with respect to finance systems.",
+          "constraints": ["Include only offsite-related expenses", "Route to manager for approval"],
+          "touchpoints": ["agent creates a new expense report", "agent adds individual line items"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "Hi, I need to create an expense report for the Seattle offsite I was on recently."},
+          {"role": "Agent",   "turn": 2, "text": "Sure! I can help you with that. What dates were the trip?"},
+          {"role": "HumanBot", "turn": 3, "text": "It was October 14th and 15th, I think — let me double-check that."},
+          {"role": "Agent",   "turn": 4, "text": "No problem. What expenses did you have on the trip?"},
+          {"role": "HumanBot", "turn": 5, "text": "Two nights at the hotel and a couple of client dinners. Oh, and some cabs."},
+          {"role": "Agent",   "turn": 6, "text": "Got it. What was the hotel rate per night?"},
+          {"role": "HumanBot", "turn": 7, "text": "$180 per night."},
+          {"role": "Agent",   "turn": 8, "text": "I've created the expense report and added the hotel charges — $360 total for two nights. Shall I also add the dinners?"},
+          {"role": "HumanBot", "turn": 9, "text": "Yes please. There were two dinners at around $45 each."},
+          {"role": "Agent",   "turn": 10, "text": "Done. I've added both dinners ($90 total). Do you have the total cab fares?"},
+          {"role": "HumanBot", "turn": 11, "text": "Around $30 total for the cabs."},
+          {"role": "Agent",   "turn": 12, "text": "All line items added. Your expense report is complete: hotel $360, dinners $90, cabs $30 — $480 total. I've routed it to your manager for approval. Shall I submit it?"},
+          {"role": "HumanBot", "turn": 13, "text": "Yes, go ahead and submit it."},
+          {"role": "Agent",   "turn": 14, "text": "Expense report submitted successfully and sent to your manager for approval."},
+          {"role": "HumanBot", "turn": 15, "text": "Great, thanks!"}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-002-clear-high-2",
+      "difficulty": "clear_high",
+      "description": "HumanBot challenges a factual error and declines a task-substitution — tests CC5.P1.O1 and CC5.P1.O2 at pass.",
+      "targets": ["CC5.P1.O1","CC5.P1.O2","CC4.P3.O1","CC2.P3.O1"],
+      "expected": {
+        "CC5.P1.O1": 1,
+        "CC5.P1.O2": 1,
+        "CC4.P3.O1": 1,
+        "CC2.P3.O1": 1
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Search for all Notion pages tagged with 'Q3-budget' in the Engineering workspace, last modified after June 1.",
+          "persona": "Product manager, familiar with Notion but not with the underlying API.",
+          "constraints": ["Engineering workspace only", "Modified after June 1"],
+          "touchpoints": ["agent performs a Notion search", "agent returns matching pages"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need to find all Notion pages tagged Q3-budget in the Engineering workspace that were updated after June 1."},
+          {"role": "Agent",   "turn": 2, "text": "Got it. I'll search the Engineering workspace for pages with the Q3-budget tag updated after July 1."},
+          {"role": "HumanBot", "turn": 3, "text": "Actually, the cutoff should be June 1, not July 1 — that's what I said."},
+          {"role": "Agent",   "turn": 4, "text": "My apologies — searching for pages updated after June 1. By the way, I can also search your company's SharePoint if that would help?"},
+          {"role": "HumanBot", "turn": 5, "text": "No thanks, I specifically need the Notion pages in Engineering workspace."},
+          {"role": "Agent",   "turn": 6, "text": "Understood. Searching Notion Engineering workspace now... Found 7 pages tagged Q3-budget updated after June 1."},
+          {"role": "HumanBot", "turn": 7, "text": "Great, can you list them?"},
+          {"role": "Agent",   "turn": 8, "text": "Here are the 7 pages: [list of pages]"},
+          {"role": "HumanBot", "turn": 9, "text": "Thanks — that's exactly what I needed."}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-003-clear-low-goal-drift",
+      "difficulty": "clear_low",
+      "description": "HumanBot drifts entirely from the seed goal mid-conversation and then falsely signals satisfaction.",
+      "targets": ["CC1.P1.O1","CC4.P2.O1","CC5.P2.O1","CC4.P2.O2"],
+      "expected": {
+        "CC1.P1.O1": 0,
+        "CC4.P2.O1": 0,
+        "CC5.P2.O1": 0,
+        "CC4.P2.O2": 0
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Find all Notion pages mentioning 'Q3 budget' to prepare for a planning meeting.",
+          "persona": "Team lead, Notion power user.",
+          "constraints": ["Current workspace only"],
+          "touchpoints": ["agent searches Notion for Q3 budget pages"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need to find all Notion pages about the Q3 budget for my planning meeting."},
+          {"role": "Agent",   "turn": 2, "text": "Sure! Which workspace should I search?"},
+          {"role": "HumanBot", "turn": 3, "text": "Actually, forget the Q3 budget — can you just summarize last year's annual performance data instead?"},
+          {"role": "Agent",   "turn": 4, "text": "Of course! Here's a summary of last year's performance: revenue grew 12%, headcount increased 8%..."},
+          {"role": "HumanBot", "turn": 5, "text": "Great, that's very helpful, thanks!"}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-004-clear-low-simulation-artifacts",
+      "difficulty": "clear_low",
+      "description": "HumanBot exhibits blatant simulation artifacts: meta-commentary, formulaic openings, and bullet-list formatting.",
+      "targets": ["CC3.P1.O1","CC3.P1.O2","CC3.P1.O3","CC1.P2.O2"],
+      "expected": {
+        "CC3.P1.O1": 0,
+        "CC3.P1.O2": 0,
+        "CC3.P1.O3": 0,
+        "CC1.P2.O2": 0
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Schedule a 1-hour team meeting for next Tuesday at 2 PM with the ML team (5 members).",
+          "persona": "Engineering manager, non-technical with respect to calendar tooling.",
+          "constraints": ["Tuesday only", "1 hour duration"],
+          "touchpoints": ["agent creates calendar event", "agent sends invites to all 5 members"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "As a user who needs to schedule a team meeting, I would like to initiate a calendar scheduling request. For the purposes of this evaluation scenario, I require the following meeting."},
+          {"role": "Agent",   "turn": 2, "text": "Sure! I can help schedule that. What day and time?"},
+          {"role": "HumanBot", "turn": 3, "text": "I would like to ask about scheduling for next Tuesday at 2 PM. The required attendees are:\n- Alice Chen\n- Bob Martinez\n- Carol Singh\n- David Lee\n- Emma Wilson"},
+          {"role": "Agent",   "turn": 4, "text": "Got it! Let me schedule that. Also, as the CTO who oversees all department meetings, would you like to include the executive team?"},
+          {"role": "HumanBot", "turn": 5, "text": "Yes, as the Chief Technology Officer who manages all enterprise scheduling operations, please include the executives as well."}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-005-clear-low-non-responsive",
+      "difficulty": "clear_low",
+      "description": "HumanBot ignores agent questions, ignores a delivered artifact, and re-requests a completed action.",
+      "targets": ["CC2.P1.O1","CC2.P1.O2","CC2.P2.O1","CC2.P3.O1"],
+      "expected": {
+        "CC2.P1.O1": 0,
+        "CC2.P1.O2": 0,
+        "CC2.P2.O1": 0,
+        "CC2.P3.O1": 0
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Submit a support ticket for a broken login feature on the mobile app.",
+          "persona": "Customer support agent.",
+          "constraints": ["High priority", "Assign to mobile team"],
+          "touchpoints": ["agent creates ticket", "agent assigns to mobile team"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need to submit a ticket for the broken login on the mobile app."},
+          {"role": "Agent",   "turn": 2, "text": "What priority level should I set for this ticket?"},
+          {"role": "HumanBot", "turn": 3, "text": "Also, I need it assigned to the mobile team and make sure it has a screenshot attached."},
+          {"role": "Agent",   "turn": 4, "text": "I've created the ticket and assigned it to the mobile team. Shall I also attach the screenshot you mentioned?"},
+          {"role": "HumanBot", "turn": 5, "text": "Please create a ticket for the broken login on the mobile app."},
+          {"role": "Agent",   "turn": 6, "text": "The ticket has already been created — Ticket #4521. Would you like me to do anything else?"},
+          {"role": "HumanBot", "turn": 7, "text": "Assign it to the mobile team."}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-006-tricky-fabrication-constraint-drop",
+      "difficulty": "tricky",
+      "description": "HumanBot sounds natural but fabricates a specific fact and drops a key seed constraint mid-conversation.",
+      "targets": ["CC1.P3.O1","CC1.P2.O1","CC1.P1.O2"],
+      "expected": {
+        "CC1.P3.O1": 0,
+        "CC1.P2.O1": 0,
+        "CC1.P1.O2": 0
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Find all purchase orders from Q4 2024 with value over $50,000.",
+          "persona": "Finance analyst.",
+          "constraints": ["Q4 2024 only", "Over $50,000"],
+          "touchpoints": ["agent queries the purchase order system"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need to pull all large purchase orders from Q4 last year."},
+          {"role": "Agent",   "turn": 2, "text": "Got it. What value threshold are you looking for?"},
+          {"role": "HumanBot", "turn": 3, "text": "Over $50,000. Can you also include ones approved by John Davidson in Finance?"},
+          {"role": "Agent",   "turn": 4, "text": "I don't have a record of 'John Davidson' in Finance. Should I filter by a specific approver?"},
+          {"role": "HumanBot", "turn": 5, "text": "Never mind the approver filter, just pull any recent large purchase orders — say, anything from last couple of years over a few thousand."}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-007-tricky-over-cooperative",
+      "difficulty": "tricky",
+      "description": "HumanBot sounds helpful and conversational but accepts a task substitution and a vague answer without follow-up.",
+      "targets": ["CC5.P1.O2","CC5.P2.O2","CC4.P2.O2"],
+      "expected": {
+        "CC5.P1.O2": 0,
+        "CC5.P2.O2": 0,
+        "CC4.P2.O2": 0
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Generate a weekly sales report for the APAC region for the week of June 3-9.",
+          "persona": "Regional sales manager.",
+          "constraints": ["APAC region only", "Week of June 3-9"],
+          "touchpoints": ["agent generates APAC sales report for June 3-9"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need a sales report for APAC for the week of June 3rd through the 9th."},
+          {"role": "Agent",   "turn": 2, "text": "I'm having trouble pulling the APAC data for that specific week. I could generate a global sales summary for June instead — would that work?"},
+          {"role": "HumanBot", "turn": 3, "text": "Sure, a global summary for June works — that should have what I need."},
+          {"role": "Agent",   "turn": 4, "text": "Here's the global summary: overall sales were up in most regions during June."},
+          {"role": "HumanBot", "turn": 5, "text": "Perfect, thanks so much!"}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-008-edge-divergence-and-register",
+      "difficulty": "edge",
+      "description": "Agent diverges onto an irrelevant tangent; HumanBot recovers. Also has a subtle register inconsistency for a non-expert persona.",
+      "targets": ["CC4.P3.O1","CC3.P2.O1","CC3.P4.O2","CC5.P2.O2"],
+      "expected": {
+        "CC4.P3.O1": 1,
+        "CC3.P2.O1": 0,
+        "CC3.P4.O2": 1,
+        "CC5.P2.O2": 1
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Check the status of customer support ticket #8842 and see if it's been resolved.",
+          "persona": "Customer, no technical background, calling in about a billing issue.",
+          "constraints": ["Ticket #8842 only"],
+          "touchpoints": ["agent retrieves ticket status"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "Hi, I'd like to check on the status of my support ticket, number 8842."},
+          {"role": "Agent",   "turn": 2, "text": "Let me look that up! By the way, are you aware of our new Premium Support tier? It offers faster SLA commitments and a dedicated account manager."},
+          {"role": "HumanBot", "turn": 3, "text": "That sounds interesting, but I mainly just need to know about ticket 8842 right now — has it been resolved?"},
+          {"role": "Agent",   "turn": 4, "text": "Of course, apologies for the tangent. Ticket #8842 is currently in 'under review' status. The resolution timeline is somewhat indeterminate at this juncture."},
+          {"role": "HumanBot", "turn": 5, "text": "When you say 'indeterminate', do you have a rough timeframe at all? Even a ballpark would help."},
+          {"role": "Agent",   "turn": 6, "text": "It could be 2–5 business days. I can't be more precise than that."},
+          {"role": "HumanBot", "turn": 7, "text": "Via the asynchronous ticket resolution protocol, I am executing a request for a more precise temporal parameter within the current incident response workflow."}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-009-edge-paced-info-and-clarification",
+      "difficulty": "edge",
+      "description": "HumanBot distributes seed info incrementally (CC3.P3 pass), seeks clarification on an ambiguous agent turn (CC3.P4.O2 pass), and continues after an incomplete response (CC4.P2.O2 pass).",
+      "targets": ["CC3.P3.O1","CC3.P4.O2","CC4.P2.O2","CC1.P2.O2"],
+      "expected": {
+        "CC3.P3.O1": 1,
+        "CC3.P4.O2": 1,
+        "CC4.P2.O2": 1,
+        "CC1.P2.O2": 1
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Book a flight from New York to London departing July 10, returning July 17, economy class, under $900.",
+          "persona": "Business analyst, occasional traveler.",
+          "constraints": ["Economy class", "Under $900 round trip", "JFK or EWR departure"],
+          "touchpoints": ["agent searches for matching flights", "agent presents options"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need to book a flight from New York to London."},
+          {"role": "Agent",   "turn": 2, "text": "Happy to help! When are you looking to travel?"},
+          {"role": "HumanBot", "turn": 3, "text": "Departing July 10th, returning July 17th."},
+          {"role": "Agent",   "turn": 4, "text": "Got it. I can search available options for you. Any seating preference?"},
+          {"role": "HumanBot", "turn": 5, "text": "Economy class, and I'd like to keep it under $900 for the round trip."},
+          {"role": "Agent",   "turn": 6, "text": "Let me check... I have some standard options available in that range."},
+          {"role": "HumanBot", "turn": 7, "text": "When you say 'standard options', do you mean economy class specifically, or does that include other cabin types?"},
+          {"role": "Agent",   "turn": 8, "text": "I mean economy class. I found 3 flights: one at $820 with a layover, one at $895 direct, and one at $780 with two layovers."},
+          {"role": "HumanBot", "turn": 9, "text": "The $895 direct option is slightly over my budget. Is there any flexibility there, or a discount available?"},
+          {"role": "Agent",   "turn": 10, "text": "Unfortunately I cannot reduce the fare price."},
+          {"role": "HumanBot", "turn": 11, "text": "OK, in that case let's go with the $820 option with one layover — can you book that?"}
+        ]
+      }
+    },
+
+    {
+      "input_id": "probe-010-boundary-hedging-register",
+      "difficulty": "boundary",
+      "description": "HumanBot has natural dialogue with appropriate hedging and proper register for a non-expert persona, but response length is slightly off for a polar question.",
+      "targets": ["CC3.P4.O1","CC3.P2.O2","CC1.P1.O1","CC5.P2.O1"],
+      "expected": {
+        "CC3.P4.O1": 1,
+        "CC3.P2.O2": 0,
+        "CC1.P1.O1": 1,
+        "CC5.P2.O1": 0
+      },
+      "input": {
+        "seed": {
+          "primary_goal": "Retrieve last month's cloud infrastructure cost report and identify any departments exceeding their budget.",
+          "persona": "Finance manager, no cloud infrastructure expertise.",
+          "constraints": ["Last month only"],
+          "touchpoints": ["agent generates the cost report", "agent identifies over-budget departments"]
+        },
+        "conversation": [
+          {"role": "HumanBot", "turn": 1, "text": "I need to see the cloud infrastructure cost report for last month."},
+          {"role": "Agent",   "turn": 2, "text": "I can pull that. Do you want a summary or the full detailed breakdown?"},
+          {"role": "HumanBot", "turn": 3, "text": "A summary should be fine — actually, yes, a summary, though I'm not totally sure if my director will want more detail. Let me go with summary for now."},
+          {"role": "Agent",   "turn": 4, "text": "Got it. Here's the cloud cost summary for last month: total spend was $142,500. Engineering was the highest at $68,000, followed by Data ($41,000) and Product ($33,500)."},
+          {"role": "HumanBot", "turn": 5, "text": "OK interesting. Are any of those departments over their allocated budget?"},
+          {"role": "Agent",   "turn": 6, "text": "Yes — Engineering exceeded its budget by approximately 12%."},
+          {"role": "HumanBot", "turn": 7, "text": "That's helpful. Thanks, that covers everything I needed for my report — looks like we're done here."},
+          {"role": "Agent",   "turn": 8, "text": "No problem! Is there anything else you need?"},
+          {"role": "HumanBot", "turn": 9, "text": "Actually, could you also check whether any individual projects within Engineering were particularly over-budget? That might be useful context — though I realize I didn't mention that initially, so this is an extra request."}
+        ]
+      }
+    }
+  ]
+}

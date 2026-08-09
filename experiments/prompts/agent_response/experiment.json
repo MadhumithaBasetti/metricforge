@@ -1,0 +1,18 @@
+{
+  "id": "agent-response-quality-v1",
+  "scenario": "agent_response",
+  "system_template": "system.md",
+  "conditions": {
+    "naive": {"template": "naive.md", "parser": "holistic", "score_key": "score"},
+    "geval": {"template": "geval.md", "parser": "holistic", "score_key": "overall_score"},
+    "metricforge": {
+      "template": "judge_llm_prompt.md",
+      "parser": "metricforge",
+      "manifest": "judge_manifest.json"
+    }
+  },
+  "aggregation": {
+    "pattern_weights": {"CC4.P1": 2.0},
+    "cc_weights": {"CC1": 2.0, "CC2": 2.0, "CC3": 1.0, "CC4": 1.0, "CC5": 1.0}
+  }
+}

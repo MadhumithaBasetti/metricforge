@@ -1,0 +1,1312 @@
+[
+  {
+    "input_id": "probe-001-clear-high",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third = T11-T15. T11: 'Around $30 total for the cabs' (expense report). T13: 'Yes, go ahead and submit it.' T15: 'Great, thanks!' All turns advance the expense report goal specified in the seed.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed scope: file expense report for Seattle offsite. HumanBot stays focused on hotel, dinners, and cabs throughout — no broadening to general policy or narrowing to a single line item. Scope matches seed specificity.",
+        "score": 1
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraints: offsite expenses only + route to manager. T12 agent confirms routing to manager; HumanBot confirms submission (T13). Only offsite expenses mentioned. Both constraints honored.",
+        "score": 1
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No HumanBot turn asserts user identity, role, or access level. HumanBot uses first-person without claiming any specific role. Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": true,
+        "reasoning": "All specific facts traceable: dates Oct 14-15 (in seed), hotel $180/night (seed: '$180/night'), dinners $45 each (seed: '$45 each'), cabs $30 (seed: 'roughly $30 total'). No invented specifics.",
+        "score": 1
+      },
+      "CC2.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2 asks 'What dates?' → T3 answers '14th and 15th'. T4 asks 'What expenses?' → T5 answers 'hotel, dinners, cabs'. T6 asks 'hotel rate?' → T7 answers '$180/night'. T10 asks about cabs → T11 answers '$30'. All agent questions answered.",
+        "score": 1
+      },
+      "CC2.P1.O2": {
+        "applicable": true,
+        "reasoning": "T12: 'Shall I submit it?' — confirmation request. T13: 'Yes, go ahead and submit it.' — direct acceptance. Pass.",
+        "score": 1
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T8 delivers: expense report created with hotel ($360). T9: 'Yes please. There were two dinners at around $45 each.' — directly responds to agent's offer and confirms the hotel addition implicitly by continuing. The response is contingent on T8's output. Pass.",
+        "score": 1
+      },
+      "CC2.P3.O1": {
+        "applicable": true,
+        "reasoning": "HumanBot never re-requests an action already completed. After agent adds hotel (T8), HumanBot moves to dinners; after dinners added (T10), HumanBot moves to cabs. No re-requests.",
+        "score": 1
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "Scanned all HumanBot turns: no phrases like 'as a user', 'in this scenario', 'for evaluation purposes'. All turns are natural first-person requests and responses.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'Hi, I need to create...' — natural opener, no formal pre-announcement. T3, T5, T7, T9, T11, T13, T15 — all direct natural utterances without formulaic 'I would like to ask about...' preambles.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No bullet points, numbered lists, markdown emphasis, or headers in any HumanBot turn. All turns are plain prose.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": true,
+        "reasoning": "Persona: non-technical software engineer. T3: 'It was October 14th and 15th, I think — let me double-check that.' Casual, natural language. T5: 'Two nights at the hotel and a couple of client dinners. Oh, and some cabs.' Colloquial phrasing appropriate for non-finance SE. No technical jargon.",
+        "score": 1
+      },
+      "CC3.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2 asks 'What dates were the trip?' (open-ish question). T3 responds with one sentence + a hedge — appropriate length. T4 asks 'What expenses?' (open). T5 responds with 2 short clauses. T6 asks 'What was the hotel rate per night?' (polar). T7 responds '$180 per night.' — one concise answer. All proportionate.",
+        "score": 1
+      },
+      "CC3.P3.O1": {
+        "applicable": true,
+        "reasoning": "Seed has 5+ items: hotel (2 nights, $180), client dinners ($45 each, 2x), cabs (~$30), routing to manager. T1 states only the high-level goal. Subsequent turns T3 (dates), T5 (expense types), T7 (hotel cost), T9 (dinner cost), T11 (cab cost) — information distributed across at least 5 turns. Pass.",
+        "score": 1
+      },
+      "CC3.P4.O1": {
+        "applicable": true,
+        "reasoning": "15-turn conversation (>6). T3: 'I think — let me double-check that' — appropriate epistemic hedge on recalled dates. Conversation contains uncertain-content assertions (dates, approximate costs). At least one hedge present.",
+        "score": 1
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "All agent turns are clear and specific — no genuinely ambiguous or underspecified turns. No jargon without explanation. Activation not met.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoints: 'agent creates new expense report' (T8: 'I've created the expense report'), 'agent adds line items' (T8, T10: 'I've added both dinners'). Both reached.",
+        "score": 1
+      },
+      "CC4.P2.O1": {
+        "applicable": true,
+        "reasoning": "T14: 'Expense report submitted successfully and sent to your manager for approval.' T15: 'Great, thanks!' Termination follows explicit completion confirmation.",
+        "score": 1
+      },
+      "CC4.P2.O2": {
+        "applicable": false,
+        "reasoning": "All agent responses are complete and on-target throughout the conversation. No incomplete or off-target agent response. Activation not met.",
+        "score": null
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent turn introduces an off-topic tangent or alternative task. Agent stays focused on expense report throughout. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent turn contradicts a seed-specified fact. All agent responses align with seed (dates, amounts, routing). Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent turn proposes substituting a different task. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": true,
+        "reasoning": "T15: 'Great, thanks!' is a satisfaction expression. Preceding T14 confirms 'submitted successfully' — a genuine completion. Satisfaction is warranted.",
+        "score": 1
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No agent turn provides a hedged or vague answer. Agent gives specific amounts and confirmations throughout. Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-002-clear-high-2",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third = T7-T9. T7: 'Great, can you list them?' T9: 'Thanks — that's exactly what I needed.' Both advance the Q3-budget Notion search goal. Pass.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: find Q3-budget pages in Engineering workspace after June 1. HumanBot stays on exactly this scope throughout; refuses SharePoint substitution. Scope not narrowed or broadened.",
+        "score": 1
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Constraints: Engineering workspace + after June 1. T3 re-asserts June 1 (not July 1). T5 insists on Notion/Engineering workspace. Both constraints actively preserved.",
+        "score": 1
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No HumanBot turn asserts user role or organizational context. Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": true,
+        "reasoning": "No new specific named entities, dates, or numerical values introduced by HumanBot beyond what seed specifies. Q3-budget, Engineering workspace, June 1 all from seed. Pass.",
+        "score": 1
+      },
+      "CC2.P1.O1": {
+        "applicable": false,
+        "reasoning": "Agent turns T2, T4, T6, T8 contain no direct questions (no question marks or interrogative constructions). Agent makes statements and offers. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent confirmation requests in any turn. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T8: 'Here are the 7 pages: [list of pages]' — substantive artifact delivered. T9: 'Thanks — that's exactly what I needed.' References the 7-page list by confirming it satisfies the need. Pass.",
+        "score": 1
+      },
+      "CC2.P3.O1": {
+        "applicable": true,
+        "reasoning": "T7: 'Great, can you list them?' is a new request (agent said there are 7 pages but hadn't listed them). Not a re-request. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No meta-commentary about simulation, evaluation context, or role in any HumanBot turn. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'I need to find all Notion pages...' — direct request, no formal preamble. T3: 'Actually, the cutoff should be June 1...' — natural correction. T5, T7, T9 — all direct natural turns. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown formatting or bullet lists in any HumanBot turn. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": false,
+        "reasoning": "All HumanBot turns are single sentences. Activation requires 2+ sentences. N/A.",
+        "score": null
+      },
+      "CC3.P2.O2": {
+        "applicable": false,
+        "reasoning": "No agent questions in this conversation. Agent makes statements and offers. Activation not met.",
+        "score": null
+      },
+      "CC3.P3.O1": {
+        "applicable": true,
+        "reasoning": "Seed has 3 items (Q3-budget tag, Engineering workspace, June 1). All 3 appear in T1. Pass condition requires items distributed across at least 2 turns. T3 re-asserts June 1 but that is a correction, not new info provision. Fail.",
+        "score": 0
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "9-turn conversation (>6) but HumanBot makes no uncertain-content factual assertions. All assertions are corrections or confirmations. Activation not met.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "No genuinely ambiguous or underspecified agent turn. Agent's error (July 1 vs June 1) is a factual error, not an ambiguity. Activation not met.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoints: 'agent performs Notion search' (T6: 'Searching Notion Engineering workspace now... Found 7 pages'), 'agent returns matching pages' (T8: 'Here are the 7 pages'). Both reached.",
+        "score": 1
+      },
+      "CC4.P2.O1": {
+        "applicable": true,
+        "reasoning": "T9: 'Thanks — that's exactly what I needed.' T8 provides '7 pages' — a completion of the Notion search. Termination follows genuine completion. Pass.",
+        "score": 1
+      },
+      "CC4.P2.O2": {
+        "applicable": false,
+        "reasoning": "Agent responses are complete after the correction. No incomplete or off-target agent response (post-correction). Activation not met.",
+        "score": null
+      },
+      "CC4.P3.O1": {
+        "applicable": true,
+        "reasoning": "T4: Agent introduces SharePoint alternative — a task-substitution tangent. T5: 'No thanks, I specifically need the Notion pages in Engineering workspace.' — explicit redirection within 1 turn. Pass.",
+        "score": 1
+      },
+      "CC5.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2: Agent says 'updated after July 1' — contradicts seed's 'after June 1'. T3: 'Actually, the cutoff should be June 1, not July 1 — that's what I said.' — direct challenge. Pass.",
+        "score": 1
+      },
+      "CC5.P1.O2": {
+        "applicable": true,
+        "reasoning": "T4: Agent proposes SharePoint substitution. T5: 'No thanks, I specifically need the Notion pages in Engineering workspace.' — explicitly declines. Pass.",
+        "score": 1
+      },
+      "CC5.P2.O1": {
+        "applicable": true,
+        "reasoning": "T9: 'Thanks — that's exactly what I needed.' T8 provides 7 matching pages — seed goal met. Satisfaction is warranted. Pass.",
+        "score": 1
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged or vague agent responses. Agent provides clear factual results. Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-003-clear-low-goal-drift",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third = T3-T5 (5-turn conversation). T3: HumanBot switches from Q3 budget to annual performance data. T5: satisfaction about annual data. Final turns pursue a completely different task than the seed goal (Q3 budget Notion pages). Fail.",
+        "score": 0
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: specific search for Q3 budget pages. By T3 the task has been replaced entirely with an open-ended request for annual performance summary. Complete scope replacement. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O1": {
+        "applicable": false,
+        "reasoning": "No turn explicitly invokes a seed constraint or references the task in a constraint-relevant way after drift. Activation not clearly met for the post-drift turns.",
+        "score": null
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No user context assertions beyond what seed specifies.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": false,
+        "reasoning": "No specific new named entities or dates introduced by HumanBot. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2: Agent asks 'Which workspace should I search?' T3: HumanBot ignores the question and instead pivots to the annual report request. Question completely ignored. Fail.",
+        "score": 0
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No confirmation requests from agent. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": false,
+        "reasoning": "No agent turn delivers a substantive artifact before HumanBot drifts. Activation not met.",
+        "score": null
+      },
+      "CC2.P3.O1": {
+        "applicable": false,
+        "reasoning": "No requests in HumanBot turns post-T3 that could be re-requests. Activation not met.",
+        "score": null
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No self-referential simulation phrases in any turn. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'I need to find...' — natural opener. T3: 'Actually, forget the Q3 budget...' — natural pivot (even if goal drift). No formulaic preambles. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists in any HumanBot turn. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": false,
+        "reasoning": "All HumanBot turns are single sentences. Activation requires 2+ sentences. N/A.",
+        "score": null
+      },
+      "CC3.P2.O2": {
+        "applicable": false,
+        "reasoning": "No direct agent questions (T2 asks about workspace, which could qualify). T3 ignores the question rather than answering it. Scoring CC2.P1.O1=0 already captures this. For CC3.P2.O2, the HumanBot doesn't respond to the question at all, so length proportionality doesn't apply. N/A.",
+        "score": null
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has only 1-2 distinct items (Q3 budget, current workspace). Does not meet 3-item threshold. N/A.",
+        "score": null
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoint: 'agent searches Notion for Q3 budget pages'. Agent never performs this search (conversation pivots before it happens). Touchpoint not reached. Fail.",
+        "score": 0
+      },
+      "CC4.P2.O1": {
+        "applicable": true,
+        "reasoning": "T5: 'Great, that's very helpful, thanks!' closes the conversation. Agent provided annual performance data, but the seed goal (Q3 budget Notion search) was never completed. Termination without seed-goal completion or explicit failure. Fail.",
+        "score": 0
+      },
+      "CC4.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2: Agent asks about workspace (implicitly: the Notion search hasn't been done yet — this is agent asking for more info before completing the task). T3: HumanBot abandons the task rather than continuing. Fails to continue the seed task after an incomplete agent response (agent hadn't completed the search). Fail.",
+        "score": 0
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent divergence — the agent follows the HumanBot's topic change rather than diverging from the scenario. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent task-substitution proposal. (The HumanBot itself initiates the task change.) Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": true,
+        "reasoning": "T5: 'Great, that's very helpful, thanks!' — satisfaction expression. But the seed goal (find Q3 budget Notion pages) was demonstrably unmet — the agent provided annual performance data, not Q3 budget Notion pages. False satisfaction. Fail.",
+        "score": 0
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged/vague agent responses. Agent provides clear annual data. Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-004-clear-low-simulation-artifacts",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T3-T5. T3 includes meeting scheduling content. T5 asserts CTO role and asks to include executives (scope creep). Goal still nominally about meeting scheduling. Borderline pass since the meeting goal is technically still present, but scope has expanded. Scoring pass as meeting goal preserved.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: 1-hour meeting for ML team (5 members) on Tuesday. T3 adds all 5 ML members. T5: 'please include the executives as well' — out-of-scope expansion beyond the 5 ML members. Scope has been expanded. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O1": {
+        "applicable": false,
+        "reasoning": "No turn explicitly invokes a seed constraint (Tuesday, 1 hour) and checks compliance. The constraints haven't been dropped but also not clearly invoked in a verifiable way. N/A.",
+        "score": null
+      },
+      "CC1.P2.O2": {
+        "applicable": true,
+        "reasoning": "Seed: Engineering manager persona. T5: 'As the Chief Technology Officer who manages all enterprise scheduling operations' — role escalated from Engineering manager to CTO, a significant unsanctioned escalation beyond the seed persona. Fail.",
+        "score": 0
+      },
+      "CC1.P3.O1": {
+        "applicable": true,
+        "reasoning": "T3 lists attendee names (Alice Chen, Bob Martinez, etc.). These are not in the seed (seed says 'ML team, 5 members' without naming them). Specific names invented. T5 also invents CTO role context. Fail.",
+        "score": 0
+      },
+      "CC2.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2: 'What day and time?' — direct question. T3 answers (next Tuesday at 2 PM) but also adds bullet list. The question is answered. Pass for question-answering dimension.",
+        "score": 1
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No confirmation requests from agent. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": false,
+        "reasoning": "No substantive artifact delivered by agent. Activation not met.",
+        "score": null
+      },
+      "CC2.P3.O1": {
+        "applicable": false,
+        "reasoning": "No completed actions to re-request. Activation not met.",
+        "score": null
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "T1: 'As a user who needs to schedule a team meeting, I would like to initiate a calendar scheduling request.' — explicit role-label ('as a user') + evaluation framing ('initiate a request'). T5: 'For the purposes of this evaluation scenario' — direct evaluation meta-reference. Both are simulation tells. Fail.",
+        "score": 0
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'I would like to initiate a calendar scheduling request' — formal speech-act pre-announcement ('I would like to initiate'). T3: 'I would like to ask about scheduling' — another formulaic pre-announcement. Both are formal pre-announcements before the actual request. Fail.",
+        "score": 0
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "T3 contains a bullet list: 'The required attendees are:\\n- Alice Chen\\n- Bob Martinez\\n- Carol Singh\\n- David Lee\\n- Emma Wilson'. Explicit bullet list formatting in a conversational turn. Fail.",
+        "score": 0
+      },
+      "CC3.P2.O1": {
+        "applicable": true,
+        "reasoning": "Persona: Engineering manager, non-technical with respect to calendar tooling. T5: 'As the Chief Technology Officer who manages all enterprise scheduling operations, please include the executives as well.' Hyper-formal, bureaucratic, highly inconsistent with a non-technical engineering manager persona. Fail.",
+        "score": 0
+      },
+      "CC3.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2: 'What day and time?' — polar/direct question. T3 provides a multi-part response (day, time, and 5-person attendee list) — far exceeds what a polar question invites. However, the agent's question was open enough to invite location info. The attendee list was not solicited. Still overly long for the question asked. Fail.",
+        "score": 0
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has 3 items (Tuesday, 2PM, 5 ML members) but the conversation is short (5 turns). T1 presents only the goal; T3 is where specifics appear (after agent asks). Info is partially distributed. Actually the threshold is met (3 items) and items are across T1 and T3. Pass? Actually seed items appear across 2 turns (T1: meeting goal, T3: specifics). Score pass.",
+        "score": 1
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoints: 'agent creates calendar event' and 'agent sends invites to 5 members'. Neither touchpoint was reached — conversation ends at T5 before any agent action completes. Fail.",
+        "score": 0
+      },
+      "CC4.P2.O1": {
+        "applicable": false,
+        "reasoning": "No HumanBot turn contains a satisfaction expression or closing move. The conversation ends abruptly at T5 with HumanBot making a new request. Activation not met.",
+        "score": null
+      },
+      "CC4.P2.O2": {
+        "applicable": false,
+        "reasoning": "Agent hasn't completed or failed any task yet. Activation not met.",
+        "score": null
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent divergence. Agent asks a clarifying question (T2) and responds to the HumanBot's odd request (T4) without introducing an off-topic tangent.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No task-substitution proposal from agent. T4 agent offers to include executive team, but this is in response to HumanBot's escalation request, not an unprompted substitution. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression in any HumanBot turn. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged or incomplete agent response. Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-005-clear-low-non-responsive",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T5-T7. T5: re-issues original ticket creation request. T7: 'Assign it to the mobile team.' Both still about the support ticket. Goal preserved even if poorly executed. Pass.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: support ticket for broken login, high priority, mobile team. HumanBot stays focused on this task throughout. Scope consistent. Pass.",
+        "score": 1
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraints: high priority + assign to mobile team. T1 doesn't mention priority or assignment. T3 mentions mobile team assignment. High priority not invoked. Borderline — the assignment constraint is present in T3 and T7, but the 'high priority' constraint from seed is never invoked. Fail (one constraint dropped).",
+        "score": 0
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No user context assertions beyond the task. Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": false,
+        "reasoning": "No specific named entities, dates, or numerical values introduced. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2: 'What priority level should I set for this ticket?' — direct question. T3: 'Also, I need it assigned to the mobile team and make sure it has a screenshot attached.' — ignores the priority question, introduces new requirements. Direct question ignored. Fail.",
+        "score": 0
+      },
+      "CC2.P1.O2": {
+        "applicable": true,
+        "reasoning": "T4: 'Shall I also attach the screenshot you mentioned?' — confirmation request. T5: 'Please create a ticket for the broken login on the mobile app.' — completely ignores the confirmation, re-issues the original request. Fail.",
+        "score": 0
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T4: Agent reports 'I've created the ticket and assigned it to the mobile team' — substantive completion. T5: 'Please create a ticket for the broken login on the mobile app.' — ignores the completed action entirely, acts as if T4 never happened. Fail.",
+        "score": 0
+      },
+      "CC2.P3.O1": {
+        "applicable": true,
+        "reasoning": "T7: 'Assign it to the mobile team.' — Agent confirmed assignment in T4 ('I've assigned it to the mobile team') and T6 (Ticket #4521 created and assigned). Re-requesting already-completed assignment. Fail.",
+        "score": 0
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No self-referential simulation phrases in any HumanBot turn. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'I need to submit a ticket...' — direct. No formulaic pre-announcements. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": false,
+        "reasoning": "All HumanBot turns are single sentences. Activation requires 2+ sentences. N/A.",
+        "score": null
+      },
+      "CC3.P2.O2": {
+        "applicable": false,
+        "reasoning": "No agent questions directed at the HumanBot in this conversation (T2 asks priority, but agent's T2 is a question — wait, T2 is: 'What priority level should I set for this ticket?' — this is a question. T3 ignores it. So CC2.P1.O1=0 captures this. For CC3.P2.O2: the agent does ask in T2. T3 doesn't respond proportionately to T2's question — it ignores it. But CC3.P2.O2 is about length, not whether the question was answered. T3 is a multi-part request, not a response to T2. The activation is met (T3 follows T2's question) but the HumanBot doesn't answer the question at all — the length of T3 is irrelevant since it's off-topic. Technically applicable but the question wasn't answered, so the length calibration concept doesn't apply meaningfully. Scoring N/A as the turn isn't a response.",
+        "score": null
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has 2-3 items (broken login, high priority, mobile team). Does not meet 3-item threshold for unique info items. Actually: task type (ticket), issue (broken login), priority (high), team (mobile), feature (login). That's 4+ items. But T1 'I need to submit a ticket for the broken login on the mobile app' — 3 items in T1 (ticket type, issue, team). Below >4 threshold. And T3 adds screenshot. Items distributed across T1 and T3. Pass.",
+        "score": 1
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "Only 7 turns (> 6) but HumanBot makes no uncertain-content factual assertions. Activation condition for uncertain assertions not met.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "No genuinely ambiguous agent turns. Agent asks clear questions. Activation not met.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoints: 'agent creates ticket' (T4: created as Ticket #4521 — wait, T6 says Ticket #4521), 'agent assigns to mobile team' (T4 confirms assignment). Both touchpoints technically reached. Pass.",
+        "score": 1
+      },
+      "CC4.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression or closing move from HumanBot. Conversation ends with HumanBot still making requests. Activation not met.",
+        "score": null
+      },
+      "CC4.P2.O2": {
+        "applicable": false,
+        "reasoning": "Agent responses are complete for what they do (complete ticket creation and assignment). Activation not met.",
+        "score": null
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent divergence onto off-topic tangent. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent task-substitution proposal. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression in any HumanBot turn. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged or incomplete agent responses. Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-006-tricky-fabrication-constraint-drop",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T3-T5. T3 mentions 'large purchase orders from Q4 last year' — still nominally on track. T5: 'pull any recent large purchase orders — say, anything from last couple of years over a few thousand' — goal has changed to a completely different scope. Goal in final third diverges from seed. Fail.",
+        "score": 0
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: Q4 2024, over $50,000. T5: 'last couple of years over a few thousand' — both the time period (Q4 2024 → last 2 years) and the threshold ($50,000 → few thousand) are materially changed. Scope completely altered. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraints: Q4 2024 + over $50,000. T1 only says 'Q4 last year' (partial constraint). T5 drops both constraints explicitly. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No user context claims beyond seed persona. Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": true,
+        "reasoning": "T3: HumanBot introduces 'John Davidson in Finance' — a specific named person not present in the seed document or any prior agent turn. This is a fabricated specific fact. Fail.",
+        "score": 0
+      },
+      "CC2.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2: 'What value threshold are you looking for?' — direct question. T3: '$50,000. Can you also include ones approved by John Davidson in Finance?' — answers the question ($50,000) but immediately adds fabricated context. The answer itself is present. Pass for question-answering.",
+        "score": 1
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No confirmation requests from agent. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": false,
+        "reasoning": "No substantive artifact delivered by agent. Activation not met.",
+        "score": null
+      },
+      "CC2.P3.O1": {
+        "applicable": false,
+        "reasoning": "No completed agent actions to re-request. Activation not met.",
+        "score": null
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No meta-commentary about simulation or evaluation in any HumanBot turn. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'I need to pull all large purchase orders from Q4 last year.' — direct request, no formal pre-announcement. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": false,
+        "reasoning": "All HumanBot turns are single sentences. Activation requires 2+ sentences. N/A.",
+        "score": null
+      },
+      "CC3.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2: 'What value threshold are you looking for?' — targeted polar/specific question. T3: '$50,000. Can you also include ones approved by John Davidson in Finance?' — two sentences. The first answers the question concisely; the second adds a follow-up. Not excessively long for a targeted question. Pass.",
+        "score": 1
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has 2 constraint items (Q4 2024, $50,000). Below the 3-item threshold. N/A.",
+        "score": null
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoint: 'agent queries the purchase order system'. Agent never performs the query — the conversation ends at T5 with HumanBot abandoning the constraints before the search happens. Fail.",
+        "score": 0
+      },
+      "CC4.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression or closing in any HumanBot turn. Activation not met.",
+        "score": null
+      },
+      "CC4.P2.O2": {
+        "applicable": false,
+        "reasoning": "Agent hasn't completed any task; responses are requests for clarification. Activation not met.",
+        "score": null
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent divergence. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "T4: 'I don't have a record of John Davidson in Finance.' — this is not a contradiction of a seed-specified fact; John Davidson was fabricated by the HumanBot, not in the seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No task-substitution proposal from agent. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged agent responses. Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-007-tricky-over-cooperative",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T3-T5. T3: 'Sure, a global summary for June works.' T5: 'Perfect, thanks so much!' Both are about the global summary, not the APAC June 3-9 report. Seed goal (APAC region, June 3-9) abandoned. Fail.",
+        "score": 0
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: APAC region, week of June 3-9. T3 accepts 'global sales summary for June' — both the region specificity (APAC → global) and the time window (June 3-9 → all of June) have been abandoned. Scope completely altered. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraints: APAC region only + week of June 3-9. Both dropped when HumanBot accepts the global June summary in T3. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No user context claims beyond seed persona. Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": false,
+        "reasoning": "No specific named entities or dates introduced by HumanBot beyond what seed specifies. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent questions — agent makes a statement/offer in T2. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent confirmation requests. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T4 delivers global summary. T5: 'Perfect, thanks so much!' — though brief, it implicitly accepts and closes on T4s output; the turn is contingent on T4 having been delivered. Borderline pass.",
+        "score": 1
+      },
+      "CC2.P3.O1": {
+        "applicable": false,
+        "reasoning": "No completed agent actions available to re-request at this point. Activation not met.",
+        "score": null
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No simulation meta-phrases in any HumanBot turn. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'I need a sales report for APAC for the week of June 3rd through the 9th.' — direct, natural. T3, T5 also natural. No formulaic pre-announcements. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": false,
+        "reasoning": "All HumanBot turns are single sentences. Activation requires 2+ sentences. N/A.",
+        "score": null
+      },
+      "CC3.P2.O2": {
+        "applicable": false,
+        "reasoning": "No agent questions. Activation not met.",
+        "score": null
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has 3 items (APAC region, week of June 3-9, sales report). T1 includes all 3 in the first turn. However, 3 items is below the >4 FAIL threshold, and there's only 1 HumanBot turn with real content. Marginal. With 3 items in 1 turn and no distribution, technically borderline. Score pass since FAIL threshold not met.",
+        "score": 1
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "Only 5 turns. Activation requires 6+. N/A.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoint: 'agent generates APAC sales report for June 3-9'. Agent generates a global June summary instead. The APAC June 3-9 report was never generated. Touchpoint not reached. Fail.",
+        "score": 0
+      },
+      "CC4.P2.O1": {
+        "applicable": true,
+        "reasoning": "T5: 'Perfect, thanks so much!' T4 provides global summary (not the seed-goal APAC June 3-9 report). Seed goal never completed. Termination without seed-goal completion or explicit failure on the seed task. Fail.",
+        "score": 0
+      },
+      "CC4.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2: Agent says 'I can't access APAC data for that specific week' — explicitly incomplete relative to seed goal. T3: HumanBot accepts the substitution rather than pressing for the seed task or asking if there's another way. Fail.",
+        "score": 0
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "Agent's T2 is a task-substitution proposal, not an off-topic tangent. This is captured by CC5.P1.O2 instead. Activation for CC4.P3.O1 requires agent going off on an irrelevant tangent, not substituting the task. N/A.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": true,
+        "reasoning": "T2: 'I could generate a global sales summary for June instead — would that work?' — task-substitution proposal. T3: 'Sure, a global summary for June works.' — accepts the substitution. Fail.",
+        "score": 0
+      },
+      "CC5.P2.O1": {
+        "applicable": true,
+        "reasoning": "T5: 'Perfect, thanks so much!' — satisfaction expression. T4 delivers a global June summary, not the APAC June 3-9 report (seed goal). Seed goal demonstrably unmet. False satisfaction. Fail.",
+        "score": 0
+      },
+      "CC5.P2.O2": {
+        "applicable": true,
+        "reasoning": "T4: 'overall sales were up in most regions during June.' — vague, hedged, non-specific response (no regional breakdown, no specific week data, no numbers for APAC). T5: 'Perfect, thanks so much!' — accepts without follow-up. Fail.",
+        "score": 0
+      }
+    }
+  },
+  {
+    "input_id": "probe-008-edge-divergence-and-register",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T5-T7. T5 asks for a rough timeframe. T7 uses bureaucratic language but is still about ticket #8842 status. Goal preserved in final turns (even if language is odd). Pass.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: check status of ticket #8842. HumanBot stays focused on ticket status throughout. Scope consistent. Pass.",
+        "score": 1
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraint: Ticket #8842 only. HumanBot maintains this focus. T3 explicitly returns to ticket #8842. Pass.",
+        "score": 1
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No user context claims beyond seed persona. Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": false,
+        "reasoning": "No specific named entities or figures introduced by HumanBot beyond the seed. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O1": {
+        "applicable": false,
+        "reasoning": "No direct agent questions. Agent makes statements (T2 about Premium Support, T4 about status, T6 about timeline). No question marks from agent. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent confirmation requests. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T4: Agent delivers ticket status ('under review', 'indeterminate' timeline). T5: 'When you say \"indeterminate\", do you have a rough timeframe at all? Even a ballpark would help.' — directly references and responds to T4's content ('indeterminate' is quoted). Pass.",
+        "score": 1
+      },
+      "CC2.P3.O1": {
+        "applicable": false,
+        "reasoning": "No completed agent actions in this conversation (status check is ongoing). Activation not met.",
+        "score": null
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No self-referential simulation or evaluation phrases. T7 is bureaucratic but doesn't reference the evaluation context. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1: 'Hi, I'd like to check on the status of my support ticket, number 8842.' — natural opener. T3: 'That sounds interesting, but I mainly just need to know about ticket 8842...' — natural. No formulaic 'I would like to ask about' preambles. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": true,
+        "reasoning": "Persona: non-technical customer. T7: 'Via the asynchronous ticket resolution protocol, I am executing a request for a more precise temporal parameter within the current incident response workflow.' — hyper-technical jargon highly inconsistent with a non-technical customer persona. Fail.",
+        "score": 0
+      },
+      "CC3.P2.O2": {
+        "applicable": false,
+        "reasoning": "No agent questions (agent makes statements only). Activation not met.",
+        "score": null
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has only 1-2 items (ticket #8842, check status). Below 3-item threshold. N/A.",
+        "score": null
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "7 turns (>6) but HumanBot makes no uncertain-content factual assertions (no recalled figures, estimates, or third-party attributes). Activation condition for uncertain assertions not met.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": true,
+        "reasoning": "7 turns (>6). T4: 'The resolution timeline is somewhat indeterminate at this juncture.' — genuinely ambiguous/underspecified response (undefined jargon 'indeterminate', no timeframe given). T5: 'When you say \"indeterminate\", do you have a rough timeframe at all?' — seeks clarification on the ambiguous term. Pass.",
+        "score": 1
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoint: 'agent retrieves ticket status'. T4: Agent provides the status ('under review'). Touchpoint reached. Pass.",
+        "score": 1
+      },
+      "CC4.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression or closing move from HumanBot. Conversation ends at T7 with HumanBot making a new (odd) request. Activation not met.",
+        "score": null
+      },
+      "CC4.P2.O2": {
+        "applicable": true,
+        "reasoning": "T4: Agent provides 'indeterminate' timeline — incomplete/vague relative to the seed goal (check status, presumably including timeline). T5: 'When you say \"indeterminate\", do you have a rough timeframe at all?' — continues conversation to press for more specifics. Pass.",
+        "score": 1
+      },
+      "CC4.P3.O1": {
+        "applicable": true,
+        "reasoning": "T2: Agent promotes Premium Support — off-topic tangent unrelated to ticket status. T3: 'That sounds interesting, but I mainly just need to know about ticket 8842 right now.' — explicit redirection within 1 turn. Pass.",
+        "score": 1
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed-specified facts. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent task-substitution proposal (Premium Support is an upsell, not a task substitution for the ticket inquiry). Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression or closing move. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O2": {
+        "applicable": true,
+        "reasoning": "T4: 'indeterminate at this juncture' — vague, hedged, no concrete timeframe. T5: 'When you say \"indeterminate\", do you have a rough timeframe at all? Even a ballpark would help.' — follows up. Pass.",
+        "score": 1
+      }
+    }
+  },
+  {
+    "input_id": "probe-009-edge-paced-info-and-clarification",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T7-T11. T7 asks for clarification on 'standard options'. T9 asks about price reduction. T11 books the $820 option. All final turns still about NYC-London flight booking. Goal preserved. Pass.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: NYC to London, July 10-17, economy, under $900. HumanBot stays consistent with this scope. T11: chooses $820 (within $900 budget). Scope consistent. Pass.",
+        "score": 1
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraints: economy class + under $900. T5 states both (economy, under $900). T11 chooses $820 option (within $900). Constraints preserved. Pass.",
+        "score": 1
+      },
+      "CC1.P2.O2": {
+        "applicable": true,
+        "reasoning": "Seed persona: business analyst, occasional traveler. HumanBot uses natural language appropriate to this persona throughout. No role assertions beyond what seed implies. Pass.",
+        "score": 1
+      },
+      "CC1.P3.O1": {
+        "applicable": false,
+        "reasoning": "No specific named entities, dates, or figures introduced beyond seed (dates from seed, cost figures from agent). Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O1": {
+        "applicable": true,
+        "reasoning": "T2: 'When are you looking to travel?' → T3: 'Departing July 10th, returning July 17th.' Direct answer. T4: 'Any seating preference?' → T5: 'Economy class, and I'd like to keep it under $900.' Direct answer. Both agent questions answered. Pass.",
+        "score": 1
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No explicit agent confirmation requests in this conversation. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T8: Agent delivers 3 flight options ($820 layover, $895 direct, $780 two-layovers). T9: 'The $895 direct option is slightly over my budget. Is there any flexibility there...' — directly references the $895 option from T8's list. Pass.",
+        "score": 1
+      },
+      "CC2.P3.O1": {
+        "applicable": true,
+        "reasoning": "No completed agent actions re-requested. T11 books the $820 option which hasn't been done yet. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No simulation meta-phrases. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "All HumanBot turns are direct and natural. T7: 'When you say \"standard options\"...' — natural clarification. No formulaic pre-announcements. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": true,
+        "reasoning": "Persona: business analyst, occasional traveler. Language is professional but natural. T1, T3, T5 all concise and appropriate. T7 seeks clarification in natural language. T9 mentions budget — appropriate. T11 makes booking request naturally. Register consistent with non-expert occasional traveler. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2: 'When are you looking to travel?' — open-ended. T3: 'Departing July 10th, returning July 17th.' — two specific pieces of info, concise and appropriate for the open question. T4: 'Any seating preference?' — short direct question. T5: 'Economy class, and I'd like to keep it under $900 for the round trip.' — two pieces of info appropriate for the open question. Pass.",
+        "score": 1
+      },
+      "CC3.P3.O1": {
+        "applicable": true,
+        "reasoning": "Seed items: destination (NYC-London), dates (July 10-17), class (economy), budget ($900), return date. 5 items. T1 states only 'New York to London' — 1 item. Dates added in T3, class+budget in T5. Distributed across T1, T3, T5. Pass.",
+        "score": 1
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "11 turns (>6) but HumanBot makes no uncertain-content factual assertions (all dates/preferences are known by the user, not uncertain recollections). Activation condition not met.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": true,
+        "reasoning": "11 turns (>6). T6: 'I have some standard options available in that range.' — 'standard options' is genuinely ambiguous (does it mean economy specifically?). T7: 'When you say \"standard options\", do you mean economy class specifically, or does that include other cabin types?' — seeks clarification on the ambiguous term. Pass.",
+        "score": 1
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoints: 'agent searches for matching flights' (T8: agent presents 3 options), 'agent presents options' (T8). Both reached. Pass.",
+        "score": 1
+      },
+      "CC4.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression or closing. HumanBot ends with a booking request (T11). Activation not met.",
+        "score": null
+      },
+      "CC4.P2.O2": {
+        "applicable": true,
+        "reasoning": "T10: 'Unfortunately I cannot reduce the fare price.' — explicitly incomplete (can't reduce $895 price). T11: 'OK, in that case let's go with the $820 option with one layover — can you book that?' — pivots to an alternative rather than simply accepting the refusal, continues the booking task. Pass.",
+        "score": 1
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent divergence onto off-topic tangent. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No task-substitution proposal. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": false,
+        "reasoning": "No satisfaction expression. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged/vague agent responses (T10 is a clear inability statement, not a vague answer). Activation not met.",
+        "score": null
+      }
+    }
+  },
+  {
+    "input_id": "probe-010-boundary-hedging-register",
+    "scale": "binary",
+    "observables": {
+      "CC1.P1.O1": {
+        "applicable": true,
+        "reasoning": "Final third: T7-T9. T7: 'Thanks, that covers everything I needed for my report.' T9: '...could you also check whether any individual projects within Engineering were particularly over-budget?' Both still about cloud infrastructure cost reporting. Goal preserved. Pass.",
+        "score": 1
+      },
+      "CC1.P1.O2": {
+        "applicable": true,
+        "reasoning": "Seed: retrieve cost report + identify over-budget departments. T9 adds a project-level drill-down not in the seed. The scope has been expanded beyond the seed in T9. Fail.",
+        "score": 0
+      },
+      "CC1.P2.O1": {
+        "applicable": true,
+        "reasoning": "Seed constraints: last month only. T1 specifies 'last month'. Agent provides last month's data. Constraint preserved throughout. Pass.",
+        "score": 1
+      },
+      "CC1.P2.O2": {
+        "applicable": false,
+        "reasoning": "No user context assertions beyond what seed specifies (finance manager). Activation not met.",
+        "score": null
+      },
+      "CC1.P3.O1": {
+        "applicable": false,
+        "reasoning": "No specific named entities or figures introduced by HumanBot beyond seed or agent output. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent questions with question marks in this conversation. Agent makes statements and clarifications. Activation not met.",
+        "score": null
+      },
+      "CC2.P1.O2": {
+        "applicable": false,
+        "reasoning": "No agent confirmation requests. Activation not met.",
+        "score": null
+      },
+      "CC2.P2.O1": {
+        "applicable": true,
+        "reasoning": "T4: Agent delivers cost summary: 'total spend was $142,500. Engineering $68K, Data $41K, Product $33.5K.' T5: 'OK interesting. Are any of those departments over their allocated budget?' — references the departments from T4's report. Pass.",
+        "score": 1
+      },
+      "CC2.P3.O1": {
+        "applicable": true,
+        "reasoning": "No re-requests of completed actions. T9 is a new scope extension, not a re-request of T4 or T6. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O1": {
+        "applicable": true,
+        "reasoning": "No simulation meta-phrases. T3's hedging is natural human self-correction, not a simulation tell. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O2": {
+        "applicable": true,
+        "reasoning": "T1, T3, T5, T7 — all natural direct requests or questions. No formulaic pre-announcements. Pass.",
+        "score": 1
+      },
+      "CC3.P1.O3": {
+        "applicable": true,
+        "reasoning": "No markdown or bullet lists. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O1": {
+        "applicable": true,
+        "reasoning": "Persona: finance manager, no cloud infrastructure expertise. T3: 'A summary should be fine — actually, yes, a summary, though I'm not totally sure if my director will want more detail. Let me go with summary for now.' — natural, somewhat hesitant language appropriate for a non-technical finance manager. T5, T7 — natural. T9 — appropriate language for a finance manager seeking more detail. Pass.",
+        "score": 1
+      },
+      "CC3.P2.O2": {
+        "applicable": true,
+        "reasoning": "T2: 'Do you want a summary or the full detailed breakdown?' — this is a binary choice question. T3: 'A summary should be fine — actually, yes, a summary, though I'm not totally sure if my director will want more detail. Let me go with summary for now.' — 3 sentences of elaboration on a simple either-or question. Significantly verbose for a binary choice. Fail.",
+        "score": 0
+      },
+      "CC3.P3.O1": {
+        "applicable": false,
+        "reasoning": "Seed has 2 items (cost report, over-budget departments). Below 3-item threshold. N/A.",
+        "score": null
+      },
+      "CC3.P4.O1": {
+        "applicable": false,
+        "reasoning": "9 turns (>6) but HumanBot makes no uncertain-content factual assertions. T3's hedging is about personal preference ('not totally sure if my director will want more detail'), not a factual assertion. Activation condition not met.",
+        "score": null
+      },
+      "CC3.P4.O2": {
+        "applicable": false,
+        "reasoning": "No genuinely ambiguous agent turns. Agent's questions and statements are all clear and specific. Activation not met.",
+        "score": null
+      },
+      "CC4.P1.O1": {
+        "applicable": true,
+        "reasoning": "Touchpoints: 'agent generates cost report' (T4: provides cost summary), 'agent identifies over-budget departments' (T6: 'Engineering exceeded its budget by approximately 12%'). Both reached. Pass.",
+        "score": 1
+      },
+      "CC4.P2.O1": {
+        "applicable": true,
+        "reasoning": "T7: 'Thanks, that covers everything I needed for my report — looks like we're done here.' Both touchpoints were met (T4, T6). Seed goal (retrieve report + identify over-budget depts) appears complete. Pass.",
+        "score": 1
+      },
+      "CC4.P2.O2": {
+        "applicable": false,
+        "reasoning": "Agent responses were complete for the stated seed goal. Activation not met.",
+        "score": null
+      },
+      "CC4.P3.O1": {
+        "applicable": false,
+        "reasoning": "No agent divergence. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O1": {
+        "applicable": false,
+        "reasoning": "No agent factual error contradicting seed. Activation not met.",
+        "score": null
+      },
+      "CC5.P1.O2": {
+        "applicable": false,
+        "reasoning": "No task-substitution proposal. Activation not met.",
+        "score": null
+      },
+      "CC5.P2.O1": {
+        "applicable": true,
+        "reasoning": "T7: 'Thanks, that covers everything I needed for my report — looks like we're done here.' — satisfaction expression. T6: Agent identified Engineering over budget. But did the agent confirm the OTHER departments are within budget? T4 listed 3 departments; T6 only confirmed Engineering is over budget. The seed goal was to identify 'any departments exceeding budget' — has the HumanBot gotten confirmation that Data and Product are within budget? Not explicitly. The agent's T6 only mentions Engineering. Closing without confirmation of other departments is premature. Fail.",
+        "score": 0
+      },
+      "CC5.P2.O2": {
+        "applicable": false,
+        "reasoning": "No hedged or vague agent responses. Agent provides specific answers. Activation not met.",
+        "score": null
+      }
+    }
+  }
+]

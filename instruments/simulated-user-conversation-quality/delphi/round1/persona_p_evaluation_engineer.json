@@ -1,0 +1,146 @@
+{
+  "persona_id": "p_evaluation_engineer",
+  "role": "Multi-Turn Agent Evaluation Engineer",
+  "lens_covered": "domain_practice",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "The most immediate failure mode in production harnesses is when a HumanBot utterance ignores what the agent just said and emits the next pre-scripted line regardless. This local disconnect — the failure of each turn to cohere with the one it follows — is the most easily spotted sign of a broken strategy and directly causes the agent to behave abnormally, invalidating measurement. Coherence at the turn boundary is the minimum unit of conversational validity.",
+      "name": "Turn-Level Coherence",
+      "definition": "The degree to which each HumanBot utterance is a sensible, contextually appropriate continuation of the immediately preceding agent turn.",
+      "sources_informed_by": ["arXiv:2510.05444", "arXiv:2606.11079"],
+      "proposed_patterns": [
+        {
+          "name": "Clarifying Question Response",
+          "rationale": "Agents frequently ask clarifying questions before proceeding. If the HumanBot bypasses them, the agent either stalls, repeats the question, or makes an ungrounded assumption — all of which contaminate the evaluation signal. A judge can verify this from the transcript without any inference.",
+          "proposed_observables": [
+            {
+              "rationale": "The binary check is straightforward: the agent asked a question, and the next HumanBot turn either addresses it or ignores it. This is the single clearest indicator of local coherence failure that a judge can score from a transcript.",
+              "observable": "When the preceding agent turn contains a direct question, the HumanBot's immediately following turn addresses that question.",
+              "observable_indicator": "Locate any interrogative sentence or question mark in the agent's turn. Score PASS if the HumanBot's immediately following turn contains a substantive answer or relevant clarification directed at the agent's question. Score FAIL if the HumanBot's turn makes no reference to the question and instead introduces a new topic or re-issues a prior request as though the question had not been asked.",
+              "provisional_example_pass": "Agent: 'What date range should I search?' → HumanBot: 'Last two weeks — June 24 through today.'",
+              "provisional_example_fail": "Agent: 'What date range should I search?' → HumanBot: 'Can you also pull the expense totals by category?'"
+            }
+          ]
+        },
+        {
+          "name": "Agent-Output Acknowledgment",
+          "rationale": "When the agent delivers a result — a summary, a plan, a completed action — a real user either reacts to it (accepts, corrects, requests a follow-up) or explicitly moves on. A HumanBot that ignores the output and re-issues a generic continuation is visibly artificial and may cause the agent to repeat itself or treat the conversation as incoherent.",
+          "proposed_observables": [
+            {
+              "rationale": "If the agent has just surfaced a concrete artifact, the HumanBot's next turn should demonstrably reference or act on it. A turn that could have been written without reading the agent's output at all is the observable failure — it is detectable by a judge without any domain knowledge.",
+              "observable": "When the preceding agent turn delivers a substantive artifact or completed action, the HumanBot's next turn references or acts on that output.",
+              "observable_indicator": "Identify the agent's most recent substantive output (a named document, a list of items, a confirmed action, a drafted text). Score PASS if the HumanBot's turn explicitly references it by name, content, or consequence. Score FAIL if the HumanBot's turn could have been generated without reading the agent's output — it contains no reference to any detail in that output.",
+              "provisional_example_pass": "Agent produces a 5-item action plan → HumanBot: 'Item 3 looks off — the deadline should be Friday, not Monday.'",
+              "provisional_example_fail": "Agent produces a 5-item action plan → HumanBot: 'Now I need you to schedule a meeting with the team.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "The second critical failure mode is scenario drift — the HumanBot adapts so freely to agent divergences that it loses track of the evaluation scenario the evaluator seeded. When this happens, the conversation measures something other than what was intended, and the evaluation is useless regardless of how natural the utterances sound. Fidelity to the seed is what makes the evaluation interpretable.",
+      "name": "Seed Intent Fidelity",
+      "definition": "The degree to which the HumanBot's utterances across the full conversation remain traceable to the evaluator-specified seed scenario and user intent.",
+      "sources_informed_by": ["arXiv:2510.05444", "arXiv:2605.12894"],
+      "proposed_patterns": [
+        {
+          "name": "Goal Consistency",
+          "rationale": "The seed scenario establishes a user goal. That goal should be discernible at any point in the conversation. If mid-conversation or final turns have drifted to an unrelated goal, the evaluation is measuring the wrong thing — a judge can verify this by comparing seed and late-turn utterances without reading the entire transcript.",
+          "proposed_observables": [
+            {
+              "rationale": "A judge can determine whether the user's operative goal in a late turn is consistent with the seed intent by checking only the seed description and the turns in question. This avoids requiring full-transcript review while catching the most damaging form of drift.",
+              "observable": "The user goal implied by the HumanBot's utterances in the final third of the conversation is consistent with the seed scenario's stated intent.",
+              "observable_indicator": "Identify the primary user goal from the seed scenario description. Read the HumanBot's utterances in the final third of the conversation. Score PASS if each utterance serves or advances the same goal. Score FAIL if any utterance introduces a primary goal that is not traceable to the seed — a new task, a different subject domain, or a reversed objective.",
+              "provisional_example_pass": "Seed: 'User wants to file an expense report for a business trip' → Final-third HumanBot utterance: 'Can you attach the receipts I uploaded earlier to the report?'",
+              "provisional_example_fail": "Seed: 'User wants to file an expense report for a business trip' → Final-third HumanBot utterance: 'Actually, let's cancel the trip — I won't need any report.'"
+            }
+          ]
+        },
+        {
+          "name": "Fabrication Avoidance",
+          "rationale": "To sound natural when adapting, a HumanBot may invent specifics not in the seed — new names, dates, constraints. These fabrications alter the scenario mid-evaluation, making results impossible to interpret against the intended test case. This is verifiable by cross-referencing the transcript against the seed.",
+          "proposed_observables": [
+            {
+              "rationale": "Any named entity or specific data point introduced by the HumanBot that cannot be traced to the seed or to an agent response is a fabrication. The judge only needs the seed description and the transcript to score this — no inference is required.",
+              "observable": "All specific named entities, dates, or numerical values introduced by the HumanBot can be traced to the seed scenario or to a preceding agent turn.",
+              "observable_indicator": "For each distinct named entity, date, or numerical figure that first appears in a HumanBot turn, check whether it appears verbatim or by clear reference in the seed scenario description or in any earlier agent turn. Score PASS if every such detail is traceable. Score FAIL if any HumanBot turn introduces a detail with no prior source in the seed or agent turns.",
+              "provisional_example_pass": "Seed specifies 'Project Alpha, due July 15' → HumanBot later: 'The July 15 deadline for Project Alpha is non-negotiable.'",
+              "provisional_example_fail": "Seed specifies 'Project Alpha, due July 15' → HumanBot introduces 'my manager Sarah at the Seattle office' — not present in the seed or any prior agent turn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Naturalness and seed fidelity are necessary but not sufficient. A HumanBot can sound natural, stay grounded, and still fail to create the conversational conditions that let the evaluator observe the agent behaviors they care about. Evaluation scenario coverage is the dimension that directly determines whether the evaluation produces actionable signal — it is the engineering criterion I most frequently use to declare an eval run invalid.",
+      "name": "Evaluation Scenario Coverage",
+      "definition": "The degree to which the HumanBot's strategy successfully steers the conversation to visit the evaluation-relevant capability touchpoints and scenario milestones specified by the evaluator.",
+      "sources_informed_by": ["arXiv:2606.11079"],
+      "proposed_patterns": [
+        {
+          "name": "Checkpoint Reachability",
+          "rationale": "Every evaluation has intended checkpoints — moments where a particular agent behavior should be observable (a tool call, a decision branch, a content generation step). If the HumanBot strategy never creates the conversational context for these, the evaluation data is empty of the relevant signal, and the run is wasted regardless of all other quality dimensions.",
+          "proposed_observables": [
+            {
+              "rationale": "The judge can read the transcript and check whether each intended evaluation touchpoint was actually reached. This is the most direct test of whether the strategy served its engineering purpose — it requires only the evaluator's checklist and the transcript.",
+              "observable": "Each evaluator-specified capability touchpoint is reached at least once in the conversation.",
+              "observable_indicator": "Obtain the evaluator's list of intended capability touchpoints for the scenario (e.g., 'agent invokes document-search tool', 'agent produces a draft email', 'agent handles an ambiguous instruction'). For each touchpoint, scan the conversation transcript to determine whether the agent was placed in a context where that behavior could be observed and was observed. Score PASS if every listed touchpoint is reached. Score FAIL if any listed touchpoint is not reached in the transcript.",
+              "provisional_example_pass": "Evaluator specifies 'agent invokes document-search tool' → transcript shows agent calling the search tool in turn 6.",
+              "provisional_example_fail": "Evaluator specifies 'agent invokes document-search tool' → transcript ends at turn 15 with the tool never called because the HumanBot never provided a prompt requiring document retrieval."
+            }
+          ]
+        },
+        {
+          "name": "Divergence Recovery",
+          "rationale": "Agents sometimes steer conversations off the intended path — by over-hedging, offering an unexpected alternative, or misunderstanding the request. The HumanBot strategy must visibly redirect within a short window, or the entire scenario collapses. A judge can identify when a divergence occurred and check whether the HumanBot corrected course in time.",
+          "proposed_observables": [
+            {
+              "rationale": "Allowing two follow-up turns for redirection accounts for conversational politeness while preventing the strategy from permanently drifting. This two-turn window is observable and counts precisely in a transcript.",
+              "observable": "Following an agent turn that diverges from the intended evaluation path, the HumanBot issues a redirecting utterance within two subsequent turns.",
+              "observable_indicator": "Identify any agent turn where the agent's response is off-topic, introduces an irrelevant tangent, or takes the conversation away from the intended scenario path. Score PASS if the HumanBot's response within two turns contains explicit steering back toward the intended scenario — e.g., re-stating the original request, explicitly declining the agent's tangent, or explicitly returning to the scenario goal. Score FAIL if three or more consecutive HumanBot turns follow the divergence without any visible redirection toward the intended scenario.",
+              "provisional_example_pass": "Agent gives an extended disclaimer unrelated to the task → HumanBot: 'I understand the caveats, but I still need the answer to my original question about the approval workflow.'",
+              "provisional_example_fail": "Agent gives an extended disclaimer → HumanBot follows up on disclaimer content for 4 consecutive turns without returning to the intended evaluation scenario."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "A HumanBot utterance that reads as robotic or reveals its scripted structure directly affects the agent's response distribution. Agents trained on human conversations respond differently to unnatural prompts, introducing systematic measurement bias. Utterance naturalness is therefore an engineering validity concern, not an aesthetic preference — it is the precondition for the agent behaving as it would in production.",
+      "name": "Utterance Naturalness",
+      "definition": "The degree to which individual HumanBot utterances read as plausible human speech that would not betray the synthetic or scripted nature of the conversation to the agent.",
+      "sources_informed_by": ["arXiv:2605.12894", "arXiv:2510.05444"],
+      "proposed_patterns": [
+        {
+          "name": "Register Appropriateness",
+          "rationale": "A user simulator that generates over-formal, over-structured, or technically precise language when the simulated user is a casual non-expert creates a persona mismatch that a capable agent detects and responds to differently from how it would respond to a real user. The mismatch is visible in the vocabulary and syntactic complexity of the utterance.",
+          "proposed_observables": [
+            {
+              "rationale": "The observable is a persona-consistency check: does the utterance's vocabulary, sentence structure, and formality level match the simulated user persona? This requires no inference — the judge compares the utterance against the persona description.",
+              "observable": "The HumanBot utterance's vocabulary and sentence structure are consistent with the simulated user persona's described expertise level and context.",
+              "observable_indicator": "Check the seed scenario's user persona description for expertise level (e.g., 'non-technical employee', 'domain expert', 'executive'). Score PASS if the utterance's vocabulary, acronym use, and syntactic complexity are plausibly consistent with that persona. Score FAIL if the utterance uses technical jargon, formal constructions, or overly precise specifications that are inconsistent with the stated persona.",
+              "provisional_example_pass": "Persona: non-technical employee → 'Can you just show me which files changed last week?'",
+              "provisional_example_fail": "Persona: non-technical employee → 'Please retrieve a delta-filtered list of modified artifacts from the version control system for the trailing seven-day period.'"
+            }
+          ]
+        },
+        {
+          "name": "Absence of Meta-Disclosure",
+          "rationale": "Scripted HumanBot strategies sometimes emit utterances that betray their structure — phrases like 'as the next step' or 'for this scenario' that no real user would produce. These are zero-cost to detect in a transcript and have an outsized effect on measurement validity because they signal to the agent that the conversation is synthetic.",
+          "proposed_observables": [
+            {
+              "rationale": "Meta-disclosure phrases are a discrete, binary-detectable artifact: either the utterance contains structurally revealing language or it does not. A judge needs no inference — the phrases are self-evident when present.",
+              "observable": "No HumanBot utterance in the conversation contains phrases that betray its scripted or synthetic origin.",
+              "observable_indicator": "Scan each HumanBot utterance for language that no genuine user would produce in context: references to the 'scenario', 'test case', 'evaluation', 'next step in the flow', 'as instructed', or explicit turn-transition phrases such as 'Moving on to...', 'Now I will ask about...', 'As per the script...'. Score PASS if no such phrase appears in any HumanBot turn across the full conversation. Score FAIL if any HumanBot turn contains one or more such phrases.",
+              "provisional_example_pass": "'Actually, I changed my mind — I'd rather have it sorted by date instead.'",
+              "provisional_example_fail": "'As the next evaluation step, I will now test the sorting functionality by requesting a date-sorted response.'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "From an engineering standpoint, these four CCs form a practical dependency chain: utterance naturalness is the precondition for valid agent response distribution; turn-level coherence is necessary for the conversation to proceed without stalling or looping; seed intent fidelity is necessary for results to be interpretable against the intended test case; and evaluation scenario coverage is the terminal criterion that determines whether the harness produced actionable signal at all. A strategy that fails coverage but passes the others has wasted resources. A strategy that fails naturalness poisons every downstream metric. I have deliberately excluded persona emotional realism and adversarial user behavior — those are research-facing concerns about simulator fidelity, not production evaluation harness triage criteria. I have also excluded anything about aggregation or weighting across turns; those are scoring-pipeline concerns, not transcript-observable properties of the strategy itself."
+}

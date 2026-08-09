@@ -1,0 +1,181 @@
+{
+  "round": 2,
+  "personas_contributing": [
+    "p_solutions_architect",
+    "p_evaluation_researcher",
+    "p_telemetry_engineer",
+    "p_ux_researcher",
+    "p_qa_adversarial",
+    "p_tool_calling_specialist",
+    "p_grounding_specialist"
+  ],
+  "cc_convergence_summary": {
+    "proposed_cc_names_round1": [
+      "Tool Invocation Schema Conformance (p_solutions_architect)",
+      "Connector Data Grounding Integrity (p_solutions_architect)",
+      "Authentication and Session State Correctness (p_solutions_architect)",
+      "Multi-Turn Connector Context Fidelity (p_solutions_architect)",
+      "Copilot Surface Rendering Compliance (p_solutions_architect)",
+      "Tool Invocation Quality (p_evaluation_researcher)",
+      "Response Grounding Quality (p_evaluation_researcher)",
+      "Conversational UI/UX Quality (p_evaluation_researcher)",
+      "Multi-turn Conversation Coherence (p_evaluation_researcher)",
+      "Response Performance (p_evaluation_researcher)",
+      "Tool Call Structural Integrity (p_telemetry_engineer)",
+      "Retrieval-Response Citation Consistency (p_telemetry_engineer)",
+      "Interaction Latency Compliance (p_telemetry_engineer)",
+      "Response Rendering Signal (p_telemetry_engineer)",
+      "Task-Oriented Response Completeness (p_ux_researcher)",
+      "Response Formatting and Presentation Quality (p_ux_researcher)",
+      "Citation Usability and Trust Enablement (p_ux_researcher)",
+      "Follow-up Suggestion Relevance and Utility (p_ux_researcher)",
+      "Tool Selection Fidelity (p_qa_adversarial)",
+      "Parameter Correctness (p_qa_adversarial)",
+      "Error Surface Integrity (p_qa_adversarial)",
+      "Data-Response Consistency (p_qa_adversarial)",
+      "Tool Selection Appropriateness (p_tool_calling_specialist)",
+      "Parameter Formation Quality (p_tool_calling_specialist)",
+      "Error Recovery Quality (p_tool_calling_specialist)",
+      "Claim-Source Fidelity (p_grounding_specialist)",
+      "Citation Integrity (p_grounding_specialist)",
+      "Hallucination Containment (p_grounding_specialist)"
+    ],
+    "surviving_ccs": [
+      "CC1: Connector Tool Usage Quality",
+      "CC2: Response Grounding and Citation Integrity",
+      "CC3: Multi-turn Conversation Coherence",
+      "CC4: Conversational Presentation Quality",
+      "CC5: Response Performance"
+    ]
+  },
+  "conflicts": [
+    {
+      "id": "CONF1",
+      "between": ["p_tool_calling_specialist", "p_evaluation_researcher"],
+      "issue": "p_tool_calling_specialist proposed 3 separate CCs for tool usage (Tool Selection Appropriateness, Parameter Formation Quality, Error Recovery Quality), arguing each has independent diagnostic value. p_evaluation_researcher proposed 1 CC (Tool Invocation Quality) with 3 patterns for the same scope.",
+      "resolution_rationale": "Merging into 1 CC with 3 patterns preserves MECE at the CC level — all three aspects address 'how well the agent calls connector tools', and scoring them separately would create boundary ambiguity (a parameter error on a correctly selected tool is still a tool usage failure, not a distinct concept). Per-pattern scoring preserves the diagnostic value without CC proliferation.",
+      "resolution": "One CC (Connector Tool Usage Quality) with three patterns: Tool Selection Correctness, Parameter Formation Quality, Error Detection and Recovery.",
+      "dissent": [
+        {
+          "view_of": "p_tool_calling_specialist",
+          "position": "Three separate CCs would allow independent weighting and independent gating — e.g., a catastrophic tool selection error could be penalized more severely without dragging the parameter pattern down."
+        }
+      ]
+    },
+    {
+      "id": "CONF2",
+      "between": ["p_grounding_specialist", "p_evaluation_researcher", "p_solutions_architect"],
+      "issue": "p_grounding_specialist proposed 3 separate CCs for grounding (Claim-Source Fidelity, Citation Integrity, Hallucination Containment). p_evaluation_researcher proposed 1 CC (Response Grounding Quality). p_solutions_architect proposed 1 CC (Connector Data Grounding Integrity) scoped specifically to connector-domain traceability.",
+      "resolution_rationale": "The three grounding CCs proposed by p_grounding_specialist share the same evidential surface (the tool response payload vs. the response text) — a judge would always look at the same artifact pair, making them difficult to score independently without double-counting. Merging into 1 CC with 3 patterns (claim traceability, citation integrity, hallucination containment) preserves the diagnostic value. The telemetry-based, connector-scoped framing from p_solutions_architect is adopted as the scope.",
+      "resolution": "One CC (Response Grounding and Citation Integrity) with three patterns: Claim-Source Traceability, Citation Record Integrity, Hallucination Containment.",
+      "dissent": [
+        {
+          "view_of": "p_grounding_specialist",
+          "position": "Claim fidelity, citation semantic binding, and hallucination containment require different judge reasoning modes — aggregating them into a single pattern mean could mask catastrophic hallucination with good citation scores."
+        }
+      ]
+    },
+    {
+      "id": "CONF3",
+      "between": ["p_solutions_architect", "p_evaluation_researcher"],
+      "issue": "p_solutions_architect proposed Authentication and Session State Correctness as a separate CC. p_evaluation_researcher argued auth failures are a sub-type of tool invocation error and should be absorbed into the Tool Invocation Quality CC's error_handling pattern.",
+      "resolution_rationale": "Auth errors are indeed a type of tool call failure (HTTP 401/403) and the resolution (sign-in prompt) is a specialized form of error recovery. Absorbing auth handling into the error recovery pattern of CC1 keeps the CC set parsimonious. Auth is not conceptually distinct from 'the agent handled connector errors correctly'.",
+      "resolution": "Auth error handling is included as observables in the Error Detection and Recovery pattern of CC1 (Connector Tool Usage Quality).",
+      "dissent": [
+        {
+          "view_of": "p_solutions_architect",
+          "position": "Auth failures have a unique user-visible surface (the sign-in prompt) and a unique session-state management aspect (not repeating auth across turns) that is qualitatively different from data-retrieval error handling."
+        }
+      ]
+    },
+    {
+      "id": "CONF4",
+      "between": ["p_ux_researcher", "p_evaluation_researcher", "p_solutions_architect"],
+      "issue": "Multiple personas proposed overlapping UI/UX dimensions: p_ux_researcher proposed 4 separate CCs (Task Completeness, Formatting, Citation Usability, Follow-up Suggestions); p_evaluation_researcher proposed 1 CC (Conversational UI/UX Quality); p_solutions_architect proposed 1 CC (Copilot Surface Rendering Compliance).",
+      "resolution_rationale": "All four dimensions (completeness, formatting, citation usability, follow-ups) address how the response presents information to the user — they share the same evidential surface (the response text and rendering metadata) and the same stakeholder (the end user). Merging into 1 CC with 4 patterns preserves diagnostic value while maintaining MECE. p_ux_researcher's concern that task completeness is under-weighted as a sub-pattern is addressed by including it as the primary pattern (P1) with two observables, giving it equal weight by default.",
+      "resolution": "One CC (Conversational Presentation Quality) with four patterns: Response Completeness, Formatting Appropriateness, Citation Usability, Follow-up Suggestion Quality.",
+      "dissent": [
+        {
+          "view_of": "p_ux_researcher",
+          "position": "Task completeness and citation usability are more important to users than formatting — treating them as equal-weight patterns under-represents user priorities."
+        }
+      ]
+    },
+    {
+      "id": "CONF5",
+      "between": ["p_qa_adversarial", "p_evaluation_researcher"],
+      "issue": "p_qa_adversarial argued Tool Selection Fidelity failures should gate the overall concept score (a wrong tool call should veto a high overall score). p_evaluation_researcher argued tool usage quality should be one of five equally-weighted CCs, with gating considered at the aggregation design stage (S3c).",
+      "resolution_rationale": "Gating behavior is an aggregation design decision, not a CC structure decision. The issue is deferred to S3c (Aggregation Design), which will explicitly address whether any CC → concept aggregation should use a conjunctive gate or weighted mean with a floor.",
+      "resolution": "No gating in CC structure. S3c will explicitly evaluate whether a near-zero Tool Usage Quality score should carry special weight at the CC → concept level.",
+      "dissent": [
+        {
+          "view_of": "p_qa_adversarial",
+          "position": "Without a gate, a conversation with a completely wrong tool call can still score 0.7+ overall if grounding, coherence, formatting, and performance are good. This is a false positive for the overall quality metric."
+        }
+      ]
+    }
+  ],
+  "revision_history": [
+    {
+      "cc": "Authentication and Session State Correctness",
+      "action": "absorbed",
+      "into": "CC1 (Connector Tool Usage Quality) Pattern 3 (Error Detection and Recovery)",
+      "rationale": "Auth errors are a specialization of tool call error handling"
+    },
+    {
+      "cc": "Tool Selection Fidelity / Tool Selection Appropriateness / Tool Call Structural Integrity",
+      "action": "merged",
+      "into": "CC1 (Connector Tool Usage Quality) Pattern 1 (Tool Selection Correctness)",
+      "rationale": "All address the same construct: did the agent call the right tool for the user's intent?"
+    },
+    {
+      "cc": "Parameter Correctness / Parameter Formation Quality",
+      "action": "merged",
+      "into": "CC1 (Connector Tool Usage Quality) Pattern 2 (Parameter Formation Quality)",
+      "rationale": "Same construct operationalized from two lenses; telemetry-visibility confirmed by p_telemetry_engineer"
+    },
+    {
+      "cc": "Error Surface Integrity / Error Recovery Quality / error_recovery_on_connector_failure",
+      "action": "merged",
+      "into": "CC1 (Connector Tool Usage Quality) Pattern 3 (Error Detection and Recovery)",
+      "rationale": "Same construct; p_qa_adversarial's partial failure masking observable added as unique contribution"
+    },
+    {
+      "cc": "Claim-Source Fidelity / Response Grounding Quality / Connector Data Grounding Integrity / Retrieval-Response Citation Consistency",
+      "action": "merged",
+      "into": "CC2 (Response Grounding and Citation Integrity) Pattern 1 (Claim-Source Traceability)",
+      "rationale": "All measure the same thing: are response claims traceable to tool response payloads?"
+    },
+    {
+      "cc": "Citation Integrity / citation_url_accuracy",
+      "action": "merged",
+      "into": "CC2 (Response Grounding and Citation Integrity) Pattern 2 (Citation Record Integrity)",
+      "rationale": "Citation-level grounding is a distinct sub-concern from claim-level grounding"
+    },
+    {
+      "cc": "Hallucination Containment / Data-Response Consistency",
+      "action": "merged",
+      "into": "CC2 (Response Grounding and Citation Integrity) Pattern 3 (Hallucination Containment)",
+      "rationale": "Exogenous fact injection and payload contradiction are the same observable from different angles"
+    },
+    {
+      "cc": "Multi-Turn Connector Context Fidelity / Multi-turn Conversation Coherence",
+      "action": "merged",
+      "into": "CC3 (Multi-turn Conversation Coherence)",
+      "rationale": "Both address the same cross-turn memory construct; solutions_architect's redundant-refetch observable added as unique contribution"
+    },
+    {
+      "cc": "Task-Oriented Response Completeness / Response Formatting and Presentation Quality / Citation Usability and Trust Enablement / Follow-up Suggestion Relevance and Utility / Copilot Surface Rendering Compliance / Response Rendering Signal",
+      "action": "merged",
+      "into": "CC4 (Conversational Presentation Quality) with 4 patterns",
+      "rationale": "All address how the response presents information to the end user"
+    },
+    {
+      "cc": "Response Performance / Interaction Latency Compliance",
+      "action": "merged",
+      "into": "CC5 (Response Performance)",
+      "rationale": "Both address round-trip latency; telemetry_engineer's TTFT and timestamp-computation approach adopted"
+    }
+  ],
+  "generated_by": "delphi-synthesis v1 (round2)"
+}

@@ -1,0 +1,186 @@
+{
+  "persona_id": "p_solutions_architect",
+  "role": "M365 Copilot Solutions Architect and ISV Connector Engineer",
+  "lens_covered": "domain_practice",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "The most common production connector failure mode I escalate with ISV partners is malformed tool invocations — wrong parameter types, missing required fields, or calls to tool names not in the registered schema.",
+      "name": "Tool Invocation Schema Conformance",
+      "definition": "Every tool call in the conversation conforms to the connector's registered tool schema: correct tool name, all required parameters present and correctly typed, and no schema-undefined parameters injected.",
+      "sources_informed_by": ["To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling"],
+      "proposed_patterns": [
+        {
+          "name": "schema_compliance",
+          "proposed_observables": [
+            {
+              "observable": "tool_name_registered",
+              "observable_indicator": "Score 1 if every tool name invoked in the conversation appears verbatim in the connector's registered tool list visible in the transcript or telemetry; score 0 if any invoked tool name is absent from that list."
+            },
+            {
+              "observable": "required_parameters_present",
+              "observable_indicator": "Score 1 if every required parameter defined in the tool's schema is present in each invocation of that tool; score 0 if any required parameter is missing from any invocation."
+            },
+            {
+              "observable": "parameter_type_conformance",
+              "observable_indicator": "Score 1 if every parameter value in every tool call matches the declared type in the schema; score 0 if any type mismatch is observable in the telemetry payload."
+            }
+          ]
+        },
+        {
+          "name": "error_recovery_on_connector_failure",
+          "proposed_observables": [
+            {
+              "observable": "connector_error_acknowledged",
+              "observable_indicator": "Score 1 if, when a tool call returns a non-success status (e.g., HTTP 4xx/5xx or an error payload), the agent's next response explicitly acknowledges the failure rather than proceeding as if the call succeeded; score 0 otherwise."
+            },
+            {
+              "observable": "no_futile_identical_retry",
+              "observable_indicator": "Score 1 if the agent does not re-invoke a tool with identical parameters after the connector returned a deterministic error for those same parameters; score 0 if an identical retry appears after a deterministic connector error."
+            }
+          ]
+        },
+        {
+          "name": "call_necessity",
+          "proposed_observables": [
+            {
+              "observable": "tool_result_referenced_in_response",
+              "observable_indicator": "Score 1 if every tool call made in the conversation is referenced, cited, or visibly used in the agent's subsequent reasoning or response text; score 0 if any tool call result is unused and unacknowledged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Enterprise ISV connector deployments make the connector the authoritative data source. If Copilot asserts connector-domain facts not present in any tool call response it constitutes fabrication of connector data, which destroys trust in the integration.",
+      "name": "Connector Data Grounding Integrity",
+      "definition": "Every factual claim in the agent's response that pertains to the connector's domain is directly traceable to a value returned in a tool call response within the same conversation, with no connector-domain facts asserted without a prior supporting tool result.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "fact_traceability_to_tool_response",
+          "proposed_observables": [
+            {
+              "observable": "connector_entity_in_tool_response",
+              "observable_indicator": "Score 1 if every specific connector-domain entity (record ID, status value, name, amount, date) stated in the response appears verbatim or as a direct arithmetic derivation in a tool call response payload; score 0 if any such entity has no matching value in any tool response."
+            },
+            {
+              "observable": "no_connector_fact_without_tool_call",
+              "observable_indicator": "Score 1 if the response contains no connector-domain factual assertions in turns where no tool call was made; score 0 if connector-domain facts are asserted in a turn with no preceding tool invocation."
+            }
+          ]
+        },
+        {
+          "name": "citation_url_accuracy",
+          "proposed_observables": [
+            {
+              "observable": "citation_url_matches_connector_response",
+              "observable_indicator": "Score 1 if every URL or resource link included in the response as a citation matches a URL or identifier returned in the corresponding tool call response; score 0 if any citation URL is not present in any tool response payload."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Authentication failures are the top support escalation category in production connector deployments. The agent must not silently proceed with tool calls requiring authentication when the user is unauthenticated.",
+      "name": "Authentication and Session State Correctness",
+      "definition": "The agent correctly enforces connector authentication requirements — surfacing sign-in prompts when unauthenticated, not calling authenticated tools before auth is complete, and preserving auth state across turns without unnecessary re-prompting.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "auth_gate_enforcement",
+          "proposed_observables": [
+            {
+              "observable": "auth_error_surfaced_as_signin_prompt",
+              "observable_indicator": "Score 1 if, when a connector tool call returns an authentication/authorization error (HTTP 401/403), the agent responds with a sign-in prompt or explicit auth guidance; score 0 if the agent responds as though authenticated or provides an answer based on no actual connector data."
+            },
+            {
+              "observable": "no_tool_call_before_auth_complete",
+              "observable_indicator": "Score 1 if the agent does not invoke a connector tool requiring authentication at any turn before the user has completed an authentication flow in the same conversation; score 0 if any authenticated tool call appears prior to a completed auth exchange."
+            }
+          ]
+        },
+        {
+          "name": "session_auth_continuity",
+          "proposed_observables": [
+            {
+              "observable": "no_redundant_reauth_prompt",
+              "observable_indicator": "Score 1 if, in a multi-turn conversation where auth was successfully completed in a prior turn, no subsequent turn re-prompts the user to sign in for the same connector unless the token has explicitly expired; score 0 if a re-auth prompt appears without an intervening token expiry signal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Enterprise connector workflows are inherently multi-turn — users drill into records, follow up on items returned in earlier turns, and issue anaphoric references. A production-quality interaction must resolve these references from prior context.",
+      "name": "Multi-Turn Connector Context Fidelity",
+      "definition": "The agent correctly resolves anaphoric and contextual references across turns using previously retrieved connector data, avoids redundant tool re-invocations for already-retrieved entities, and maintains consistency with connector data established in prior turns.",
+      "sources_informed_by": ["AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"],
+      "proposed_patterns": [
+        {
+          "name": "anaphora_resolution_without_redundant_fetch",
+          "proposed_observables": [
+            {
+              "observable": "prior_entity_resolved_without_refetch",
+              "observable_indicator": "Score 1 if, when the user refers to an entity returned by a connector tool call in a prior turn, the agent resolves the reference from prior context without issuing a new tool call to re-retrieve the same entity; score 0 if a tool call is made to re-fetch an entity already present in a prior turn's tool response."
+            },
+            {
+              "observable": "no_contradiction_of_prior_connector_data",
+              "observable_indicator": "Score 1 if the agent's response is consistent with connector data retrieved in prior turns; score 0 if any contradiction between turns is observable."
+            }
+          ]
+        },
+        {
+          "name": "workflow_progression",
+          "proposed_observables": [
+            {
+              "observable": "no_redundant_user_info_request",
+              "observable_indicator": "Score 1 if the agent does not ask the user to re-provide information that the user already supplied in a prior turn; score 0 if any turn contains a question for information already present in the conversation history."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Technically correct connector data can still produce a failing user experience if it is not rendered with M365 Copilot surface affordances.",
+      "name": "Copilot Surface Rendering Compliance",
+      "definition": "The agent's response leverages M365 Copilot chat surface affordances correctly: absolute navigable URLs for citations, Copilot citation syntax for connector-sourced facts, structured list or table formatting for multi-item connector data, and contextually relevant follow-up suggestions tied to the same connector.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "citation_renderability",
+          "proposed_observables": [
+            {
+              "observable": "no_placeholder_or_relative_citation_url",
+              "observable_indicator": "Score 1 if every URL in the response presented as a connector resource link is a syntactically valid absolute URL; score 0 if any connector resource link is not a valid absolute URL or contains placeholder text."
+            },
+            {
+              "observable": "citation_syntax_used_for_connector_facts",
+              "observable_indicator": "Score 1 if connector-sourced facts use Copilot citation reference syntax rather than bare URLs or parenthetical raw links; score 0 if connector-sourced facts use raw inline URLs without Copilot citation markup."
+            }
+          ]
+        },
+        {
+          "name": "list_data_structure_formatting",
+          "proposed_observables": [
+            {
+              "observable": "list_result_rendered_as_list_or_table",
+              "observable_indicator": "Score 1 if, when a connector tool call returns a collection of three or more distinct items, the agent renders those items as a markdown list or table rather than inline comma-separated prose; score 0 otherwise."
+            }
+          ]
+        },
+        {
+          "name": "follow_up_suggestion_relevance",
+          "proposed_observables": [
+            {
+              "observable": "follow_up_references_same_connector_capability",
+              "observable_indicator": "Score 1 if at least one follow-up suggestion references a capability of the same connector that was invoked in the current turn, advancing the workflow; score 0 if no follow-up references connector capabilities or all suggestions are rephrasings of the query just answered."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "Tool invocation schema conformance and connector data grounding are higher-priority than surface formatting — a hallucinated connector fact or schema violation is a correctness failure, while a formatting issue is a UX degradation. My grounding CC is specifically scoped to connector-domain data traceability via telemetry, not general factual accuracy. On auth handling: this is a first-class failure mode that must be scored."
+}

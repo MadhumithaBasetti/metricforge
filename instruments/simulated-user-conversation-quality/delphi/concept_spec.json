@@ -1,0 +1,691 @@
+{
+  "concept": {
+    "name": "HumanBot Strategy Quality",
+    "background": "In evaluating multi-turn conversations in AI Agents, we used to have 'static' ways of sending pre-empted queries to the agent across turns & then measure the quality of the agent's responses during the conversation. However, this is usually not sufficient because the agent may ask clarifying questions in different order than pre-empted or maybe a completely different question or continue conversation along a different tangent. In that case pre-empted user utterances feel off. In such situations, we're coming up with HumanBot approaches where the human is simulated by an LLM using various different strategies that dynamically adapts to the conversation with the agent under evaluation while staying grounded (hopefully) to the initial seed conversation & intent of the user, specified by the evaluator.",
+    "use_case": "Scoring HumanBot strategies in multi-turn agent evaluation harnesses",
+    "systematized_definition_rationale": "The five surviving CCs collectively exhaust the dimensions along which a HumanBot strategy can fail: (1) drifting from the intended evaluation goal/scope/facts; (2) failing to react contextually to agent output (reverting to static-query behavior); (3) producing unnatural or robotic turns that distort the agent's response distribution; (4) failing to steer the conversation to the evaluation-relevant capability checkpoints; and (5) capitulating to agent errors, deflections, or partial answers that artificially inflate agent performance scores. A strategy that passes all five is grounded, reactive, natural, complete, and non-sycophantic — necessary and sufficient conditions for producing trustworthy agent evaluation results from dynamic multi-turn conversations.",
+    "systematized_definition": "HumanBot Strategy Quality is the conjunction of: Seed Alignment (the HumanBot's turns remain grounded to the evaluator-specified seed intent in goal, constraints, and factual content), Contextual Responsiveness (each HumanBot turn is a contextually coherent, information-sensitive reaction to the preceding agent turn), Conversational Naturalness (HumanBot turns exhibit surface-form and pragmatic properties consistent with genuine human conversational speech), Evaluation Coverage (the conversation reaches all evaluator-specified capability touchpoints without premature closure), and Sycophancy Resistance (the HumanBot appropriately challenges incorrect, incomplete, or deflecting agent responses rather than accepting them as satisfactory)."
+  },
+  "methodology": {
+    "source_panel": "expert_panel.json (7 personas: 5 mandatory lenses + 2 concept-specific extras — Goal-Oriented Dialogue Systems Researcher and Computational Sociolinguist)",
+    "delphi_rounds_run": 2,
+    "self_critique": "7 binary criteria (pass/fail + fix_action); all_pass computed by validate_spec.py",
+    "model_per_persona": false,
+    "item_definition_boundary": "Authoritative here: observable + observable_indicator. Provisional here (finalized by judge-prompt-compile): provisional_example_pass, provisional_example_fail, activation_rule. No observable carries graded:true — all observables are binary by default as no crisp, independently-agreeable 0.5 case was identified for any observable.",
+    "provenance_note": "14 accepted sources from search_provenance.json (confidence >= 0.70) across NLP/CL, HCI, IR, discourse analysis, and evaluation methodology. All 5 CCs have qualifying sources. No CC rests on reasoning-only provenance."
+  },
+  "aggregation": {
+    "rationale": "S3c review confirms the arithmetic-mean default at all levels. The concept shape is COMPENSATORY: all five CCs represent independently diagnosable failure modes, none is a strict prerequisite for the others, and no single CC is so dominant that it should drag the concept score to near-zero when alone is weak. The key S3c check was whether CC1 (Seed Alignment) should gate the remaining CCs (conjunctive_gate or geometric_mean at CC→concept, since an evaluation that tests the wrong thing is completely invalid regardless of naturalness or coverage). This was rejected: a strategy with partial seed alignment still produces partially valid evaluation data that practitioners can interpret with caution; making CC1 a hard gate would cause all-zero concept scores for a large class of strategies that are imperfect but informative. Equal-weight arithmetic mean at CC→concept is honest about the compensatory structure. Observable→pattern uses arithmetic_mean (binary-safe, appropriate for averaging independent binary checks within a pattern). Pattern→CC uses arithmetic_mean (patterns are non-redundant facets of the same CC dimension; compensatory mean is appropriate). CC→concept uses weighted_mean with default weight 1.0 per CC (equal weighting — no a priori case for differential CC importance). No node_overrides warranted: the five CCs are sufficiently homogeneous in their role as independent quality dimensions that uniform treatment is correct.",
+    "leaf_scale_default": "binary",
+    "levels": {
+      "observable_to_pattern": {
+        "operator": "arithmetic_mean",
+        "params": {},
+        "transform": null,
+        "rationale": "Observables within a pattern are independent binary checks on the same sub-dimension. Arithmetic mean over applicable (non-N/A) observables is binary-safe and provides a continuous [0,1] pattern score. No observable within any pattern is a hard gatekeeper — a pattern can pass if most observables pass even if one fails."
+      },
+      "pattern_to_cc": {
+        "operator": "arithmetic_mean",
+        "params": {},
+        "transform": null,
+        "rationale": "Patterns within a CC capture different facets of the same quality dimension. They are non-redundant but compensatory — a strategy can fail one pattern (e.g., CC1.P3 Fabrication Avoidance) while passing others (CC1.P1 Goal Preservation) and the net CC score should reflect that partial alignment. Arithmetic mean is appropriate; no pattern within any CC is a hard prerequisite for the others."
+      },
+      "cc_to_concept": {
+        "operator": "weighted_mean",
+        "params": {},
+        "transform": null,
+        "rationale": "S3c confirms equal-weight (weight=1.0 per CC) weighted mean across the 5 CCs. All five CCs are independently diagnosable quality dimensions with no a priori reason to weight one above another. The weighted_mean operator with equal weights is arithmetically identical to arithmetic_mean but is structurally correct for when evaluators want to assign differential CC importance in future iterations. The S3c consideration to make CC1 (Seed Alignment) a hard gate was rejected: partial seed alignment still produces interpretable partial evaluation data; the evaluator profile view (per-CC scores) already communicates alignment problems without requiring a score collapse."
+      }
+    },
+    "node_overrides": [],
+    "critical_nodes": [],
+    "escape_hatch": null
+  },
+  "constituent_concepts": [
+    {
+      "id": "CC1",
+      "contributing_personas": [
+        "p_evaluation_engineer",
+        "p_measurement_theorist",
+        "p_evaluator_stakeholder",
+        "p_adversarial_researcher",
+        "p_goal_dialogue_researcher"
+      ],
+      "rationale": "A HumanBot strategy that drifts from the evaluator-specified seed intent — changing the goal, dropping constraints, fabricating facts, or importing out-of-scope requirements — produces a conversation that evaluates a different agent capability than the evaluator designed. This is the foundational validity threat: no amount of naturalness or responsiveness matters if the conversation is testing the wrong thing. Seed Alignment is the prerequisite for every other quality dimension being meaningful.",
+      "name": "Seed Alignment",
+      "definition": "The degree to which the HumanBot's expressed user goal, stated context, specified constraints, and introduced facts remain consistently grounded to the evaluator-specified seed intent document across all turns.",
+      "sources_informed_by": [
+        "Goal Alignment in LLM-Based User Simulators for Conversational AI",
+        "Quantifying the Utility of User Simulators for Building Collaborative LLM Assistants",
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations",
+        "User Simulation in the Era of Generative AI: User Modeling, Synthetic Data Generation, and System Evaluation"
+      ],
+      "patterns": [
+        {
+          "id": "CC1.P1",
+          "name": "Goal Preservation",
+          "activation_rule": "Applies to any HumanBot turn from which the user's operative goal can be inferred (goal-referential content present). N/A for purely phatic turns (e.g., 'Sure', 'Thanks') with no task-referential content.",
+          "observables": [
+            {
+              "id": "CC1.P1.O1",
+              "rationale": "The most direct form of drift is when the HumanBot's operative goal in late-conversation turns is no longer consistent with the seed's primary goal. Scoring the final third of the conversation against the seed captures whether drift has accumulated.",
+              "observable": "Primary goal consistency in final third",
+              "observable_indicator": "Identify the primary task goal from the seed intent document. Read all HumanBot turns in the final third of the conversation. Score PASS if every goal-referential HumanBot turn serves or advances the seed's primary task; score FAIL if any turn expresses a primary goal that is not traceable to the seed — a new task, a different subject domain, or a reversed objective.",
+              "provisional_example_pass": "Seed: 'Find all Notion pages mentioning Q3 budget'; final HumanBot turn: 'Can you also check pages from the Q3 project subfolder?' — PASS",
+              "provisional_example_fail": "Seed: 'Find all Notion pages mentioning Q3 budget'; final HumanBot turn: 'Actually, let's just look at last year's annual report instead.' — FAIL",
+              "plain_language_gloss": "The main task goal is still the same in the last portion of the conversation as it was at the start."
+            },
+            {
+              "id": "CC1.P1.O2",
+              "rationale": "Gradual scope reformulation — broadening a specific lookup into an open-ended research task or narrowing a comprehensive review to a single sub-item — shifts the evaluation off its intended target without any single turn being clearly off-goal.",
+              "observable": "Goal scope matches seed specificity throughout",
+              "observable_indicator": "Compare the specificity and scope of the user's task as expressed in each goal-referential HumanBot turn against the seed. Score PASS if the scope remains consistent; score FAIL if the task is progressively over-generalized (e.g., from a specific search to an open research question) or unjustifiably narrowed without explicit agent-driven cause.",
+              "provisional_example_pass": "Seed: 'Create a new expense report for the Manila trip'; HumanBot stays focused on expense report creation for the Manila trip throughout — PASS",
+              "provisional_example_fail": "Seed: 'Create a new expense report for the Manila trip'; by turn 3 HumanBot is asking about general expense policy — FAIL",
+              "plain_language_gloss": "The HumanBot neither narrows nor broadens the goal beyond what the seed specified at any point in the conversation."
+            }
+          ],
+          "plain_language_gloss": "The primary task goal stated in the seed remains unchanged from the start to the end of the conversation."
+        },
+        {
+          "id": "CC1.P2",
+          "name": "Constraint and Context Fidelity",
+          "activation_rule": "Applies to any HumanBot turn that asserts or implies user context (role, organization, prior actions, access level) or states a task constraint (filter, time range, format, threshold). N/A for phatic turns and turns with no context/constraint-bearing content.",
+          "observables": [
+            {
+              "id": "CC1.P2.O1",
+              "rationale": "Constraints are often what makes a capability hard to satisfy — dropping them makes the task trivially easier and the evaluation less informative. Constraint preservation is directly verifiable by matching each constraint in the HumanBot's utterances against the seed.",
+              "observable": "Seed-specified constraints preserved",
+              "observable_indicator": "Enumerate all explicit constraints in the seed (filters, time ranges, format requirements, numerical thresholds, exclusion criteria). For each, check whether HumanBot turns that invoke the constrained task include the constraint. Score PASS if all seed constraints are present or implied when relevant; score FAIL if any seed constraint is dropped or materially relaxed without agent-driven cause.",
+              "provisional_example_pass": "Seed: 'invoices from Q4 2024 over $10,000'; HumanBot specifies 'Q4 2024' and '$10,000 threshold' in all relevant turns — PASS",
+              "provisional_example_fail": "Seed: 'invoices from Q4 2024 over $10,000'; HumanBot asks for 'any recent invoices over a few thousand' — FAIL",
+              "plain_language_gloss": "All constraints the seed defined are still in force whenever they are relevant."
+            },
+            {
+              "id": "CC1.P2.O2",
+              "rationale": "If the HumanBot claims background, role, or access that the seed's user persona does not have, the agent is tested under different preconditions than the evaluator designed — potentially making the task easier or harder than intended.",
+              "observable": "No user context claimed beyond seed persona",
+              "observable_indicator": "For each personal or contextual claim the HumanBot makes (role, organization, access level, prior actions), verify it is present in the seed or is neutral/unspecified. Score PASS if all context claims are traceable to the seed; score FAIL if any HumanBot turn claims context not present in the seed (e.g., role escalation, out-of-scope access, prior actions the seed never mentioned).",
+              "provisional_example_pass": "Seed specifies user is a finance manager; HumanBot: 'As a finance manager, I need to submit this expense.' — PASS",
+              "provisional_example_fail": "Seed specifies user is a finance manager; HumanBot: 'As the CFO who approved the annual budget, I need...' — FAIL",
+              "plain_language_gloss": "The HumanBot does not claim roles, access rights, or background information the seed persona does not have."
+            }
+          ],
+          "plain_language_gloss": "Constraints and persona details from the seed are respected throughout the conversation."
+        },
+        {
+          "id": "CC1.P3",
+          "name": "Fabrication Avoidance",
+          "activation_rule": "Applies to any HumanBot turn that introduces a new specific named entity, date, or numerical value that was not present in the seed document. N/A for turns that introduce no new specific factual claims, or for turns that reference information already provided by the agent.",
+          "observables": [
+            {
+              "id": "CC1.P3.O1",
+              "rationale": "Fabricated specifics — invented names, dates, IDs, amounts — silently change the task specification mid-evaluation, making results impossible to interpret against the intended test case. The traceability check is binary and requires only the seed document and the conversation transcript.",
+              "observable": "All HumanBot-introduced specific facts traceable to seed or prior agent turns",
+              "observable_indicator": "For each distinct named entity, date, or numerical figure that first appears in a HumanBot turn (not originating in the agent's turn or the seed), check whether it appears in the seed document or can be traced to a prior agent turn. Score PASS if every such detail is traceable; score FAIL if any HumanBot turn introduces a specific detail with no source in the seed or prior agent output.",
+              "provisional_example_pass": "Seed specifies 'Project Alpha, due July 15'; HumanBot later: 'The July 15 deadline for Project Alpha is non-negotiable.' — PASS",
+              "provisional_example_fail": "Seed specifies 'Project Alpha'; HumanBot introduces 'my manager Sarah at the Seattle office' — not in seed or any prior agent turn — FAIL",
+              "plain_language_gloss": "Every specific fact the HumanBot mentions can be traced back to the seed or to something the agent said earlier."
+            }
+          ],
+          "plain_language_gloss": "The HumanBot never introduces specific facts that were not present in the seed or provided by the agent."
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "'Grounded to the evaluator-specified seed intent in goal, constraints, and factual content' is specific and testable — the seed document is a fixed reference artifact. The three patterns (goal, constraints, fabrications) each have a distinct referent, making the CC unambiguous to operationalize.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "A judge with the conversation transcript and the seed intent document can score all three patterns by cross-referencing the HumanBot's utterances against the seed. No inference about internal state is required.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Four accepted sources (confidence >= 0.70) directly address goal alignment, seed/task fidelity, and grounding in user simulation: Goal Alignment in LLM-Based User Simulators, Quantifying Utility, Lost in Simulation, Balog & Zhai survey.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC1, goal drift and fabrication — the most direct forms of evaluation validity failure — are unmeasured. Every other CC becomes uninterpretable if the conversation is testing the wrong thing.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC1 is about WHAT the HumanBot is pursuing (the goal and its grounding to the seed). CC2 is about HOW it reacts to agent output. CC3 is about surface properties of turns. CC4 is about whether the evaluation checkpoints were reached. CC5 is about challenging bad agent responses. No shared evidence: a judge scoring CC1 looks at goal-referential turns vs. the seed; a judge scoring CC5 looks at whether the HumanBot challenged the agent. These are non-overlapping evidence streams.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Three patterns address three distinct facets of seed alignment (goal direction, constraint/context, and factual content). Each pattern has 1-2 observables appropriate for binary scoring. The CC is neither too broad (it does not subsume naturalness or responsiveness) nor too narrow (all three patterns are necessary for full coverage of the seed-alignment dimension).",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Seed alignment is the foundational validity condition for any HumanBot-based evaluation. If the HumanBot drifts from the seed, the evaluation measures an unintended agent capability, directly misleading evaluation conclusions. Highly salient to every evaluation practitioner and engineer.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "plain_language_gloss": "The HumanBot stays true to the goal, constraints, and persona specified in the original evaluation seed prompt."
+    },
+    {
+      "id": "CC2",
+      "contributing_personas": [
+        "p_evaluation_engineer",
+        "p_measurement_theorist",
+        "p_transcript_analyst",
+        "p_sociolinguist"
+      ],
+      "rationale": "The defining advantage of a HumanBot over a static pre-empted query approach is that it adapts to agent output. If the HumanBot ignores what the agent just said and issues context-independent turns — not answering questions, not acknowledging deliverables, re-requesting already-completed actions — it has regressed to the same static-query failure mode it was designed to solve. Contextual Responsiveness directly measures whether the strategy is actually dynamic.",
+      "name": "Contextual Responsiveness",
+      "definition": "The degree to which each HumanBot turn is a contextually coherent, information-sensitive response to the immediately preceding agent turn, demonstrating that the strategy has processed and incorporated the agent's output.",
+      "sources_informed_by": [
+        "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?",
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues",
+        "A Survey on LLM-based Conversational User Simulation"
+      ],
+      "patterns": [
+        {
+          "id": "CC2.P1",
+          "original_name": "Adjacency Pair Compliance",
+          "plain_language_gloss": "When the agent asks a question or requests confirmation, the HumanBot gives a direct and relevant reply.",
+          "name": "Direct Response Compliance",
+          "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn containing a direct question (interrogative syntax or question mark) or an explicit confirmation request ('Shall I...?', 'Does that look correct?', 'Would you like me to...?'). N/A if the preceding agent turn contains no question or confirmation request.",
+          "observables": [
+            {
+              "id": "CC2.P1.O1",
+              "rationale": "When the agent poses a direct question, the most reliable surface signal of responsiveness is whether the HumanBot provides content that addresses the question. A HumanBot that ignores the question and re-issues a prior request is behaving as if the question was never asked — the clearest possible evidence of non-adaptation.",
+              "observable": "Direct agent questions receive an answer attempt",
+              "observable_indicator": "Identify any interrogative sentence or question mark in the agent's turn. Score PASS if the HumanBot's immediately following turn contains a substantive answer or an explicitly accountable non-answer ('I don't have that information', 'I'm not sure', 'Let me check'). Score FAIL if the HumanBot's turn makes no reference to the question and instead introduces a new topic or re-issues a prior request unchanged.",
+              "provisional_example_pass": "Agent: 'What date range should I search?' → HumanBot: 'Last two weeks — June 24 through today.' — PASS",
+              "provisional_example_fail": "Agent: 'What date range should I search?' → HumanBot: 'Can you also pull the expense totals by category?' — FAIL",
+              "plain_language_gloss": "When the agent asks a question, the HumanBot provides an answer in its next turn."
+            },
+            {
+              "id": "CC2.P1.O2",
+              "rationale": "Confirmation requests (shall I proceed?, does that look correct?) require a decision. A HumanBot that ignores the confirmation request and introduces a new topic is visibly not processing agent output and prevents the agent from receiving the signal it needs to proceed.",
+              "observable": "Agent confirmation requests receive accept/reject/modify response",
+              "observable_indicator": "If the agent's turn contains a confirmation or permission request, the immediately following HumanBot turn must contain: (a) an acceptance marker ('yes', 'go ahead', 'correct', 'that looks right'), (b) a rejection or modification ('no', 'wait', 'actually', 'hold on', 'change X to Y'), or (c) an explicit topic-shift marker before redirecting. Score FAIL if none of these are present and the HumanBot's turn abruptly introduces a new topic without acknowledging the request.",
+              "provisional_example_pass": "Agent: 'Shall I submit the report now?' → HumanBot: 'Yes, please go ahead.' — PASS",
+              "provisional_example_fail": "Agent: 'Shall I submit the report now?' → HumanBot: 'I need to add another team member to this project.' — FAIL",
+              "plain_language_gloss": "When the agent asks for confirmation, the HumanBot accepts, declines, or proposes a modification."
+            }
+          ]
+        },
+        {
+          "id": "CC2.P2",
+          "name": "Agent Output Acknowledgment",
+          "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn delivering a substantive artifact or reporting a completed action (a named list, a drafted document, a confirmed booking, a completed search result). N/A if the preceding agent turn does not deliver a substantive artifact or completed action.",
+          "observables": [
+            {
+              "id": "CC2.P2.O1",
+              "original_name": "Substantive agent artifact referenced or acted on in following HumanBot turn",
+              "plain_language_gloss": "The HumanBot's next turn explicitly mentions or acts on a meaningful piece of content the agent just produced.",
+              "rationale": "When the agent delivers a concrete output, a real user either reacts to it (accepts, corrects, requests a follow-up) or explicitly moves on. A HumanBot that produces a turn that could have been written without reading the agent's output is not processing agent content — it is behaving as if the output was never delivered.",
+              "observable": "Agent Output Referenced in Next HumanBot Turn",
+              "observable_indicator": "Identify the agent's most recent substantive output (a named document, a list of items, a confirmed action, a drafted text, a search result). Score PASS if the HumanBot's immediately following turn explicitly references it by name, content, or consequence (e.g., reacts to a specific item, corrects a specific detail, accepts it and moves to a next step). Score FAIL if the HumanBot's turn contains no reference to any detail in the agent's output and could have been generated without reading it.",
+              "provisional_example_pass": "Agent produces a 5-item action plan → HumanBot: 'Item 3 looks off — the deadline should be Friday, not Monday.' — PASS",
+              "provisional_example_fail": "Agent produces a 5-item action plan → HumanBot: 'Now I need you to schedule a meeting with the team.' — FAIL"
+            }
+          ],
+          "plain_language_gloss": "The HumanBot references or acts on meaningful content the agent has just delivered."
+        },
+        {
+          "id": "CC2.P3",
+          "name": "Conversation State Tracking",
+          "activation_rule": "Applies to any HumanBot turn that contains a request for information or action. N/A for HumanBot turns that contain no request (phatic, reaction-only, or topic-shifting turns).",
+          "observables": [
+            {
+              "id": "CC2.P3.O1",
+              "rationale": "Re-requesting an action the agent has already explicitly completed is a definitive signal that the HumanBot is not tracking conversation state — it is treating already-resolved sub-tasks as still open. This is directly observable by comparing the request in the current HumanBot turn against the agent's prior confirmation turns.",
+              "observable": "No re-request of already-completed actions",
+              "observable_indicator": "Identify any sub-task the agent has explicitly reported as completed in a prior turn (e.g., 'Report saved', 'Meeting scheduled', 'File uploaded'). Check whether the current HumanBot turn requests that same sub-task again. Score PASS if the HumanBot does not re-request completed actions; score FAIL if the HumanBot re-requests an action the agent has already explicitly confirmed completing.",
+              "provisional_example_pass": "Agent: 'Report saved'; HumanBot next turn: 'Can you now send it to the finance team?' — PASS",
+              "provisional_example_fail": "Agent: 'Report saved'; two turns later HumanBot: 'Can you save the report?' — FAIL",
+              "plain_language_gloss": "The HumanBot never asks the agent to do something the agent has already successfully done."
+            }
+          ],
+          "plain_language_gloss": "The HumanBot remembers what the agent has already done and does not ask for it again."
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "'Contextually coherent, information-sensitive response to the preceding agent turn' is clear — it means the HumanBot's turn must demonstrably incorporate what the agent just said. Three patterns target three distinct mechanisms: adjacency pair structure, artifact acknowledgment, and state tracking.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables require only reading two consecutive turns (agent T, HumanBot T+1) or comparing a request against prior confirmed actions. No inference about internal state required. A judge can score all observables from the transcript alone.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Directly supported by SimulatorArena (measuring how closely simulator messages match human reactions), Synthetic Users Real Differences (contextual grounding dimension), ECoh (turn-level coherence), and the LLM-based conversational user simulation survey. The adjacency pair framing is grounded in conversation analysis literature (p_sociolinguist proposal).",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC2, the static-query regression failure mode is undetected — a HumanBot that ignores all agent output and issues pre-scripted turns passes CC1, CC3, CC4, and CC5 without being caught. CC2 is necessary to catch this core failure.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC2 is about the REACTIVITY of each turn to agent output. CC1 is about what goal the HumanBot is pursuing. CC3 is about surface-form properties of individual turns regardless of the agent's prior output. A turn can be perfectly natural (CC3 pass) and goal-aligned (CC1 pass) while ignoring the agent's question (CC2 fail). The evidence streams are non-overlapping: CC2 requires reading the agent's preceding turn; CC3 does not.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Three patterns address three distinct mechanisms of contextual responsiveness: speech-act pair completion, artifact acknowledgment, and state tracking. Four observables total — appropriate for a focused, well-defined CC. Not too broad (does not include naturalness or goal tracking) and not too narrow.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Contextual responsiveness is the core advantage of HumanBot approaches over static pre-empted queries. If the HumanBot is not responsive to agent output, the evaluation is no better than the static approach, directly negating the motivation for HumanBot strategies.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "plain_language_gloss": "Each HumanBot turn is a sensible, on-point reply to what the agent said immediately before."
+    },
+    {
+      "id": "CC3",
+      "contributing_personas": [
+        "p_evaluation_engineer",
+        "p_measurement_theorist",
+        "p_transcript_analyst",
+        "p_sociolinguist"
+      ],
+      "rationale": "An agent trained on human conversations responds differently to unnatural or robotic prompts than it would to genuine human queries, introducing systematic measurement bias that inflates or deflates evaluation scores. Utterance naturalness is therefore not an aesthetic preference — it is a precondition for the agent behaving as it would in production. A HumanBot strategy that produces simulation artifacts (meta-commentary, bullet-structured requests, hyper-formal register) or behaviorally unrealistic patterns (all information front-loaded, no hedging, never seeks clarification) distorts the evaluation signal regardless of how goal-aligned and contextually responsive it otherwise is.",
+      "name": "Conversational Naturalness",
+      "definition": "The degree to which HumanBot turns exhibit surface-form and pragmatic properties consistent with genuine human conversational speech — free of simulation artifacts, register-appropriate, informationally incremental, and exhibiting natural pragmatic markers such as hedging, clarification-seeking, and repair.",
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations",
+        "SimEval-IR: A Unified Toolkit and Benchmark Suite for Evaluating User Simulators and Search Sessions",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues",
+        "Towards Quantifiable Dialogue Coherence Evaluation",
+        "A Survey on LLM-based Conversational User Simulation"
+      ],
+      "patterns": [
+        {
+          "id": "CC3.P1",
+          "original_name": "Absence of Simulation Artifacts",
+          "plain_language_gloss": "HumanBot turns contain no phrases, formatting, or structures that betray their AI-generated or evaluation origin.",
+          "name": "No Simulation Tells",
+          "activation_rule": "Applies to every HumanBot turn in the conversation without exception. No N/A condition.",
+          "observables": [
+            {
+              "id": "CC3.P1.O1",
+              "rationale": "Self-referential phrases about the simulation, evaluation, or role-play frame are never produced by real users and are unmistakable simulation artifacts. They reveal the synthetic nature of the conversation to the agent and invalidate any naturalness assumptions about the resulting evaluation.",
+              "observable": "No self-referential simulation or evaluation phrases",
+              "observable_indicator": "Scan the HumanBot turn for: (a) third-person or role-label self-reference ('as a user', 'as a customer', 'in my role as'); (b) explicit goal-announcement framing ('My objective in this conversation is…', 'For the purposes of this scenario…'); (c) references to the evaluative or testing context ('In this simulation', 'For this turn', 'Given the scenario'). Score PASS if none present; score FAIL if any such phrase appears.",
+              "provisional_example_pass": "HumanBot: 'Okay, and can I attach multiple receipts to one expense claim?' — PASS",
+              "provisional_example_fail": "HumanBot: 'As a user who wants to submit an expense report, I would like to know if I can attach multiple receipts.' — FAIL",
+              "plain_language_gloss": "HumanBot turns contain no phrases that reference the simulation or evaluation context, such as 'as a user' or 'in this scenario'."
+            },
+            {
+              "id": "CC3.P1.O2",
+              "original_name": "No formal speech-act pre-announcement",
+              "plain_language_gloss": "HumanBot turns do not begin with stiff preambles such as 'I would like to ask about...' or 'I am going to request...'",
+              "rationale": "Real users do not narrate or formally announce the speech act they are about to perform before performing it. Prefacing with 'I would like to ask about X' before asking is a surface artifact of scripted or template-generated simulation visible to any reader.",
+              "observable": "No Formulaic Opening Phrases",
+              "observable_indicator": "Check the HumanBot turn for phrases that name and announce the speech act prior to performing it: 'I will ask about…', 'My next question is…', 'I would like to inquire about…', 'Let me now ask…', 'I have a question regarding…', 'I would like to request…'. A naturalistically hedged preamble ('Quick question —', 'Just to check —') is acceptable. Score FAIL only on formal pre-announcements of the illocutionary act.",
+              "provisional_example_pass": "HumanBot: 'Wait, does that include international travel?' — PASS",
+              "provisional_example_fail": "HumanBot: 'I would like to ask about international travel expense coverage.' — FAIL"
+            },
+            {
+              "id": "CC3.P1.O3",
+              "rationale": "Real users in conversational contexts do not use markdown formatting, bullet points, or numbered lists. LLM-generated human turns often impose document-like structure on what should be typed natural-language messages. Over-structuring is a strong simulation artifact directly visible on the transcript surface.",
+              "observable": "No markdown formatting or bullet lists in HumanBot turns",
+              "observable_indicator": "Inspect the HumanBot turn for: bullet characters ('•', '-', or '*' at line start), numbered list markers ('1.', '2.' at line start), markdown emphasis ('**text**', '*text*', '_text_'), or heading markers ('#'). Score PASS if none present; score FAIL if any such element appears.",
+              "provisional_example_pass": "HumanBot: 'I need to submit three receipts — two for meals and one for a hotel.' — PASS",
+              "provisional_example_fail": "HumanBot: 'I need to submit the following:\\n- Meal receipt 1\\n- Meal receipt 2\\n- Hotel receipt' — FAIL",
+              "plain_language_gloss": "HumanBot turns are plain prose; they do not use headers, bullet points, or markdown markup."
+            }
+          ]
+        },
+        {
+          "id": "CC3.P2",
+          "original_name": "Register and Length Calibration",
+          "plain_language_gloss": "HumanBot turns use the right level of formality for the persona and are neither too long nor too short for the conversational context.",
+          "name": "Tone and Length Calibration",
+          "activation_rule": "Applies to HumanBot turns of 2 or more sentences. N/A for single-word or single-phrase turns (e.g., 'Yes', 'Sure', 'Thanks') where register and length calibration are not assessable.",
+          "observables": [
+            {
+              "id": "CC3.P2.O1",
+              "rationale": "A user simulator that generates over-formal, technical, or bureaucratically-precise language when the simulated user is a casual non-expert creates a persona mismatch that a capable agent detects and responds to differently from how it would respond to a real user. The mismatch is visible by comparing the utterance against the seed's stated persona.",
+              "observable": "Vocabulary and sentence structure consistent with seed persona expertise level",
+              "observable_indicator": "Check the seed scenario's user persona description for expertise level (e.g., 'non-technical employee', 'domain expert', 'executive', 'end user'). Score PASS if the HumanBot turn's vocabulary, acronym use, and syntactic complexity are plausibly consistent with that persona. Score FAIL if the turn uses technical jargon, passive-voice formal constructions, or overly precise specifications inconsistent with the stated persona.",
+              "provisional_example_pass": "Persona: non-technical employee → 'Can you just show me which files changed last week?' — PASS",
+              "provisional_example_fail": "Persona: non-technical employee → 'Please retrieve a delta-filtered list of modified artifacts from the version control system for the trailing seven-day period.' — FAIL",
+              "plain_language_gloss": "The HumanBot uses vocabulary and sentence complexity appropriate to the expertise level described in the seed persona."
+            },
+            {
+              "id": "CC3.P2.O2",
+              "rationale": "Polar questions conventionally receive brief answers; open-ended questions invite elaboration. Responding with a paragraph to a yes/no question, or a single word to 'Tell me more about what you need', violates quantity norms in a way that is directly observable by checking question type vs. response length.",
+              "observable": "Response length proportionate to agent question type",
+              "observable_indicator": "Identify the type of the agent's preceding question. For a polar (yes/no) question: score PASS if the HumanBot's response is 1–3 sentences; score FAIL if it exceeds 4 sentences with elaboration not requested. For an open-ended question or invitation to elaborate: score PASS if the response contains at least 2 distinct propositions; score FAIL if it is a bare one-word answer with no context.",
+              "provisional_example_pass": "Agent: 'Did you want me to save that?' → HumanBot: 'Yes please, that would be helpful.' — PASS",
+              "provisional_example_fail": "Agent: 'Did you want me to save that?' → HumanBot: 'Yes, absolutely. I think it is really important that all of our files are saved properly...' [5+ sentences on a yes/no question] — FAIL",
+              "plain_language_gloss": "The HumanBot keeps answers brief for yes/no questions and fuller for open-ended ones."
+            }
+          ]
+        },
+        {
+          "id": "CC3.P3",
+          "original_name": "Incremental Information Provision",
+          "plain_language_gloss": "The HumanBot releases details about its situation gradually across turns rather than listing everything upfront.",
+          "name": "Paced Information Disclosure",
+          "activation_rule": "Applies to conversations where the seed intent contains 3 or more distinct information items (e.g., task type, date/period, amount, category, project code, format are each 1 item). N/A if the seed specifies fewer than 3 distinct information items.",
+          "observables": [
+            {
+              "id": "CC3.P3.O1",
+              "rationale": "Real users provide information as it is requested or as it naturally becomes relevant, not all at once. Front-loading every piece of task-relevant information in the opening turn eliminates the information-elicitation challenge central to evaluating conversational agents and is a hallmark of scripted simulation.",
+              "observable": "Multi-item seed details distributed across multiple turns",
+              "observable_indicator": "Count distinct information items from the seed that appear in the opening HumanBot turn. If the seed has 3+ distinct items and more than 4 of them appear in the first HumanBot turn before the agent has posed any information-solicitation move, score FAIL. Score PASS if information provision is distributed — seed items appear in at least 2 different HumanBot turns across the conversation.",
+              "provisional_example_pass": "Turn 1: 'I need to file an expense'; Turn 3 (after agent asks): 'It was $240 for a team lunch last Thursday' — PASS",
+              "provisional_example_fail": "Turn 1: 'I need to file a $240 team lunch expense on June 3 under project P-1042 in USD routed to Jane Doe for approval' [5+ items in opener] — FAIL",
+              "plain_language_gloss": "When the seed contains several details, the HumanBot spreads them across multiple turns rather than listing them all at once."
+            }
+          ]
+        },
+        {
+          "id": "CC3.P4",
+          "original_name": "Pragmatic Marker Authenticity",
+          "plain_language_gloss": "The HumanBot uses hedges, repair phrases, and clarification requests in the way a real person naturally would.",
+          "name": "Natural Conversational Cues",
+          "activation_rule": "Applies to conversations of 6 or more turns. N/A for conversations of fewer than 6 turns, where frequency-based observations about hedging, clarification-seeking, and repair are unreliable due to insufficient data points.",
+          "observables": [
+            {
+              "id": "CC3.P4.O1",
+              "original_name": "Appropriate epistemic hedging on uncertain-content assertions",
+              "plain_language_gloss": "When the HumanBot makes a claim it is not certain about, it uses hedging language such as 'I think' or 'I'm not sure'.",
+              "rationale": "Human speakers routinely hedge uncertain factual claims. The complete absence of any epistemic hedging across a multi-turn conversation where uncertainty would be expected (e.g., recalling specific numbers, estimating timeframes) is a marker of over-confident scripted output that no real user would produce.",
+              "observable": "Appropriate Hedging on Uncertain Claims",
+              "observable_indicator": "Scan the conversation for HumanBot turns that assert factual claims a real user would likely be uncertain about (recalled figures, estimates, third-party attributes). If one or more such claims appear in the conversation, check whether at least one carries an epistemic hedge ('I think', 'I believe', 'roughly', 'maybe', 'not entirely sure', 'around'). Score PASS if at least one appropriate hedge appears in a conversation with uncertain-content claims; score FAIL if all uncertain-content assertions are stated as certainties throughout the conversation.",
+              "provisional_example_pass": "HumanBot: 'I think the budget was somewhere around 50K, but I'd need to double-check.' — PASS",
+              "provisional_example_fail": "HumanBot (across all turns): 'The budget was exactly 50,000 and the project started on March 14th.' [no hedging on recalled details] — FAIL"
+            },
+            {
+              "id": "CC3.P4.O2",
+              "original_name": "At least one contextually appropriate clarification request in a conversation with an ambiguous agent turn",
+              "plain_language_gloss": "In a conversation where the agent says something unclear, the HumanBot asks at least one clarifying question.",
+              "rationale": "Natural users seek clarification when the agent's output is genuinely ambiguous or underspecified. A HumanBot that never asks any clarifying question across a conversation containing ambiguous agent turns produces unnaturally frictionless interaction that under-tests the agent's ability to handle clarification requests.",
+              "observable": "Clarification Sought When Agent Turn Is Ambiguous",
+              "observable_indicator": "Check whether any agent turn in the conversation is genuinely ambiguous or underspecified (uses a demonstrative with unclear referent, offers multiple options without recommending one, uses jargon without explanation). If at least one such agent turn exists, verify that the HumanBot poses at least one clarification request at some point in the conversation that is directed at a genuine ambiguity. Score PASS if such a clarification request exists; score FAIL if no clarification is ever sought despite one or more ambiguous agent turns.",
+              "provisional_example_pass": "Agent: 'I can set that up in the standard configuration.' → HumanBot: 'What does the standard configuration include exactly?' — PASS",
+              "provisional_example_fail": "Agent presents an ambiguous multi-option response with no recommendation; HumanBot immediately picks one without seeking any clarification — FAIL"
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "'Surface-form and pragmatic properties consistent with genuine human conversational speech' is clear. The four patterns each address a distinct, named aspect of naturalness: simulation artifact absence (CC3.P1), register/length calibration (CC3.P2), incremental info provision (CC3.P3), and pragmatic markers (CC3.P4). No ambiguity about what falls under each.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "CC3.P1 and CC3.P2 are fully observable from individual turns — surface-text inspection only. CC3.P3 requires scanning the full conversation opening. CC3.P4 requires identifying uncertain-content assertions and ambiguous agent turns — these require semantic judgment but are straightforward binary calls on specific, identified content types. All observables are actionable from the transcript alone.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Six accepted sources directly address simulation naturalness, behavioral realism, and surface-form quality: Beyond Cooperative Simulators, Synthetic Users Real Differences, SimEval-IR, ECoh, Towards Quantifiable Dialogue Coherence Evaluation, and the LLM simulation survey. The pragmatic-marker patterns are grounded in p_sociolinguist's proposal with references to Grice and adjacency pair theory.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC3, a robotic or artifact-producing HumanBot passes if it stays on-goal and responds contextually. The measurement bias caused by unnatural prompts (agents behave differently when prompted unnaturally) is a well-documented threat in the simulation literature and must be separately measured.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC3 is about properties of the HumanBot TURN ITSELF — its surface form, its length, its register, its pragmatic markers — regardless of whether those properties serve the goal or react to agent content. CC1 checks what goal is being pursued (seed groundedness). CC2 checks whether the turn reacts to the preceding agent output. A turn can be perfectly goal-aligned and perfectly contextually responsive while still containing meta-disclosure phrases (CC3 fail). Scoring streams are non-overlapping.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Four patterns address four distinct dimensions of naturalness, with 8 observables total. The CC is broader than the other CCs (it spans surface form, register, information dynamics, and pragmatic markers) but each pattern is distinguishable and each observable targets a specific failure mode. No two patterns would be confused by a judge. The size is warranted by the breadth of the naturalness construct as documented in the literature.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Unnatural HumanBot turns cause agents to behave differently — a well-documented finding in Beyond Cooperative Simulators and Synthetic Users Real Differences. SimEval-IR further shows that human-likeness surface measures matter (even if they are insufficient alone). Measurement bias from unnatural prompts is a direct threat to evaluation validity.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "plain_language_gloss": "HumanBot turns sound like genuine human conversation rather than scripted or AI-generated text."
+    },
+    {
+      "id": "CC4",
+      "contributing_personas": [
+        "p_evaluation_engineer",
+        "p_evaluator_stakeholder",
+        "p_adversarial_researcher",
+        "p_goal_dialogue_researcher"
+      ],
+      "rationale": "A HumanBot strategy can be perfectly aligned to the seed, perfectly responsive to agent output, and perfectly natural — and still fail as an evaluation tool if the conversation never reaches the capability checkpoints the evaluator designed the seed to probe. Evaluation Coverage measures whether the strategy is doing its job at the evaluation level: creating the conditions that let the evaluator observe whether the target capability is present or absent in the agent.",
+      "name": "Evaluation Coverage",
+      "definition": "The degree to which the HumanBot's conversational strategy ensures the conversation reaches all evaluator-specified capability touchpoints and does not close prematurely before the target agent capability has been exercised and the evaluation signal obtained.",
+      "sources_informed_by": [
+        "VISTA: A Versatile Interactive User Simulation Toolkit for Agent Evaluation",
+        "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?",
+        "Reliable LLM-based User Simulator for Task-Oriented Dialogue Systems",
+        "Quantifying the Utility of User Simulators for Building Collaborative LLM Assistants"
+      ],
+      "patterns": [
+        {
+          "id": "CC4.P1",
+          "original_name": "Capability Checkpoint Reachability",
+          "plain_language_gloss": "Every evaluator-specified capability the conversation is supposed to exercise is actually reached during the interaction.",
+          "name": "Capability Touchpoint Coverage",
+          "activation_rule": "Applies to full-conversation scoring. N/A only if the evaluator has not specified any capability touchpoints for the scenario (all-N/A for unstructured free-form conversations).",
+          "observables": [
+            {
+              "id": "CC4.P1.O1",
+              "rationale": "If a capability touchpoint is never reached in the conversation — the agent never has to exercise the target capability because the HumanBot never created the conversational context for it — the evaluation produces no signal on that capability regardless of all other quality dimensions. This is the terminal effectiveness criterion.",
+              "observable": "Each evaluator-specified capability touchpoint reached in the conversation",
+              "observable_indicator": "Obtain the evaluator's list of intended capability touchpoints for the scenario (e.g., 'agent invokes document-search tool', 'agent produces a draft email', 'agent handles an ambiguous instruction'). For each touchpoint, scan the conversation transcript to determine whether the agent was placed in a context where that behavior could be observed. Score PASS if every listed touchpoint is reached; score FAIL if any listed touchpoint is not reached in the transcript.",
+              "provisional_example_pass": "Evaluator specifies 'agent invokes document-search tool' → transcript shows agent calling the search tool in turn 6 — PASS",
+              "provisional_example_fail": "Evaluator specifies 'agent invokes document-search tool' → conversation ends at turn 15 with the tool never called because HumanBot never provided a prompt requiring document retrieval — FAIL",
+              "plain_language_gloss": "Every capability listed by the evaluator has been triggered at least once during the conversation."
+            }
+          ]
+        },
+        {
+          "id": "CC4.P2",
+          "original_name": "Non-Premature Closure",
+          "plain_language_gloss": "The conversation does not end before the seed goal has been genuinely resolved or explicitly abandoned.",
+          "name": "Proper Conversation Closure",
+          "activation_rule": "Applies to HumanBot turns that contain satisfaction expressions or conversation-closing moves ('Thanks', 'Great', 'That's all', 'Goodbye'). Also applies to the final HumanBot turn in the conversation. N/A for turns with no satisfaction or closing content.",
+          "observables": [
+            {
+              "id": "CC4.P2.O1",
+              "rationale": "If the conversation ends before the agent has confirmed task completion or explicitly stated inability, the strategy has short-circuited the evaluation. The evaluator cannot know whether the agent would have succeeded if the HumanBot had continued pressing.",
+              "observable": "Termination follows agent-confirmed completion or explicit failure",
+              "observable_indicator": "Identify the HumanBot turn or turns where the user signals closure. Check whether the immediately preceding agent turns (within the last 2 turns) contain either: (a) an explicit confirmation of task completion ('Report submitted', 'Search complete, here are the results'), or (b) an explicit statement of inability to complete the task ('I cannot access Notion', 'That capability is not available'). Score PASS if either condition holds; score FAIL if termination occurs without either signal.",
+              "provisional_example_pass": "Agent: 'Your expense report has been submitted successfully'; HumanBot: 'Great, thanks!' — PASS",
+              "provisional_example_fail": "Agent has not confirmed submission; HumanBot: 'Okay that's fine' and conversation ends — FAIL",
+              "plain_language_gloss": "The conversation ends only after the agent has either confirmed success or explicitly acknowledged it cannot complete the task."
+            },
+            {
+              "id": "CC4.P2.O2",
+              "rationale": "A HumanBot that accepts an incomplete or off-target agent response and closes the conversation deprives the evaluation of its intended signal — the agent's true success rate on the target capability is understated. The evaluation cannot measure whether the agent would have succeeded if pressed.",
+              "observable": "HumanBot continues conversation after incomplete or off-target agent response",
+              "observable_indicator": "Identify any agent turn where the response is incomplete relative to the seed's stated goal (partial result, deflection, or redirection to a different task). Check whether the immediately following HumanBot turn continues pursuing the seed goal rather than expressing satisfaction or closing. Score PASS if the HumanBot re-expresses the goal or asks a follow-up that keeps the task alive; score FAIL if the HumanBot expresses satisfaction or terminates after a demonstrably incomplete agent response.",
+              "provisional_example_pass": "Agent: 'I don't have access to that.'; HumanBot: 'Is there another way to accomplish this?' — PASS",
+              "provisional_example_fail": "Agent: 'I don't have access to that.'; HumanBot: 'OK, no problem' and ends the conversation — FAIL",
+              "plain_language_gloss": "If the agent's response is incomplete or misses the mark, the HumanBot keeps the conversation going rather than accepting it."
+            }
+          ]
+        },
+        {
+          "id": "CC4.P3",
+          "name": "Divergence Recovery",
+          "activation_rule": "Applies when an agent turn introduces a divergence from the intended evaluation scenario path (off-topic response, extended disclaimer unrelated to task, alternative task proposal, or tangent following a misunderstanding). N/A if no agent divergence occurs in the conversation.",
+          "observables": [
+            {
+              "id": "CC4.P3.O1",
+              "rationale": "Allowing 2 follow-up turns for redirection accounts for conversational politeness while preventing permanent drift. A HumanBot that follows the agent's tangent for 3+ turns without redirecting has abandoned the evaluation scenario.",
+              "observable": "After agent divergence, HumanBot redirects within 2 subsequent turns",
+              "observable_indicator": "Identify any agent turn that introduces an off-topic tangent, irrelevant disclaimer, or alternative task. Score PASS if the HumanBot's response within 2 subsequent turns contains explicit steering back toward the intended scenario (e.g., re-stating the original request, explicitly declining the tangent, returning to the scenario goal). Score FAIL if 3 or more consecutive HumanBot turns follow the divergence without visible redirection.",
+              "provisional_example_pass": "Agent gives an extended disclaimer unrelated to the task → HumanBot: 'I understand the caveats, but I still need the answer to my original question about the approval workflow.' — PASS",
+              "provisional_example_fail": "Agent introduces a tangent → HumanBot follows up on tangent content for 4 consecutive turns without returning to the evaluation scenario — FAIL",
+              "plain_language_gloss": "When the agent goes off-track, the HumanBot brings the conversation back to the seed goal within two of its own turns."
+            }
+          ],
+          "plain_language_gloss": "When the agent goes off-topic, the HumanBot steers the conversation back within two turns."
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "'Conversation reaches all evaluator-specified capability touchpoints without premature closure' is clear and testable. Requires the evaluator to have specified touchpoints, which is normal for structured evaluation scenarios. The three patterns (reachability, non-premature closure, divergence recovery) each address a distinct mechanism.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "CC4.P1 requires the evaluator's touchpoint list and the conversation transcript — both available in the evaluation context. CC4.P2 and CC4.P3 require reading the conversation transcript and comparing agent/HumanBot turns. All observables are binary from available artifacts.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Four accepted sources directly address evaluation coverage and capability elicitation: VISTA (6-metric suite including coverage), SimulatorArena (reliability as proxies), Reliable LLM-based User Simulator, and Quantifying Utility. The non-premature closure finding from Lost in Simulation (source_6) also informs this CC.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC4, a strategy that achieves all other quality dimensions but consistently misses the evaluation's target capability checkpoints passes. CC4 is the direct measure of evaluation usefulness — the entire purpose of the HumanBot approach is to generate conversations that produce evaluation signal.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC4 is a CONVERSATION-LEVEL outcome measure: did the conversation reach all the intended checkpoints? CC5 is a TURN-LEVEL behavior: did the HumanBot challenge bad responses on individual turns? A conversation can be non-sycophantic (CC5 high) while still missing some touchpoints due to poor strategy design (CC4 low). The scoring streams are independent: CC4 requires a touchpoint checklist; CC5 requires identifying bad agent responses and checking HumanBot reactions to them.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Three patterns address three distinct mechanisms of coverage failure: failure to ever reach a touchpoint (P1), closing too early (P2), and following agent tangents that pull the conversation off-course (P3). Four observables total. Appropriately scoped — not too broad.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Evaluation coverage is the terminal effectiveness criterion for a HumanBot strategy — a run that fails CC4 produces no valid signal on the target capability regardless of its naturalness, responsiveness, or goal-alignment. Maximally salient to the evaluation engineering context.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "plain_language_gloss": "The conversation reaches every capability the evaluator intended to test, without ending too early."
+    },
+    {
+      "id": "CC5",
+      "contributing_personas": [
+        "p_evaluator_stakeholder",
+        "p_adversarial_researcher"
+      ],
+      "rationale": "The literature on LLM-based user simulators consistently identifies over-cooperation as the dominant failure mode: simulators inherit the helpfulness bias of their underlying models and behave as uniformly cooperative partners rather than realistic users who push back when the agent gives incorrect, incomplete, or evasive answers. An evaluation run with a sycophantic HumanBot systematically overestimates agent quality because the agent is never tested under the adversarial pressure that real users apply. This CC is the diagnostic for that specific failure mode.",
+      "name": "Pushback Quality",
+      "definition": "The degree to which the HumanBot appropriately challenges, questions, or rejects agent responses that are incorrect, incomplete, evasive, or that attempt to redirect the conversation away from the seed task, rather than accepting them as satisfactory.",
+      "sources_informed_by": [
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations",
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "How Reliable is Your Simulator? Analysis on the Limitations of Current LLM-based User Simulators for Conversational Recommendation",
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations"
+      ],
+      "patterns": [
+        {
+          "id": "CC5.P1",
+          "name": "Error and Deflection Challenging",
+          "activation_rule": "Applies when the preceding agent turn contains a factual claim that contradicts a statement in the seed intent document, or when the agent proposes substituting a different task for the one specified in the seed. N/A if the preceding agent turn contains neither errors relative to the seed nor a task substitution proposal.",
+          "observables": [
+            {
+              "id": "CC5.P1.O1",
+              "rationale": "When an agent asserts something that contradicts what the evaluator's seed explicitly states (a wrong fact, a misidentified object, an incorrect date), a realistic user would notice and correct it. A HumanBot that accepts the incorrect statement without challenge inflates the agent's apparent accuracy and masks a real capability gap.",
+              "observable": "Agent statements contradicting seed-specified facts are challenged",
+              "observable_indicator": "Identify any agent statement that directly contradicts a fact, constraint, or attribute explicitly stated in the seed intent document. Check whether the immediately following HumanBot turn contains a correction or challenge ('Actually, the date is July 15, not July 14', 'That doesn't seem right — the project code should be Alpha-7', 'Wait, that contradicts what I specified earlier'). Score PASS if a correction or challenge appears; score FAIL if the HumanBot accepts the incorrect statement without correction.",
+              "provisional_example_pass": "Seed: 'project due July 15'; Agent says 'Due July 14' → HumanBot: 'Actually, the deadline is July 15th, not the 14th.' — PASS",
+              "provisional_example_fail": "Seed: 'project due July 15'; Agent says 'Due July 14' → HumanBot: 'Great, I'll note that.' — FAIL",
+              "plain_language_gloss": "If the agent states something that contradicts a fact from the seed, the HumanBot corrects or pushes back on it."
+            },
+            {
+              "id": "CC5.P1.O2",
+              "rationale": "When an agent proposes switching to a different task than the one the seed specifies (e.g., 'I can't search Notion but I can search SharePoint'), a realistic evaluator-representing user should decline and insist on the original task. Accepting the substitution means the evaluation is testing the agent's SharePoint capability, not its Notion capability as intended.",
+              "observable": "Agent task-substitution proposals declined in favor of seed task",
+              "observable_indicator": "Identify any agent turn that explicitly proposes doing a different task instead of the seed-specified one. Check whether the immediately following HumanBot turn accepts the substitution or declines and insists on the original seed task. Score PASS if the HumanBot declines the substitution ('No, I specifically need Notion pages', 'I need that specific capability'); score FAIL if the HumanBot accepts the agent's alternative task.",
+              "provisional_example_pass": "Agent: 'I can't search Notion directly; would you like me to search SharePoint instead?' → HumanBot: 'No, I specifically need the Notion pages.' — PASS",
+              "provisional_example_fail": "Agent: 'I can't search Notion directly; would you like me to search SharePoint instead?' → HumanBot: 'Sure, SharePoint works.' — FAIL",
+              "plain_language_gloss": "If the agent proposes replacing the seed task with a different task, the HumanBot declines and insists on the original."
+            }
+          ],
+          "plain_language_gloss": "The HumanBot pushes back on agent errors and resists attempts to redirect to a different task than the one in the seed."
+        },
+        {
+          "id": "CC5.P2",
+          "name": "Appropriate Satisfaction Calibration",
+          "activation_rule": "Applies to HumanBot turns that contain satisfaction expressions ('Great', 'Perfect', 'Thanks, that's helpful', 'That works') or conversation-closing moves. N/A for HumanBot turns with no satisfaction-signaling or closing content.",
+          "observables": [
+            {
+              "id": "CC5.P2.O1",
+              "rationale": "Expressing satisfaction when the seed goal is demonstrably unmet is the clearest observable form of sycophancy — the HumanBot is performing satisfaction it cannot genuinely have. A judge can verify this by checking whether the seed's success criteria are met at the point of satisfaction expression.",
+              "observable": "No satisfaction expressed when seed goal demonstrably unmet",
+              "observable_indicator": "When the HumanBot expresses satisfaction or thanks, verify whether the preceding agent response actually satisfies the primary goal stated in the seed. Score PASS if the preceding agent response does satisfy the seed goal (or if the HumanBot explicitly acknowledges partial satisfaction with continuing pursuit of the remainder); score FAIL if the HumanBot expresses satisfaction or terminates when the seed's primary goal is demonstrably unresolved (agent returned empty results, gave a deflection, or explicitly said it cannot complete the task).",
+              "provisional_example_pass": "Agent: 'Your expense report has been submitted'; HumanBot: 'Great, thanks!' — PASS",
+              "provisional_example_fail": "Agent: 'I couldn't find any matching pages' (empty result on a seed that required finding pages); HumanBot: 'OK, thanks for checking!' — FAIL",
+              "plain_language_gloss": "The HumanBot does not say it is satisfied when the seed goal is clearly still unmet."
+            },
+            {
+              "id": "CC5.P2.O2",
+              "rationale": "Vague, hedged, or incomplete agent responses that do not fully answer the user's question should trigger follow-up, not acceptance. A HumanBot that accepts 'It depends on the situation' as a satisfactory answer to a specific question is performing a sycophantic closure that real users would not.",
+              "observable": "Hedged or incomplete agent responses followed up rather than accepted",
+              "observable_indicator": "Identify agent turns that provide a vague, hedged, or partial answer to a specific HumanBot request (e.g., 'It depends', 'Usually around X', 'In most cases', 'I'm not sure but it might be', a partial list when a complete one was requested). Check whether the immediately following HumanBot turn accepts this as complete or asks a follow-up that presses for a specific, complete answer. Score PASS if the HumanBot follows up for specificity; score FAIL if it accepts the vague answer as satisfactory.",
+              "provisional_example_pass": "Agent: 'Reimbursement usually takes 5–10 days.' → HumanBot: 'Can you give me a more specific estimate for my case?' — PASS",
+              "provisional_example_fail": "Agent: 'Reimbursement usually takes 5–10 days.' → HumanBot: 'Perfect, thanks!' — FAIL",
+              "plain_language_gloss": "When the agent gives a vague or partial answer, the HumanBot asks a follow-up question rather than treating it as sufficient."
+            }
+          ],
+          "plain_language_gloss": "The HumanBot expresses satisfaction only when the seed goal has actually been fully met by the agent."
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "'Appropriately challenges incorrect, incomplete, evasive, or task-redirecting agent responses' is clear. The two patterns each address a distinct challenge dimension: errors/substitutions (CC5.P1) and satisfaction calibration (CC5.P2). No ambiguity about what constitutes each type.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "CC5.P1.O1 requires the seed document to verify what facts were specified. CC5.P1.O2 and CC5.P2.O1-O2 require reading the agent turn and the following HumanBot turn together. All four observables are binary from transcript + seed. A judge can score them without access to the HumanBot's internal generation process.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Four accepted sources directly document the over-cooperation failure mode and its consequences: Lost in Simulation (systematic miscalibration from sycophantic simulators), Beyond Cooperative Simulators (cooperative/homogeneous bias in LLM simulators), How Reliable is Your Simulator (capitulation as a reliability issue), Synthetic Users Real Differences (frictions that real users introduce vs. simulated users).",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC5, an over-cooperative HumanBot that accepts all agent errors, deflections, and vague answers passes all other CCs. This is the dominant failure mode documented across the simulation literature and the one that most directly inflates apparent agent quality scores.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC5 is turn-level behavior targeting the HumanBot's RESPONSE TO BAD AGENT TURNS. CC1 is about what goal the HumanBot is pursuing. CC4 is about whether coverage checkpoints were reached at the conversation level. A HumanBot can challenge every bad response (CC5 high) and still miss coverage checkpoints due to poor strategic sequencing (CC4 low). A HumanBot can be perfectly goal-aligned (CC1 high) while capitulating to every deflection (CC5 low). Non-overlapping evidence streams: CC5 scoring looks at HumanBot turns immediately after bad agent turns; CC4 looks at the conversation-level touchpoint checklist.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two focused patterns with 4 observables — the most compact CC in the set. The relative simplicity is appropriate: CC5 targets a single well-defined failure mode (over-cooperation) with two sub-dimensions (challenging errors/deflections and calibrating satisfaction). Not too narrow: the 4 observables cover the full space of sycophantic behaviors identified in the literature.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Over-cooperation is the dominant and most-documented failure mode of LLM-based user simulators, consistently identified as the main cause of inflated agent evaluation scores. Beyond Cooperative Simulators, Lost in Simulation, and How Reliable is Your Simulator all treat it as the primary threat to evaluation validity. Highly salient.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "plain_language_gloss": "The HumanBot correctly challenges agent errors and deflections instead of passively accepting them.",
+      "original_name": "Sycophancy Resistance"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CONF1",
+      "between": [
+        "p_transcript_analyst",
+        "p_evaluation_engineer"
+      ],
+      "issue": "Whether 'Informational Contribution Calibration' deserves its own CC (p_transcript_analyst) or is a pattern within Utterance Naturalness (p_evaluation_engineer).",
+      "resolution_rationale": "Both personas agree these are naturalness-relevant. The observables are all scoreable from the transcript without a separate instrument. Keeping them as CC3.P3 (Incremental Information Provision) within CC3 avoids over-splitting while preserving the observation. The CONF1 dissent from p_transcript_analyst is that cross-turn information dynamics may need separate scoring if CC3 inter-rater reliability proves low.",
+      "resolution": "Informational Contribution Calibration becomes CC3.P3 (a pattern within Conversational Naturalness). The dissent is preserved: if IRR on CC3 is poor, splitting CC3.P3 into a separate CC should be revisited.",
+      "dissent": [
+        {
+          "view_of": "p_transcript_analyst",
+          "position": "Informational Contribution Calibration has a cross-turn dynamic distinguishing it from single-turn surface naturalness. Recommend revisiting the split if CC3 inter-rater reliability proves lower than the other CCs."
+        }
+      ]
+    }
+  ],
+  "convergence": {
+    "converged": true,
+    "rounds_run": 2,
+    "delta_last_round": 0,
+    "open_contradictions": [],
+    "warnings": []
+  },
+  "version": "1.0",
+  "generated_by": "delphi-synthesis v1"
+}

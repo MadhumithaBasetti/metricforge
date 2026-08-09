@@ -1,0 +1,536 @@
+{
+  "reliability": {
+    "metric": "krippendorff_alpha",
+    "difference_function": "interval (squared difference)",
+    "threshold": 0.8,
+    "runs": 3,
+    "probes": 10,
+    "overall": {
+      "alpha": 1.0,
+      "percent_agreement": 1.0,
+      "status": "PASS",
+      "units": 62
+    },
+    "applicability_agreement": 0.9844,
+    "per_cc": {
+      "CC1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 21
+      },
+      "CC2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 12
+      },
+      "CC3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 8
+      },
+      "CC4": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 16
+      },
+      "CC5": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 5
+      }
+    },
+    "per_pattern": {
+      "CC1.P1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 7
+      },
+      "CC1.P2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 6
+      },
+      "CC1.P3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 8
+      },
+      "CC2.P1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 5
+      },
+      "CC2.P2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 3
+      },
+      "CC2.P3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 4
+      },
+      "CC3.P1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 4
+      },
+      "CC3.P2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 4
+      },
+      "CC4.P1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 6
+      },
+      "CC4.P2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "note": "no_variance"
+      },
+      "CC4.P3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 4,
+        "note": "no_variance"
+      },
+      "CC4.P4": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 4
+      },
+      "CC5.P1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2
+      },
+      "CC5.P2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 3
+      }
+    },
+    "per_observable": {
+      "CC1.P1.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 3,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P1.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P1.O3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P2.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P2.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P2.O3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P3.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 4,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P3.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC1.P3.O3": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC2.P1.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 3,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC2.P1.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC2.P2.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC2.P2.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 1,
+        "note": "no_variance",
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC2.P3.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 3,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC2.P3.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 1,
+        "note": "no_variance",
+        "applicability_agreement": 0.5,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC3.P1.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC3.P1.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC3.P2.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC3.P2.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC4.P1.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 5,
+        "applicability_agreement": 1.0,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC4.P1.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 1,
+        "note": "no_variance",
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": false
+      },
+      "CC4.P2.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 1,
+        "note": "no_variance",
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": false
+      },
+      "CC4.P2.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 1,
+        "note": "no_variance",
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": false
+      },
+      "CC4.P3.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "note": "no_variance",
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": false
+      },
+      "CC4.P3.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "note": "no_variance",
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": false
+      },
+      "CC4.P4.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC4.P4.O2": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC5.P1.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 2,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      },
+      "CC5.P2.O1": {
+        "alpha": 1.0,
+        "percent_agreement": 1.0,
+        "status": "PASS",
+        "units": 3,
+        "applicability_agreement": 1.0,
+        "low_evidence": true,
+        "accuracy": 1.0,
+        "discriminates": true
+      }
+    },
+    "status": "PASS"
+  },
+  "accuracy": {
+    "metric": "consensus_vs_expected",
+    "measures": "fidelity_to_authored_intent",
+    "evaluated": true,
+    "threshold": 0.8,
+    "overall": 1.0,
+    "per_observable": {
+      "CC1.P1.O1": 1.0,
+      "CC1.P1.O2": 1.0,
+      "CC1.P1.O3": 1.0,
+      "CC1.P2.O1": 1.0,
+      "CC1.P2.O2": 1.0,
+      "CC1.P2.O3": 1.0,
+      "CC1.P3.O1": 1.0,
+      "CC1.P3.O2": 1.0,
+      "CC1.P3.O3": 1.0,
+      "CC2.P1.O1": 1.0,
+      "CC2.P1.O2": 1.0,
+      "CC2.P2.O1": 1.0,
+      "CC2.P2.O2": 1.0,
+      "CC2.P3.O1": 1.0,
+      "CC2.P3.O2": 1.0,
+      "CC3.P1.O1": 1.0,
+      "CC3.P1.O2": 1.0,
+      "CC3.P2.O1": 1.0,
+      "CC3.P2.O2": 1.0,
+      "CC4.P1.O1": 1.0,
+      "CC4.P1.O2": 1.0,
+      "CC4.P2.O1": 1.0,
+      "CC4.P2.O2": 1.0,
+      "CC4.P3.O1": 1.0,
+      "CC4.P3.O2": 1.0,
+      "CC4.P4.O1": 1.0,
+      "CC4.P4.O2": 1.0,
+      "CC5.P1.O1": 1.0,
+      "CC5.P2.O1": 1.0
+    },
+    "observables_below_threshold": [],
+    "status": "PASS",
+    "note": "`expected` labels are authored by this instrument's own panel, so this checks FIDELITY TO THE INTENDED SCORING \u2014 not correctness against external ground truth. True external validity (convergent/predictive) stays not_evaluated."
+  },
+  "validity": {
+    "content": {
+      "coverage_complete": true,
+      "observables_total": 29,
+      "observables_covered": 29,
+      "observables_uncovered": []
+    },
+    "face": {
+      "status": "pass",
+      "note": "The instrument coherently covers the M365 Copilot agent/connector conversation concept. All five CCs are operationalized from telemetry-visible evidential surfaces: CC1 from tool call records (9 distinct failure modes: wrong tool class, unused call, missing call, param type mismatch, param groundedness, error swallowing, auth surfacing, partial failure disclosure), CC2 from response-vs-payload cross-reference (claim traceability, citation binding, exogenous injection), CC3 from cross-turn evidence (context reuse, factual consistency), CC4 from response presentation (completeness, formatting, citation usability, follow-ups), CC5 from timestamps (total latency, TTFT). All observables are on-face non-redundant measures of their declared parent patterns. The routing note on CC2.P3.O2 (activation ambiguity) and CC4.P1.O2 (no discrimination in this probe set) reflect minor wording and probe-design gaps respectively \u2014 neither invalidates the instrument for its intended production use."
+    },
+    "convergent": {
+      "status": "not_evaluated",
+      "reason": "requires an independent measure of the same construct (external ground truth)."
+    },
+    "discriminant": {
+      "status": "not_evaluated",
+      "reason": "requires measures of unrelated constructs to test non-correlation."
+    },
+    "predictive": {
+      "status": "not_evaluated",
+      "reason": "requires downstream outcome labels to correlate against."
+    },
+    "consequential": {
+      "status": "not_evaluated",
+      "reason": "requires real-world deployment impact data."
+    }
+  },
+  "routing": [
+    {
+      "observable_id": "CC2.P3.O2",
+      "failure": "applicability_ambiguous",
+      "target_stage": "judge-prompt-compile",
+      "target_field": "activation_rule",
+      "alpha": 1.0,
+      "accuracy": 1.0,
+      "action": "runs disagree on WHETHER the observable applies \u2014 tighten the activation rule"
+    },
+    {
+      "observable_id": "CC4.P1.O2",
+      "failure": "no_discrimination",
+      "target_stage": "judge-prompt-compile",
+      "target_field": "calibration_examples",
+      "alpha": 1.0,
+      "accuracy": 1.0,
+      "action": "observable never separates pass from fail across probes \u2014 examples don't pin the boundary"
+    }
+  ],
+  "disagreement_cases": [],
+  "recommendations": [
+    "CC2.P3.O2 [applicability_ambiguous] \u2192 judge-prompt-compile.activation_rule: runs disagree on WHETHER the observable applies \u2014 tighten the activation rule",
+    "CC4.P1.O2 [no_discrimination] \u2192 judge-prompt-compile.calibration_examples: observable never separates pass from fail across probes \u2014 examples don't pin the boundary"
+  ],
+  "gate": {
+    "reliability_pass": true,
+    "content_coverage_complete": true,
+    "accuracy_pass": true,
+    "validity_passed": true
+  },
+  "warnings": []
+}

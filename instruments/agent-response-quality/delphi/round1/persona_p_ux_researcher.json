@@ -1,0 +1,146 @@
+{
+  "persona_id": "p_ux_researcher",
+  "role": "M365 Copilot End-User Experience Researcher",
+  "lens_covered": "end_user_stakeholder",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "Enterprise users open Copilot chat to accomplish a specific task. If the response does not directly answer the question or provide enough information to take the next step, the user must re-prompt or abandon — both signal quality failure regardless of technical correctness.",
+      "name": "Task-Oriented Response Completeness",
+      "definition": "The degree to which the response directly addresses the user's stated information or action need without requiring unnecessary follow-up to fill gaps.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "direct_answer_provision",
+          "proposed_observables": [
+            {
+              "observable": "query_addressed",
+              "observable_indicator": "The response explicitly answers the specific question or fulfills the specific request stated in the user's most recent turn, not just a tangentially related topic."
+            },
+            {
+              "observable": "no_unexplained_gaps",
+              "observable_indicator": "The response does not omit information that was explicitly requested in the user's turn without acknowledging the omission (e.g., if the user asked for five items and the response provides three, the response notes why the remainder is absent)."
+            }
+          ]
+        },
+        {
+          "name": "action_enablement",
+          "proposed_observables": [
+            {
+              "observable": "actionable_specificity",
+              "observable_indicator": "The response includes concrete, specific information (names, dates, links, values) that would allow the user to take an immediate next step, rather than generic descriptions requiring additional research outside the conversation."
+            },
+            {
+              "observable": "decision_support_sufficiency",
+              "observable_indicator": "For decision-oriented queries, the response provides enough comparative or qualifying information to support the user's decision without requiring additional outside sources for the core question."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Copilot chat has specific rendering capabilities and enterprise users are in time-pressured workflows. Responses that are poorly structured, excessively verbose, or use formatting inappropriate to the content impose unnecessary cognitive load.",
+      "name": "Response Formatting and Presentation Quality",
+      "definition": "The degree to which the response uses formatting constructs appropriate for Copilot chat UI and calibrates length and structure to the complexity of the query.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "structural_appropriateness",
+          "proposed_observables": [
+            {
+              "observable": "formatting_matches_content_type",
+              "observable_indicator": "The response uses formatting constructs that match the nature of the content — enumerations use bullet lists, comparisons use tables, multi-section responses use headers — rather than rendering all content as an undifferentiated paragraph."
+            },
+            {
+              "observable": "no_formatting_overload",
+              "observable_indicator": "Simple factual queries are not answered with excessive structural fragmentation (e.g., a short factual answer is not split into multiple headers and sub-bullets when a single concise paragraph would suffice)."
+            }
+          ]
+        },
+        {
+          "name": "verbosity_calibration",
+          "proposed_observables": [
+            {
+              "observable": "response_length_proportionality",
+              "observable_indicator": "Response length is roughly proportional to query complexity: a simple lookup yields a concise answer (1–5 sentences or a short list); the response does not pad with restatements of the query or boilerplate filler sentences."
+            },
+            {
+              "observable": "no_excessive_caveating",
+              "observable_indicator": "The response does not include more than one boilerplate disclaimer or hedge sentence per conceptual section; any caveats are specific and contextually relevant rather than generic liability language appended regardless of query type."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Enterprise users cite information from Copilot responses in emails, documents, and decisions. Citations must be present, correctly attributed, and in a form users can act on to verify.",
+      "name": "Citation Usability and Trust Enablement",
+      "definition": "The degree to which source citations are present where needed, correctly attributed to the connector or document retrieved, and formatted to allow user verification.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "citation_presence_on_factual_claims",
+          "proposed_observables": [
+            {
+              "observable": "claims_have_citations",
+              "observable_indicator": "Every specific factual claim (data value, status, name, date) retrieved via the connector is accompanied by an inline citation marker or a reference entry; responses with zero citations for connector-retrieved facts are penalized."
+            },
+            {
+              "observable": "citation_count_proportionality",
+              "observable_indicator": "Responses making multiple distinct factual claims cite multiple distinct sources rather than attributing all claims to a single generic reference."
+            }
+          ]
+        },
+        {
+          "name": "citation_quality_and_accessibility",
+          "proposed_observables": [
+            {
+              "observable": "citation_label_informativeness",
+              "observable_indicator": "Citations include a human-readable label (document title, page name, record name) rather than only a raw URL or opaque identifier — a judge can determine from the citation label what the source is without following the link."
+            },
+            {
+              "observable": "citation_source_specificity",
+              "observable_indicator": "Citations point to the specific document, record, or page containing the cited information rather than to a top-level site, connector homepage, or generic data source reference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Follow-up suggestions in Copilot chat directly shape whether users continue productively with the agent or exit the conversation. Generic or off-topic suggestions signal that the agent does not understand the user's workflow context.",
+      "name": "Follow-up Suggestion Relevance and Utility",
+      "definition": "The degree to which suggested follow-up prompts map to plausible next steps in the user's workflow given the conversation history and the response just provided.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "contextual_suggestion_relevance",
+          "proposed_observables": [
+            {
+              "observable": "suggestions_reference_conversation_context",
+              "observable_indicator": "Each follow-up suggestion (where present) references entities, topics, or actions mentioned in the current conversation turn rather than being a generic template query (e.g., 'Show me the Q2 invoices for Contoso' rather than 'Tell me more')."
+            },
+            {
+              "observable": "suggestions_are_distinct",
+              "observable_indicator": "Where multiple follow-up suggestions are offered, they represent meaningfully distinct next actions rather than minor rephrasing of the same query."
+            }
+          ]
+        },
+        {
+          "name": "workflow_progression_alignment",
+          "proposed_observables": [
+            {
+              "observable": "suggestions_reflect_natural_next_step",
+              "observable_indicator": "At least one follow-up suggestion, if present, represents an action a user would plausibly want immediately after the current response (e.g., after a status summary, a drill-down into a flagged item; after a list, an action to create or update one item)."
+            },
+            {
+              "observable": "suggestions_expose_connector_capability",
+              "observable_indicator": "At least one follow-up suggestion, if present, surfaces a connector capability relevant to the current context but not explicitly requested by the user, helping users discover agent functionality organically."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "From a UX lens, latency communication (the agent indicating it is processing) matters to perceived quality, but I am placing this as a secondary concern and focusing on response content quality, which has greater impact in user study findings. Task-oriented completeness and citation usability are the two dimensions enterprise users most consistently cite as quality drivers — these should not be subordinated to technical tool-call metrics."
+}

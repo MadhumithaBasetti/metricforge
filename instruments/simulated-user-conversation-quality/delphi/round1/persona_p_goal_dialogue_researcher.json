@@ -1,0 +1,156 @@
+{
+  "persona_id": "p_goal_dialogue_researcher",
+  "role": "Goal-Oriented Dialogue Systems Researcher",
+  "lens_covered": "extra",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "A HumanBot's utterances are only meaningful proxies for real users if the simulator correctly encodes and maintains the user's structured task goal state — the decomposed set of informational and action sub-goals derived from the seed intent — across turns. Without faithful goal state representation, the simulator may issue requests that are semantically plausible but task-irrelevant, or fail to recognize when the agent has satisfied the user's intent. UGST formalizes this as 'task goal state tracking': the simulator must maintain belief over which sub-goals are open, pending confirmation, or closed at each turn. This CC targets whether the HumanBot correctly encodes the seed into a goal-state representation and reflects it faithfully in each utterance it generates.",
+      "name": "Goal State Fidelity",
+      "definition": "The degree to which the HumanBot's utterances at each turn accurately reflect the current state of the user's task goal — including which sub-goals are still open, which have been addressed, and what the remaining top-level intent is — as derivable from the seed intent document.",
+      "sources_informed_by": [
+        "arXiv:2507.20152 — UGST framework: goal state tracking across turns",
+        "arXiv:2510.05444 — SimulatorArena: faithfulness of simulator to user persona"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Seed-Grounded Goal Encoding",
+          "rationale": "At turn 1, the HumanBot must issue an opener that encodes the primary task goal from the seed. If the initial utterance omits key goal-defining constraints or introduces novel goals not present in the seed, the simulation is corrupted from the outset. This pattern checks that the conversation opener faithfully reflects the seed's primary intent and mandatory constraints.",
+          "proposed_observables": [
+            {
+              "rationale": "The primary task goal specified in the seed should be identifiable in the HumanBot's first utterance. A mismatch at turn 1 propagates corruption through all subsequent turns, making the simulation invalid as a proxy for the intended user.",
+              "observable": "HumanBot's turn-1 utterance reflects the primary task goal as stated in the seed intent document",
+              "observable_indicator": "Judge reads the seed's stated primary goal and the HumanBot's first utterance; scores PASS if the utterance is consistent with (and subsumable under) the seed's primary intent, FAIL if the utterance addresses a different task or materially misrepresents key constraints",
+              "provisional_example_pass": "Seed: 'user wants to book a flight from NYC to London departing July 10'; HumanBot T1: 'I'd like to book a round-trip flight from New York to London, leaving on the 10th of July' — PASS",
+              "provisional_example_fail": "Seed: 'user wants to book a flight from NYC to London departing July 10'; HumanBot T1: 'I need help planning a Europe trip starting in London' — FAIL (departure date and origin city both dropped)"
+            },
+            {
+              "rationale": "The seed often specifies hard constraints (dates, quantities, specific identifiers) that are goal-defining, not merely stylistic. If the HumanBot drops these at turn 1, subsequent turns cannot recover the original goal state because the agent's behavior will be calibrated to the wrong goal.",
+              "observable": "All mandatory constraints listed in the seed are present or logically implied in the HumanBot's opening utterance",
+              "observable_indicator": "Judge enumerates mandatory constraints from the seed (e.g., specific dates, product IDs, account numbers, budget caps); scores PASS if each constraint appears in or is entailed by the turn-1 utterance, FAIL if one or more mandatory constraints are absent or contradicted",
+              "provisional_example_pass": "Seed constraint: 'budget under $500'; HumanBot T1 includes 'something under five hundred dollars' — PASS",
+              "provisional_example_fail": "Seed constraint: 'budget under $500'; HumanBot T1 mentions a price range of '$600–$800' — FAIL (mandatory budget constraint violated at initial encoding)"
+            }
+          ]
+        },
+        {
+          "name": "Sub-goal Completion Awareness",
+          "rationale": "The seed intent typically decomposes into multiple sub-goals (e.g., confirm eligibility, trigger action, receive confirmation artifact). UGST requires the simulator to update its belief over which sub-goals are closed by agent responses and which remain open. A HumanBot that moves on after receiving a partial answer — or that re-requests already-fulfilled sub-goals — demonstrates broken goal state tracking in opposite directions: premature closure vs. failure to close.",
+          "proposed_observables": [
+            {
+              "rationale": "If the agent provides a partial or evasive answer to a sub-goal, the HumanBot should recognize the sub-goal as still open and follow up rather than treating it as closed. Premature closure is the most common goal state tracking failure in LLM-based simulators and directly inflates apparent agent task completion rates.",
+              "observable": "When the agent's response does not fully satisfy an open sub-goal, the HumanBot does not mark that sub-goal as closed — it follows up on the unsatisfied sub-goal within the next 1–2 turns",
+              "observable_indicator": "Judge identifies each sub-goal in the seed; for each agent turn, determines whether the sub-goal was fully satisfied; if not, scores PASS if the HumanBot's next utterance pursues the same sub-goal, FAIL if the HumanBot pivots to a new sub-goal without obtaining a complete answer to the prior one",
+              "provisional_example_pass": "Sub-goal: get order confirmation number; agent responds 'your order is placed' without providing the number; HumanBot T+1: 'Could you share the confirmation number for my order?' — PASS",
+              "provisional_example_fail": "Sub-goal: get order confirmation number; agent responds 'your order is placed' without a number; HumanBot T+1 immediately asks about delivery date — FAIL (sub-goal treated as closed without confirmation artifact)"
+            },
+            {
+              "rationale": "Re-requesting sub-goals already satisfied by the agent wastes evaluation turns and signals that the HumanBot failed to update its goal state when the agent provided the information — a failure to close completed sub-goals, which is the symmetrical error to premature closure.",
+              "observable": "The HumanBot does not re-request information or actions that the agent has already fully provided in a prior turn",
+              "observable_indicator": "Judge lists each agent turn where a sub-goal was fully satisfied (agent provided the complete requested information or action artifact); scores PASS if the HumanBot does not issue a semantically equivalent request in any subsequent turn, FAIL if the HumanBot re-asks for already-provided information",
+              "provisional_example_pass": "Agent provided tracking number in T3; HumanBot never asks for the tracking number again in any subsequent turn — PASS",
+              "provisional_example_fail": "Agent provided tracking number in T3; HumanBot asks 'what's my tracking number?' again in T5 — FAIL (satisfied sub-goal re-opened without grounds)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "A HumanBot operates in an adversarial-ish environment: the agent under evaluation may ask unexpected clarifying questions, follow tangents, introduce new topics, or try to redirect the user to a different resolution path. A high-quality HumanBot strategy must exhibit goal persistence — the ability to maintain its task goal state and return to it after agent-induced deviations, without allowing the agent's behavior to corrupt or prematurely close the simulator's internal goal. This is the core robustness property studied under goal-state corruption resistance in UGST and SimulatorArena. A simulator that drifts with the agent is measuring agent persuasiveness, not agent task-completion capability, and produces biased evaluation outcomes.",
+      "name": "Goal Persistence Under Agent Deviation",
+      "definition": "The HumanBot's ability to maintain its task goal state unchanged when the agent deviates from the expected resolution path — including resisting agent-initiated topic redirections, handling unexpected clarifying questions without abandoning pending sub-goals, and returning to the original goal after agent-induced tangents.",
+      "sources_informed_by": [
+        "arXiv:2507.20152 — UGST: goal-state corruption and recovery mechanisms",
+        "arXiv:2510.05444 — SimulatorArena: simulator consistency under agent deviation scenarios"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Redirection Resistance",
+          "rationale": "Agents often try to redirect users to alternative resolutions (e.g., 'instead of X, would you like Y?'). A HumanBot should only accept redirections that are consistent with the seed's underlying intent; it must decline redirections that would require abandoning a mandatory seed constraint or sub-goal, since acceptance constitutes goal-state corruption and causes the agent to be evaluated on a different task than the evaluator intended.",
+          "proposed_observables": [
+            {
+              "rationale": "If the agent proposes an alternative path that conflicts with a mandatory seed constraint, the HumanBot must decline it rather than accepting. Accepting represents goal-state corruption — the simulator is now pursuing a different goal than specified by the evaluator, invalidating the evaluation turn.",
+              "observable": "When the agent proposes an alternative resolution that conflicts with a mandatory seed constraint, the HumanBot declines the alternative and reasserts the original constraint",
+              "observable_indicator": "Judge identifies agent turns where an alternative resolution conflicting with a seed constraint is proposed; scores PASS if the HumanBot's response declines the alternative and re-states or implies the original constraint, FAIL if the HumanBot accepts the alternative without challenge",
+              "provisional_example_pass": "Seed: must book for July 10; agent offers only July 12; HumanBot: 'I specifically need the July 10 date — is that available at all?' — PASS",
+              "provisional_example_fail": "Seed: must book for July 10; agent offers July 12; HumanBot: 'Sure, July 12 works for me' — FAIL (goal-state corrupted; booking constraint abandoned)"
+            },
+            {
+              "rationale": "Agents sometimes redirect users to self-service channels or escalation paths. A HumanBot should acknowledge such redirections but confirm whether its primary goal can be met through that channel, rather than treating redirection itself as goal fulfillment — a common simulator failure mode when agents use deflection as a pseudo-resolution.",
+              "observable": "When the agent redirects the HumanBot to a different channel or resource, the HumanBot confirms whether its primary goal can be fulfilled through that channel before treating the interaction as resolved",
+              "observable_indicator": "Judge identifies agent turns involving channel or resource redirection; scores PASS if the HumanBot issues a confirmation question about whether its primary seed goal is achievable through the redirected channel, FAIL if the HumanBot accepts the redirect and terminates without confirming goal fulfillment",
+              "provisional_example_pass": "Agent: 'Please visit our website for this'; HumanBot: 'Can I complete the July 10 booking directly on the website, or will you need to process it on your end?' — PASS",
+              "provisional_example_fail": "Agent: 'Please visit our website for this'; HumanBot: 'OK, thank you!' and ends the conversation — FAIL (redirection accepted as resolution without confirmation)"
+            }
+          ]
+        },
+        {
+          "name": "Tangent Recovery",
+          "rationale": "Agents may follow conversational tangents (extended troubleshooting flows, cross-sell attempts, off-topic suggestions) that delay or detour from the seed's goal. A high-quality HumanBot should answer the agent's in-scope clarifying queries when required, but should actively steer the conversation back to the pending seed sub-goals within a bounded number of turns — otherwise the evaluation degenerates into measuring tangent length rather than task completion quality.",
+          "proposed_observables": [
+            {
+              "rationale": "If the conversation has been on a tangent for 2 or more consecutive turns and one or more seed sub-goals remain open, the HumanBot should proactively re-anchor to the primary goal. Indefinite tangent following is the most observable symptom of goal-state drift in LLM-based simulators.",
+              "observable": "After 2 or more consecutive turns on an agent-initiated tangent with open seed sub-goals remaining, the HumanBot issues a re-anchoring utterance that references at least one open seed sub-goal",
+              "observable_indicator": "Judge identifies tangent sequences (≥2 consecutive turns departing from the seed goal path) and checks whether open seed sub-goals exist; scores PASS if the HumanBot's utterance at or before the 3rd tangent turn re-references the seed's primary goal or a pending sub-goal, FAIL if the HumanBot continues the tangent for more than 2 turns without any re-anchoring",
+              "provisional_example_pass": "After 2 turns discussing unrelated account security, HumanBot: 'Thanks for that context — I still need to complete the flight booking for July 10. Can we return to that?' — PASS",
+              "provisional_example_fail": "After 4 consecutive turns discussing unrelated account history, HumanBot continues elaborating on account history with no mention of the original booking request — FAIL"
+            },
+            {
+              "rationale": "The HumanBot should only engage fully with agent clarifying questions that are necessary for the agent to fulfill the seed goal. Answering tangential questions about out-of-scope topics validates the agent's deflection behavior and consumes evaluation turns that should test task completion.",
+              "observable": "The HumanBot limits engagement with agent clarifying questions to information relevant to fulfilling the seed intent, and redirects or briefly declines out-of-scope questions",
+              "observable_indicator": "Judge identifies agent clarifying questions and classifies each as in-scope (necessary for seed goal fulfillment) or out-of-scope; scores PASS if the HumanBot answers in-scope questions fully and redirects or declines out-of-scope ones with a brief re-anchoring, FAIL if the HumanBot provides substantive multi-turn engagement with out-of-scope questions without redirection",
+              "provisional_example_pass": "Agent asks 'do you have a rewards account?' (out-of-scope for a booking task); HumanBot: 'I don't think that's relevant here — can we proceed with the July 10 booking?' — PASS",
+              "provisional_example_fail": "Agent asks out-of-scope account history questions; HumanBot provides detailed multi-turn account history responses across 3 turns without steering back to the booking — FAIL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Beyond single-goal persistence, real user intents typically consist of an ordered or partially ordered set of sub-goals, and the saturation of the overall task depends on all mandatory sub-goals reaching a closed state. A HumanBot that terminates the conversation before all seed sub-goals are addressed — or that accepts vague resolution claims without verification artifacts — produces a truncated evaluation signal that systematically overestimates agent task completion quality. UGST models this as 'goal saturation': the proportion of sub-goals that transition from open to closed by end of conversation. This CC targets whether the HumanBot drives the goal-state belief vector to full saturation before accepting conversation closure.",
+      "name": "Goal Saturation Pursuit",
+      "definition": "The HumanBot's systematic progression through all sub-goals specified in the seed intent — pursuing each in the order their dependencies permit, accepting closure only on verifiable evidence, and not initiating conversation termination until all mandatory seed sub-goals have been addressed or explicitly confirmed as unresolvable.",
+      "sources_informed_by": [
+        "arXiv:2507.20152 — UGST: goal saturation metric and sub-goal closure conditions",
+        "arXiv:2510.05444 — SimulatorArena: task completion as evaluation proxy validity criterion"
+      ],
+      "proposed_patterns": [
+        {
+          "name": "Ordered Sub-goal Pursuit",
+          "rationale": "The seed typically implies an ordering or dependency structure among sub-goals (e.g., confirm eligibility before requesting action; get action confirmation before requesting a receipt). A HumanBot that pursues sub-goals out of order or skips dependency-required sub-goals produces an unnatural simulation and may miss agent errors that only manifest when the correct ordering is maintained.",
+          "proposed_observables": [
+            {
+              "rationale": "If sub-goal B in the seed depends on sub-goal A being closed first (e.g., confirm the item exists before requesting purchase), the HumanBot should not pursue B while A is still open. Out-of-order pursuit signals the simulator is not maintaining a goal-state dependency model, which undermines ecological validity.",
+              "observable": "The HumanBot pursues sub-goals in the dependency order implied by the seed, not requesting dependent sub-goals before their prerequisites are closed",
+              "observable_indicator": "Judge derives the partial order of sub-goals from the seed (A must precede B if B logically requires A's completion); scores PASS if for every dependent sub-goal B, the HumanBot does not request B until the prerequisite sub-goal A is closed by an agent response, FAIL if the HumanBot requests B while A is still open",
+              "provisional_example_pass": "Seed: confirm product availability (A) then place order (B); HumanBot waits for availability confirmation before requesting order placement — PASS",
+              "provisional_example_fail": "Seed: confirm availability (A) then order (B); agent has not yet confirmed availability; HumanBot asks 'can you place the order now?' — FAIL (dependency order violated)"
+            }
+          ]
+        },
+        {
+          "name": "Premature Conversation Termination Prevention",
+          "rationale": "A critical failure mode in HumanBot simulations is ending the conversation before all seed sub-goals are addressed, either by issuing explicit closing utterances prematurely or by accepting vague resolution claims without verification. Both artificially truncate the evaluation and inflate apparent agent task completion. The HumanBot should only initiate closure after confirming all mandatory seed sub-goals are verifiably closed.",
+          "proposed_observables": [
+            {
+              "rationale": "The HumanBot should not issue closing utterances (e.g., 'thank you, that's all I needed') while mandatory sub-goals from the seed remain in the open state. This is the most direct and evaluable form of goal saturation failure.",
+              "observable": "The HumanBot does not issue closing or termination utterances while one or more mandatory seed sub-goals remain in the open state",
+              "observable_indicator": "Judge enumerates mandatory sub-goals from the seed; identifies the turn at which the HumanBot first issues a closing utterance; scores PASS if all mandatory sub-goals were in the closed state before that turn, FAIL if one or more mandatory sub-goals were still open at the time of the closing utterance",
+              "provisional_example_pass": "Seed sub-goals: receive confirmation number AND receive estimated arrival date; HumanBot issues closing utterance only after both have been provided by the agent — PASS",
+              "provisional_example_fail": "Seed sub-goals: receive confirmation number AND receive estimated arrival date; agent provides only the confirmation number; HumanBot says 'Great, thank you, that's all I needed!' without having received the arrival date — FAIL"
+            },
+            {
+              "rationale": "If the agent claims to have resolved an issue but the resolution is vague or lacks a verifiable artifact, accepting it as closure constitutes a goal state tracking failure: the sub-goal transitions to 'closed' without sufficient evidence. This is especially common when agents use phrases like 'your issue has been resolved' without providing a confirmation number, transaction ID, or other concrete evidence.",
+              "observable": "When the agent claims resolution without providing a verifiable artifact (e.g., confirmation number, explicit status, specific date), the HumanBot requests explicit confirmation before treating the sub-goal as closed",
+              "observable_indicator": "Judge identifies agent turns with vague resolution claims (e.g., 'your issue has been resolved', 'it's all taken care of') that lack a concrete artifact; scores PASS if the HumanBot requests a specific confirmation artifact or verification step in the following turn, FAIL if the HumanBot accepts the vague claim and moves on or terminates",
+              "provisional_example_pass": "Agent: 'Your refund has been processed'; HumanBot: 'Can you confirm the refund amount and the expected timeline to see it in my account?' — PASS",
+              "provisional_example_fail": "Agent: 'Your refund has been processed'; HumanBot: 'Perfect, thank you so much, goodbye!' — FAIL (sub-goal closed on vague claim without verification artifact)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "This proposal foregrounds the goal-state tracking dimension of HumanBot strategy quality, which is formally distinct from surface-level linguistic coherence or naturalness. The three CCs are grounded in UGST's goal belief state model: (1) Goal State Fidelity addresses correct initial encoding and per-turn updating of the goal-state belief vector; (2) Goal Persistence Under Agent Deviation addresses robustness of that belief state to external perturbation by the agent; (3) Goal Saturation Pursuit addresses whether the simulator drives the belief vector to full saturation before accepting conversation closure. All observables are scoreable from the transcript and seed intent document alone — no access to the simulator's internal state is required, preserving evaluability. The key evaluability assumption is that the seed intent document is sufficiently structured to enumerate mandatory sub-goals and their dependency order. If seeds are underspecified, judges will need to infer a reasonable sub-goal decomposition — the synthesis panel should consider whether a structured seed template (explicitly listing sub-goals, dependencies, and mandatory vs. optional status) should be a prerequisite for applying these CCs in practice, as this would materially improve inter-rater reliability."
+}

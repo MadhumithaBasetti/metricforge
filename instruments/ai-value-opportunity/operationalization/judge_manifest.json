@@ -1,0 +1,333 @@
+{
+  "concept_name": "AI Value Opportunity",
+  "source_spec_version": "1.0",
+  "scale_rationale": "Binary is the default for all 24 observables because interview artifacts either contain the specified signal or they do not — there is no natural, independently-agreeable midpoint for most items (a tool limitation is either named or not, a backlog either exists or it does not). No observable in the concept_spec carries graded:true, so no three_point overrides are applied.",
+  "default_scale": "binary",
+  "score_domain": "binary => [0,1]",
+  "na_policy": "applicable:false => score:null; excluded by aggregate.py, never counted as 0.",
+  "rollup": "Done by aggregate.py: each level is a mean over APPLICABLE children (observable->pattern->cc->concept); optional CC weight (default 1.0) and optional node critical+critical_threshold cap, both off by default; concept score emitted with a per-CC profile.",
+  "observables": [
+    {
+      "id": "CC1.P1.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "High-frequency time complaint",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes performing the task with identifiable frequency (at least weekly or per-project) AND discusses time or effort spent.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions"
+      ]
+    },
+    {
+      "id": "CC1.P1.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "Effort-to-output disproportion",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes performing the task with identifiable frequency (at least weekly or per-project) AND discusses time or effort spent.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions"
+      ]
+    },
+    {
+      "id": "CC1.P1.O3",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "Quality degrades under load",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes performing the task with identifiable frequency (at least weekly or per-project) AND discusses time or effort spent.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions"
+      ]
+    },
+    {
+      "id": "CC1.P2.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "Dread or avoidance language",
+      "scale": "binary",
+      "activation_rule": "Active when the professional uses evaluative or emotional language about the task, or describes avoidance/procrastination behaviors.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions"
+      ]
+    },
+    {
+      "id": "CC1.P2.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "Downstream consequences described",
+      "scale": "binary",
+      "activation_rule": "Active when the professional uses evaluative or emotional language about the task, or describes avoidance/procrastination behaviors.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions"
+      ]
+    },
+    {
+      "id": "CC2.P1.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Named tool limitation stated",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes current tools, methods, or processes they use for the task.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC2.P1.O2",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Explicit unmet need stated",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes current tools, methods, or processes they use for the task.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC2.P1.O3",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Tried-and-abandoned solutions",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes current tools, methods, or processes they use for the task.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC2.P2.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P2",
+      "observable": "Manual data bridging",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes HOW they currently accomplish the task (process narrative), revealing compensatory steps.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC2.P2.O2",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P2",
+      "observable": "Shadow system maintained",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes HOW they currently accomplish the task (process narrative), revealing compensatory steps.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC2.P2.O3",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P2",
+      "observable": "Workaround fragility acknowledged",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes HOW they currently accomplish the task (process narrative), revealing compensatory steps.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC3.P1.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "Digitally accessible inputs",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes what goes into the task and what comes out.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC3.P1.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "Output quality criteria articulable",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes what goes into the task and what comes out.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC3.P1.O3",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "Procedural steps enumerable",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes what goes into the task and what comes out.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "The Future of Employment Revisited: How Model Selection Determines Automation Forecasts"
+      ]
+    },
+    {
+      "id": "CC3.P2.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "Review step already exists",
+      "scale": "binary",
+      "activation_rule": "Active when the professional discusses what happens when the task is done imperfectly, or when correction/review processes are mentioned.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC3.P2.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "Draft-quality value acknowledged",
+      "scale": "binary",
+      "activation_rule": "Active when the professional discusses what happens when the task is done imperfectly, or when correction/review processes are mentioned.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC3.P2.O3",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "Historical example corpus exists",
+      "scale": "binary",
+      "activation_rule": "Active when the professional discusses what happens when the task is done imperfectly, or when correction/review processes are mentioned.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "The Future of Employment Revisited: How Model Selection Determines Automation Forecasts"
+      ]
+    },
+    {
+      "id": "CC4.P1.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P1",
+      "observable": "Unmet demand backlog exists",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes volume constraints, backlogs, or capacity limitations on the task.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC4.P1.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P1",
+      "observable": "Artificial batch-size constraint",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes volume constraints, backlogs, or capacity limitations on the task.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC4.P2.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P2",
+      "observable": "Satisficing gap articulated",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes the gap between their minimum viable output and ideal output.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC4.P2.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P2",
+      "observable": "Downstream impact of improvement",
+      "scale": "binary",
+      "activation_rule": "Active when the professional describes the gap between their minimum viable output and ideal output.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ]
+    },
+    {
+      "id": "CC5.P1.O1",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P1",
+      "observable": "Explicit delegation desire",
+      "scale": "binary",
+      "activation_rule": "Active when the professional expresses opinions about who or what should do the task, or when hypothetical automation scenarios are discussed.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC5.P1.O2",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P1",
+      "observable": "No craft-protection language",
+      "scale": "binary",
+      "activation_rule": "Active when the professional expresses opinions about who or what should do the task, or when hypothetical automation scenarios are discussed.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC5.P2.O1",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P2",
+      "observable": "Fast verification feasible",
+      "scale": "binary",
+      "activation_rule": "Active when the professional discusses accountability, verification, or trust requirements for the task's output.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    },
+    {
+      "id": "CC5.P2.O2",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P2",
+      "observable": "Low personal accountability stakes",
+      "scale": "binary",
+      "activation_rule": "Active when the professional discusses accountability, verification, or trust requirements for the task's output.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ]
+    },
+    {
+      "id": "CC5.P2.O3",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P2",
+      "observable": "Prior positive automation experience",
+      "scale": "binary",
+      "activation_rule": "Active when the professional discusses accountability, verification, or trust requirements for the task's output.",
+      "calibration_example_count": 2,
+      "sources_informed_by": []
+    }
+  ],
+  "output_schema": {
+    "per_observable": [
+      "applicable",
+      "reasoning",
+      "score"
+    ],
+    "ordering_rule": "reasoning before score",
+    "forbidden_keys": [
+      "pattern_score",
+      "cc_score",
+      "concept_score",
+      "overall_score"
+    ]
+  }
+}

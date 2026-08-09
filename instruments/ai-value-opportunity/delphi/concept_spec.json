@@ -1,0 +1,568 @@
+{
+  "concept": {
+    "name": "AI Value Opportunity",
+    "background": "A structured way to look at the entire surface area of a professional role and identify specific pockets where AI can create real, outsized value — scoring each identified task/scenario on how genuinely painful it is, how inadequate current solutions are, and how suitable it is for AI intervention. Used to move from qualitative interview artifacts (transcripts, screengrabs, videos, journals) toward quantitative measures of bottleneck severity, solution gaps, and AI impact potential across diverse professional personas.",
+    "use_case": "Scoring professional task/scenario descriptions from interview artifacts (transcripts, screengrabs, videos, journals) to quantify AI value opportunity and prioritize where to build AI solutions (plugins, agents, connectors).",
+    "systematized_definition_rationale": "The five surviving CCs together constitute a complete decision framework for AI opportunity: a task must cause genuine recurring pain (CC1), be inadequately served by current solutions (CC2), have structural properties compatible with AI (CC3), offer large-magnitude value potential (CC4), and face low enough adoption barriers (CC5) to represent a true AI value opportunity. All five are independently necessary — a task scoring zero on any single CC has no real opportunity regardless of scores on the others.",
+    "systematized_definition": "AI Value Opportunity is the conjunction of: Bottleneck Severity (recurring consequential pain the task imposes), Solution Deficit (extent current tools and workarounds fail to address it), AI-Task Structural Fit (whether the task's input/output/error structure makes it amenable to AI), Value Magnitude Potential (how much output quality or throughput would scale under AI augmentation), and Adoption Readiness (whether the professional and organization would actually use AI here)."
+  },
+  "methodology": {
+    "source_panel": "expert_panel.json (8 personas, 5-lens coverage + 3 concept-specific extras)",
+    "delphi_rounds_run": 2,
+    "self_critique": "6 binary criteria (pass/fail + fix_action); all_pass computed by validate_spec.py",
+    "model_per_persona": false,
+    "item_definition_boundary": "Authoritative here: observable + observable_indicator. Provisional here (finalized by judge-prompt-compile): provisional_example_pass, provisional_example_fail, activation_rule. No observable carries graded:true unless a crisp independently-agreeable 0.5 case exists.",
+    "provenance_note": "4 accepted research sources from S1 (Shao et al. 2025, Gupta & Kumar 2026, Stephany & Lorenz 2021, Straub et al. 2024). Gaps in dedicated pain-measurement scales and post-adoption bottleneck measurement covered by practitioner reasoning from the panel's 8 disciplinary perspectives."
+  },
+  "aggregation": {
+    "rationale": "Binary default is appropriate for this concept because interview artifacts either do or do not contain the specified signal — there is no natural middle ground for most observables (a workaround either exists or it doesn't, a tool gap is either stated or it isn't). Equal-weight mean rollup is chosen because no CC has been empirically shown to dominate the others in predicting real AI deployment success; all five are theoretically necessary. No CC weights or critical caps are applied in the initial instrument — these can be added after validation data reveals whether certain CCs are more predictive than others.",
+    "leaf_scale_default": "binary",
+    "rollup": "equal_weight_mean_applicable",
+    "cc_weights": null,
+    "critical_cap_enabled": false
+  },
+  "constituent_concepts": [
+    {
+      "id": "CC1",
+      "contributing_personas": [
+        "ai_product_strategist",
+        "psychometrician",
+        "qualitative_researcher",
+        "knowledge_worker",
+        "service_designer"
+      ],
+      "rationale": "Five of eight personas independently proposed a pain/burden dimension as the foundational demand-side signal. Without genuine recurring pain, there is no opportunity to address regardless of AI capability. The merged CC integrates the product strategist's emphasis on frequency-times-consequence, the psychometrician's focus on empirically separable burden indicators, and the qualitative researcher's insistence on codable manifest signals from artifacts.",
+      "name": "Bottleneck Severity",
+      "definition": "The degree to which a task imposes recurring, consequential cost — in time, cognitive load, or quality degradation — on the professional, as evidenced by frequency-weighted pain signals, affect markers, and behavioral compensation visible in interview artifacts.",
+      "sources_informed_by": [
+        "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions"
+      ],
+      "patterns": [
+        {
+          "id": "CC1.P1",
+          "name": "time_burden_recurrence",
+          "activation_rule": "Active when the professional describes performing the task with identifiable frequency (at least weekly or per-project) AND discusses time or effort spent. N/A when the task is described as a one-time event or the professional provides no temporal/effort information.",
+          "observables": [
+            {
+              "id": "CC1.P1.O1",
+              "rationale": "High-frequency pain is the strongest opportunity signal because it compounds value across instances — a task done daily with 30 minutes of friction creates far more opportunity than one done annually with hours of friction.",
+              "observable": "High-frequency time complaint",
+              "observable_indicator": "The professional describes performing this task at least several times per week AND characterizes the time spent as frustrating, disproportionate, or wasteful relative to the value produced.",
+              "provisional_example_pass": "Professional says 'Every morning I spend 45 minutes pulling numbers from three different dashboards into our team spreadsheet — it's the same thing every day and it drives me crazy.'",
+              "provisional_example_fail": "Professional mentions a task they do quarterly during planning season without expressing temporal frustration ('We do the budget review once a quarter, it takes a day but it's fine')."
+            },
+            {
+              "id": "CC1.P1.O2",
+              "rationale": "Low-complexity output despite high effort is the strongest signal of automation opportunity specifically — it means the human is acting as a manual data transformer rather than applying expertise.",
+              "observable": "Effort-to-output disproportion",
+              "observable_indicator": "The task's described output is structurally simple (a summary, a filled form, a routing decision, a status update) yet the professional reports spending 20+ minutes per instance due to information gathering, context-switching, or manual formatting.",
+              "provisional_example_pass": "Professional shows screen where they manually copy 15 fields from an email into a CRM record, taking 10 minutes per customer, producing a simple structured entry.",
+              "provisional_example_fail": "Professional describes a complex strategic decision that takes an hour because it genuinely requires synthesizing many considerations, not because of mechanical overhead."
+            },
+            {
+              "id": "CC1.P1.O3",
+              "rationale": "Quality degradation under volume is behavioral evidence that the bottleneck is genuine rather than merely stated — the professional's work product visibly suffers, proving the constraint is real.",
+              "observable": "Quality degrades under load",
+              "observable_indicator": "The professional indicates that the quality of their output on this task drops during high-workload periods — errors increase, corners get cut, or items get deprioritized — and they are aware this degradation occurs.",
+              "provisional_example_pass": "Professional admits 'When we have more than 10 candidates in a week, I basically just skim the last few resumes — I know I miss good people but I can't keep up.'",
+              "provisional_example_fail": "Professional handles variable workloads without describing quality impact ('Some weeks are busier but I manage')."
+            }
+          ]
+        },
+        {
+          "id": "CC1.P2",
+          "name": "affective_strain_signals",
+          "activation_rule": "Active when the professional uses evaluative or emotional language about the task, or describes avoidance/procrastination behaviors. N/A when the task description is purely procedural with no affective content.",
+          "observables": [
+            {
+              "id": "CC1.P2.O1",
+              "rationale": "Dread and avoidance language is the most reliable affect marker because it predicts adoption willingness — professionals actively adopt solutions for tasks they dread.",
+              "observable": "Dread or avoidance language",
+              "observable_indicator": "The professional uses explicitly negative evaluative terms (hate, dread, painful, soul-crushing, nightmare) OR describes procrastination/avoidance behaviors specifically tied to the identified task.",
+              "provisional_example_pass": "Professional says 'I literally dread Monday mornings because that's when I have to reconcile all the expense reports from last week.'",
+              "provisional_example_fail": "Professional describes a task neutrally without emotional language ('I do the filing every Friday, it's part of the job')."
+            },
+            {
+              "id": "CC1.P2.O2",
+              "rationale": "Downstream impact articulation proves the bottleneck has consequences beyond the professional's subjective experience — it creates real organizational cost.",
+              "observable": "Downstream consequences described",
+              "observable_indicator": "The professional describes specific negative consequences (missed deadlines, client complaints, rework by others, revenue impact, compliance risk) that occur when this task is done poorly, late, or skipped.",
+              "provisional_example_pass": "Professional explains 'If I don't get the inventory numbers updated by 3pm, the warehouse ships wrong quantities and we get returns — happened twice last month.'",
+              "provisional_example_fail": "Professional mentions no downstream effects beyond personal inconvenience ('It's annoying but nobody else is affected')."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "Bottleneck Severity is defined in terms of directly observable signals (time spent, frequency, affect language, downstream consequences) without ambiguous qualifiers. The boundary is clear: it measures HOW MUCH pain, not whether the pain is solvable.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables reference manifest content in interview artifacts — temporal claims, affect language, described consequences. A judge can score these without domain expertise or inference about AI.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Informed by Straub et al. (2024) which maps AI potential for government tasks using volume and processing time as severity indicators. Additional grounding from SERVQUAL gap model (unretrieved) for pain measurement methodology.",
+          "pass": true
+        },
+        "completeness": {
+          "rationale": "Covers both objective burden (time, frequency, quality degradation) and subjective strain (affect, dread, avoidance). Does not overlap with CC2 (which measures the SOLUTION gap) or CC5 (which measures adoption willingness).",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns are appropriate: one for quantifiable time/effort burden (codable from concrete claims) and one for affective/consequence signals (codable from evaluative language). Finer decomposition would create patterns too small to contain meaningful observables.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Pain severity is the entry gate for the entire concept — without genuine recurring pain, AI value opportunity is zero regardless of all other dimensions. Every persona proposed it independently.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC2",
+      "contributing_personas": [
+        "ai_product_strategist",
+        "psychometrician",
+        "qualitative_researcher",
+        "knowledge_worker",
+        "service_designer"
+      ],
+      "rationale": "Five personas independently proposed a solution-gap dimension, confirming it is empirically separable from pain intensity (a task can be painful but well-served, or lightly painful but grotesquely under-tooled). The merged CC integrates the service designer's SERVQUAL-informed gap measurement, the product strategist's emphasis on workaround robustness as competitive baseline, and the knowledge worker's focus on workaround fragility as the behavioral proof of inadequacy.",
+      "name": "Solution Deficit",
+      "definition": "The extent to which existing tools, processes, and human workarounds fail to adequately address the identified bottleneck — measured through explicit gap statements, workaround behaviors, tool abandonment signals, and compensatory effort visible in artifacts.",
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ],
+      "patterns": [
+        {
+          "id": "CC2.P1",
+          "name": "explicit_gap_articulation",
+          "activation_rule": "Active when the professional describes current tools, methods, or processes they use for the task. N/A when no current solution context is provided (the professional has never attempted to address the task with any tool or process).",
+          "observables": [
+            {
+              "id": "CC2.P1.O1",
+              "rationale": "Named tool limitation statements are the highest-reliability indicator of solution deficit because they are specific, verifiable, and clearly distinguish tool failure from user error.",
+              "observable": "Named tool limitation stated",
+              "observable_indicator": "The professional identifies a specific tool or method by name and states what it cannot do or does poorly for this task — a direct attribution of failure to a named system or process.",
+              "provisional_example_pass": "Professional says 'Salesforce can pull the pipeline data but it can't cross-reference it with the email threads, so I have no way to see which deals are actually progressing versus just sitting there.'",
+              "provisional_example_fail": "Professional vaguely mentions tools without attributing specific limitations ('I use various tools for this')."
+            },
+            {
+              "id": "CC2.P1.O2",
+              "rationale": "Unmet need formulations using wish/desire framing are a standard qualitative code for gap identification with high inter-rater reliability.",
+              "observable": "Explicit unmet need stated",
+              "observable_indicator": "The professional uses wish, desire, or need framing about capabilities that do not exist in their current stack — identifiable through modal verb patterns and counterfactual constructions ('I wish I could...', 'what I really need is...', 'if only there were a way to...').",
+              "provisional_example_pass": "Professional says 'I wish there was something that could read through all 200 applicant cover letters and tell me which five actually match what we're looking for — right now I just skim and hope.'",
+              "provisional_example_fail": "Professional expresses no desire for improvement ('My current setup works fine for what I need')."
+            },
+            {
+              "id": "CC2.P1.O3",
+              "rationale": "Tool abandonment is behavioral proof of inadequacy that is harder to fake than stated dissatisfaction — the professional invested effort in trying solutions and found them wanting.",
+              "observable": "Tried-and-abandoned solutions",
+              "observable_indicator": "The professional describes having tried and rejected specific tools or approaches for this task — identifiable through past-tense trial narratives ('I tried X but...', 'we evaluated Y and gave up because...').",
+              "provisional_example_pass": "Professional recounts 'We bought Notion for project tracking, then tried Monday.com, then went back to shared spreadsheets because none of them handled our approval workflow right.'",
+              "provisional_example_fail": "Professional has not explored alternatives ('I've never really looked for other tools for this')."
+            }
+          ]
+        },
+        {
+          "id": "CC2.P2",
+          "name": "workaround_burden",
+          "activation_rule": "Active when the professional describes HOW they currently accomplish the task (process narrative), revealing compensatory steps. N/A when the professional only states dissatisfaction without describing their actual process.",
+          "observables": [
+            {
+              "id": "CC2.P2.O1",
+              "rationale": "Manual bridging labor — copying/reformatting between systems — is the service designer's strongest workaround indicator because it is directly visible in screengrabs and process walkthroughs.",
+              "observable": "Manual data bridging",
+              "observable_indicator": "The professional's workflow includes manual steps whose sole purpose is copying, reformatting, or translating information between systems or formats — steps that would not exist if their tools interoperated properly.",
+              "provisional_example_pass": "Screen recording shows professional exporting a CSV from one system, opening it in Excel, reformatting columns, then importing into another system — three times per day.",
+              "provisional_example_fail": "Professional's workflow involves a single integrated tool with no manual data transfer steps between systems."
+            },
+            {
+              "id": "CC2.P2.O2",
+              "rationale": "Shadow system maintenance is the psychometrician's most discriminating item — it proves the official tool fails by showing the professional invested effort in building a parallel system.",
+              "observable": "Shadow system maintained",
+              "observable_indicator": "The professional maintains a personal parallel tracking system (spreadsheet, notebook, document, side-channel) that duplicates or patches information their primary tools should provide.",
+              "provisional_example_pass": "Professional shows a personal Excel tracker: 'This is my real project status — the official tool doesn't show dependencies, so I maintain this separately and update it every morning.'",
+              "provisional_example_fail": "Professional uses only the official tools without supplementary personal tracking systems."
+            },
+            {
+              "id": "CC2.P2.O3",
+              "rationale": "Fragility acknowledgment proves the workaround is a liability rather than a stable adaptation — indicating the gap is actively costing ongoing effort and creates risk.",
+              "observable": "Workaround fragility acknowledged",
+              "observable_indicator": "The professional acknowledges their workaround is brittle, person-dependent, or at risk of breaking — using hedging language ('I know this is janky', 'if I'm out sick nobody knows how') or describing specific failure conditions.",
+              "provisional_example_pass": "Professional admits 'My whole system is this one macro I wrote 3 years ago — if the report format changes again it'll break and I'll have to spend a weekend rebuilding it.'",
+              "provisional_example_fail": "Professional describes a stable, well-documented process that handles edge cases reliably."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "Solution Deficit is defined by the gap between need and delivery from current solutions — distinct from pain intensity (CC1 measures HOW MUCH it hurts; CC2 measures whether solutions address it). Boundary is sharp.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables reference statements (tool limitations, unmet needs, abandonment history) or demonstrated behaviors (bridging, shadow systems, fragility) directly identifiable in interview artifacts.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Informed by Shao et al. (2025) characterization of current automation state as baseline for opportunity zones. SERVQUAL gap model (unretrieved) provides theoretical grounding for expectation-performance gap measurement.",
+          "pass": true
+        },
+        "completeness": {
+          "rationale": "Covers both stated gaps (what professionals say is missing) and behavioral gaps (what they DO to compensate). Two patterns cleanly separate discourse-level evidence from action-level evidence.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns: one for explicit articulation (stated gaps, tried-and-abandoned tools) and one for behavioral evidence (workarounds). This split enables the judge to score even when professionals don't explicitly complain but show compensatory behavior.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "The product strategist identifies this as the #1 killer of AI products — the existing solution being 'good enough' is more common than technical infeasibility. Five personas proposed it independently.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC3",
+      "contributing_personas": [
+        "ai_product_strategist",
+        "psychometrician",
+        "qualitative_researcher",
+        "labor_economist"
+      ],
+      "rationale": "Four personas proposed a task-structure dimension that captures whether the task's cognitive architecture is compatible with AI capabilities — independently of pain or solution adequacy. The merged CC integrates the psychometrician's focus on input-formalizability and feedback-loop existence, the qualitative researcher's emphasis on what is codable from subject descriptions (step-sequence articulability, input-output boundary clarity), and the labor economist's task-exposure concept of routine-cognitive share.",
+      "name": "AI-Task Structural Fit",
+      "definition": "The degree to which the task's input availability, output assessability, decision decomposability, and error tolerance make it amenable to AI automation or augmentation — assessed from how the professional describes the task's structure, not from analyst opinions about AI capabilities.",
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption",
+        "The Future of Employment Revisited: How Model Selection Determines Automation Forecasts"
+      ],
+      "patterns": [
+        {
+          "id": "CC3.P1",
+          "name": "input_output_formalizability",
+          "activation_rule": "Active when the professional describes what goes into the task and what comes out — the inputs consumed and outputs produced. N/A when the task description is too abstract to identify any concrete inputs or outputs.",
+          "observables": [
+            {
+              "id": "CC3.P1.O1",
+              "rationale": "Digital input availability is the most fundamental prerequisite — if inputs are locked in undocumented tacit knowledge or physical-only artifacts, AI has nothing to process.",
+              "observable": "Digitally accessible inputs",
+              "observable_indicator": "The task's primary inputs (documents, data, prior communications, specifications) already exist in digital form that could be programmatically accessed — not locked in undocumented tacit knowledge, verbal-only exchanges, or physical-only artifacts.",
+              "provisional_example_pass": "Professional describes pulling from email threads, CRM records, and shared documents — all digital, all accessible.",
+              "provisional_example_fail": "Professional says 'I just know from years of experience which suppliers are reliable — it's not written down anywhere, you just develop a sense.'"
+            },
+            {
+              "id": "CC3.P1.O2",
+              "rationale": "Output quality assessability determines whether AI output can be verified — without clear criteria for 'good' output, there's no way to build or validate an AI system.",
+              "observable": "Output quality criteria articulable",
+              "observable_indicator": "The professional can describe specific, articulable criteria that distinguish acceptable from unacceptable output for this task — they could evaluate a candidate output against these criteria without needing to redo the entire task themselves.",
+              "provisional_example_pass": "Professional says 'A good summary hits these three things: the total amount, the top 5 line items, and any anomalies over $10K — I can tell in 30 seconds if it's right.'",
+              "provisional_example_fail": "Professional says 'I just know good writing when I see it — I can't really explain what makes one draft better than another, it's a feel thing.'"
+            },
+            {
+              "id": "CC3.P1.O3",
+              "rationale": "Step-sequence articulability reveals whether the task has decomposable procedure rather than holistic gestalt — the qualitative researcher's strongest structural transparency indicator.",
+              "observable": "Procedural steps enumerable",
+              "observable_indicator": "The professional can and does enumerate discrete steps when describing the task — the transcript contains ordered procedural descriptions ('first I... then I... then I...') rather than holistic characterizations ('I just kind of figure it out').",
+              "provisional_example_pass": "Professional walks through: 'First I pull the report, then I check each line against the PO, then I flag discrepancies, then I email the vendor for anything over $500.'",
+              "provisional_example_fail": "Professional says 'I look at the whole situation and make a call — it's hard to break down exactly how I decide.'"
+            }
+          ]
+        },
+        {
+          "id": "CC3.P2",
+          "name": "error_tolerance_and_feedback",
+          "activation_rule": "Active when the professional discusses what happens when the task is done imperfectly, or when correction/review processes are mentioned. N/A when no information about error consequences or review exists in the artifact.",
+          "observables": [
+            {
+              "id": "CC3.P2.O1",
+              "rationale": "A review step already existing in the workflow means the organization already operates with the assumption of imperfect first-pass output — AI can slot into this structure naturally.",
+              "observable": "Review step already exists",
+              "observable_indicator": "The current workflow already includes a human review, approval, or QA step after this task — indicating the organization operates with the assumption that initial output may need correction.",
+              "provisional_example_pass": "Professional says 'Everything I produce goes through my manager for approval before it goes to the client — nothing ships without a second pair of eyes.'",
+              "provisional_example_fail": "Professional's output goes directly to final use with no review gate ('I publish it directly, nobody checks it')."
+            },
+            {
+              "id": "CC3.P2.O2",
+              "rationale": "Draft-quality value acknowledgment is the product strategist's key augmentation indicator — it proves the task doesn't require perfection from AI, just a useful starting point.",
+              "observable": "Draft-quality value acknowledged",
+              "observable_indicator": "The professional indicates that receiving a 'good first draft' or 'starting point' for this task would be valuable, even if they would need to edit or refine it before it is final.",
+              "provisional_example_pass": "Professional says 'If something could give me even a rough first draft of these meeting notes with the action items pulled out, I'd save 20 minutes of initial work.'",
+              "provisional_example_fail": "Professional insists on doing the task from scratch themselves ('I need to write it myself from the start to get the voice right — a draft wouldn't help')."
+            },
+            {
+              "id": "CC3.P2.O3",
+              "rationale": "Historical examples availability determines whether AI has training signal — tasks with no precedent corpus are far harder to serve than those with rich archives of past inputs and outputs.",
+              "observable": "Historical example corpus exists",
+              "observable_indicator": "Historical examples of the task's inputs and corresponding good outputs exist in accessible form (email archives, past reports, completed forms, resolved tickets) that demonstrate the pattern of correct execution.",
+              "provisional_example_pass": "Professional mentions 'We've got three years of these reports in SharePoint — you can see exactly what a good one looks like.'",
+              "provisional_example_fail": "Professional says 'Every situation is completely different — there's no template or precedent that applies.'"
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "AI-Task Structural Fit is defined by objective task properties (input digitality, output criteria, procedurality, error tolerance) — distinct from CC1 (pain) and CC2 (solution gap). A task can score high on structural fit but low on pain (well-served routine task).",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables assess how the SUBJECT describes the task's structure — they do not require the judge to know what AI can do. This is the qualitative researcher's key constraint: code the description, not the technology.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Informed by Gupta & Kumar (2026) Acemoglu-Restrepo task exposure extension and Stephany & Lorenz (2021) critique of how task feature engineering drives automation forecasts. Both ground the importance of structural task properties over holistic automation predictions.",
+          "pass": true
+        },
+        "completeness": {
+          "rationale": "Covers input side (digitality, procedurality), output side (criteria, assessability), and error side (tolerance, feedback). Does not overlap with CC5 (adoption willingness) which is about the PERSON, not the TASK.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns: one for input-output structure (can AI handle the I/O?) and one for error tolerance/feedback (can imperfect AI output still be useful?). This split reflects two independent structural questions that determine different kinds of AI intervention.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "The automation skeptic's 'Automability Illusion' CC validates that structural fit is critical — many tasks LOOK automatable but harbor hidden complexity. This CC ensures structural suitability is assessed rather than assumed.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC4",
+      "contributing_personas": [
+        "labor_economist",
+        "ai_product_strategist",
+        "service_designer"
+      ],
+      "rationale": "The labor economist's 'Output Elasticity Under Augmentation' captures a dimension no other CC covers: not WHETHER AI can help, but HOW MUCH value scales when it does. This distinguishes marginal time-savers (AI saves 5 minutes on a routine task) from transformative opportunities (AI enables a qualitatively different output frontier). The product strategist's 'verification economics' and the service designer's 'contamination radius' contribute the practical magnitude signals.",
+      "name": "Value Magnitude Potential",
+      "definition": "The responsiveness of task output — in throughput, quality, or downstream impact — to AI-provided augmentation, measuring whether AI would yield marginal time savings or transformative quality/capacity improvements.",
+      "sources_informed_by": [
+        "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption"
+      ],
+      "patterns": [
+        {
+          "id": "CC4.P1",
+          "name": "throughput_scaling",
+          "activation_rule": "Active when the professional describes volume constraints, backlogs, or capacity limitations on the task. N/A when the task has no volume dimension (it is a singular event or the professional faces no demand pressure).",
+          "observables": [
+            {
+              "id": "CC4.P1.O1",
+              "rationale": "Demand backlog proves that throughput gains would be absorbed by real unmet demand — the value doesn't vanish into idle capacity.",
+              "observable": "Unmet demand backlog exists",
+              "observable_indicator": "The professional has visible unmet demand for the task's output — backlogs, waitlists, triaged requests, or statements that they cannot get to everything and must prioritize or decline work.",
+              "provisional_example_pass": "Professional says 'I have 40 candidate screenings in my queue right now and I can only do 8 per day — the rest just wait, and good candidates accept other offers.'",
+              "provisional_example_fail": "Professional has no queue pressure ('I handle everything that comes in, there's no backlog')."
+            },
+            {
+              "id": "CC4.P1.O2",
+              "rationale": "Batch-size constraint reveals that the professional is sampling rather than being comprehensive — AI could enable exhaustive coverage where humans can only spot-check.",
+              "observable": "Artificial batch-size constraint",
+              "observable_indicator": "The task currently operates on artificially small batches due to human cognitive limits — the professional reviews a sample when comprehensive analysis would be preferred, or processes fewer items than ideally needed.",
+              "provisional_example_pass": "Professional admits 'I only audit 10% of the transactions — I should check them all but there's no way to do 500 per week manually.'",
+              "provisional_example_fail": "Professional processes all items without sampling ('I review every single submission, it's manageable')."
+            }
+          ]
+        },
+        {
+          "id": "CC4.P2",
+          "name": "quality_frontier_expansion",
+          "activation_rule": "Active when the professional describes the gap between their minimum viable output and what they would produce with unlimited time/resources. N/A when the professional expresses full satisfaction with their current output quality.",
+          "observables": [
+            {
+              "id": "CC4.P2.O1",
+              "rationale": "The satisficing gap is the labor economist's key elasticity indicator — it measures the distance between 'good enough' and 'what I'd do with unlimited time', which is the value AI could unlock.",
+              "observable": "Satisficing gap articulated",
+              "observable_indicator": "The professional articulates a gap between their minimum viable output and their ideal output — describing what they would do differently 'with more time' and explicitly noting shortcuts or quality compromises they currently make.",
+              "provisional_example_pass": "Professional says 'Ideally I'd research each company's recent news before every call, but I only have time to do that for the top 3 accounts — everyone else gets a generic pitch.'",
+              "provisional_example_fail": "Professional is satisfied with current output quality ('My work product is where I want it to be — I don't feel I'm cutting corners')."
+            },
+            {
+              "id": "CC4.P2.O2",
+              "rationale": "Downstream impact multiplication proves that improved task output compounds rather than dissipates — making the value of AI assistance larger than the local time savings.",
+              "observable": "Downstream impact of improvement",
+              "observable_indicator": "The professional describes how better output on this task would meaningfully improve downstream decisions, processes, or outcomes — the value multiplies beyond the immediate task.",
+              "provisional_example_pass": "Professional explains 'If my market research was more thorough, our product team would make better feature decisions — last time I missed a competitor launch and we wasted a quarter building something redundant.'",
+              "provisional_example_fail": "Task output is consumed and discarded without downstream dependencies ('I file the report and nobody looks at it again')."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "Value Magnitude Potential is about HOW MUCH improvement scales — distinct from CC1 (which measures pain, not potential gain), CC3 (which measures structural compatibility, not value magnitude), and CC5 (which measures willingness, not potential).",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables assess statements about backlogs, batch constraints, satisficing gaps, and downstream impact — concrete information professionals readily provide about their capacity and quality constraints.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Grounded in Gupta & Kumar's (2026) production-function perspective from labor economics — measuring the responsiveness of output to new input (AI capability). The concept of output elasticity under augmentation comes from growth accounting methodology.",
+          "pass": true
+        },
+        "completeness": {
+          "rationale": "Covers both throughput scaling (doing more of the same) and quality frontier expansion (doing it better). These are the two distinct value creation modes for AI augmentation.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns split naturally along the throughput vs. quality axis — these represent genuinely different value propositions (speed vs. depth) that different AI interventions serve.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Without this CC, the metric would rank all painful-and-unsolved tasks equally. This dimension separates 'AI saves 5 minutes on a trivial task' from 'AI unlocks an entirely new quality level on a high-stakes deliverable' — the difference between marginal and transformative opportunity.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC5",
+      "contributing_personas": [
+        "knowledge_worker",
+        "automation_skeptic",
+        "ai_product_strategist"
+      ],
+      "rationale": "Three personas converged on adoption as a distinct construct that caps realizable value regardless of all other dimensions. The knowledge worker's 'Delegation Willingness' and the automation skeptic's 'Adoption Resistance' are two sides of the same coin — merged here as the professional's and organization's readiness to actually use AI for this task. The product strategist's 'verification economics' partially maps here (if you can't verify AI output efficiently, adoption fails).",
+      "name": "Adoption Readiness",
+      "definition": "The degree to which the professional is willing to delegate execution or judgment on the task to AI, and the degree to which organizational, trust, and identity barriers are low enough to permit actual uptake — assessed through delegation language, identity signals, and trust boundary descriptions.",
+      "sources_informed_by": [
+        "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce"
+      ],
+      "patterns": [
+        {
+          "id": "CC5.P1",
+          "name": "delegation_willingness",
+          "activation_rule": "Active when the professional expresses opinions about who or what should do the task, or when hypothetical automation scenarios are discussed. N/A when no ownership or delegation language appears in the artifact.",
+          "observables": [
+            {
+              "id": "CC5.P1.O1",
+              "rationale": "Explicit delegation desire is the strongest positive adoption signal — the professional spontaneously wishes something else would handle it.",
+              "observable": "Explicit delegation desire",
+              "observable_indicator": "The professional spontaneously expresses wanting something or someone else to handle the task — statements like 'I wish I never had to touch this again', 'this should be automated', or 'why am I the one doing this?'",
+              "provisional_example_pass": "Professional says unprompted: 'Honestly, if a bot could just generate these status updates from our Jira board, I would be thrilled — I add zero value doing it manually.'",
+              "provisional_example_fail": "Professional expresses ownership: 'I wouldn't want anyone else doing this — I need to see it myself to make sure it's right.'"
+            },
+            {
+              "id": "CC5.P1.O2",
+              "rationale": "Craft-protection language is the inverse signal — it reveals where the professional would resist automation even if technically feasible, capping the opportunity.",
+              "observable": "No craft-protection language",
+              "observable_indicator": "The professional does NOT use identity, expertise, or quality-control language to claim the task as uniquely requiring their personal judgment — absence of phrases like 'that requires my expertise', 'a machine can't understand the nuance', 'I need to do this myself'.",
+              "provisional_example_pass": "Professional describes the task as administrative overhead unrelated to their expertise: 'This is pure busywork — anyone could do it, it just takes time.'",
+              "provisional_example_fail": "Professional says 'This is where my 15 years of experience really matters — you can't just hand this off to a system, clients need to know a senior person reviewed it.'"
+            }
+          ]
+        },
+        {
+          "id": "CC5.P2",
+          "name": "trust_and_accountability_barriers",
+          "activation_rule": "Active when the professional discusses accountability, verification, or trust requirements for the task's output. N/A when no trust, accountability, or compliance context is mentioned.",
+          "observables": [
+            {
+              "id": "CC5.P2.O1",
+              "rationale": "Fast verification feasibility determines whether AI-assisted workflows are economically viable — if checking AI output takes as long as doing it manually, the opportunity is illusory.",
+              "observable": "Fast verification feasible",
+              "observable_indicator": "The professional can describe a method to check whether output for this task is correct that would take materially less time (at least 50% less) than performing the task from scratch — verification does not require redoing the work.",
+              "provisional_example_pass": "Professional says 'I can glance at the summary and check the totals against the source in about 2 minutes — writing it from scratch takes 20.'",
+              "provisional_example_fail": "Professional says 'The only way to know if it's right is to redo the analysis myself — there's no shortcut to checking this.'"
+            },
+            {
+              "id": "CC5.P2.O2",
+              "rationale": "Low personal accountability stakes reduce the risk of adoption — tasks where nobody gets blamed for AI errors are adopted faster than those with personal liability.",
+              "observable": "Low personal accountability stakes",
+              "observable_indicator": "The task output does NOT feed into decisions where personal attribution of who produced it matters (legal sign-offs, client-facing deliverables with named authors, compliance filings with individual accountability).",
+              "provisional_example_pass": "Professional describes internal operational output: 'It's just an internal summary for our team standup — nobody cares who wrote it.'",
+              "provisional_example_fail": "Professional says 'My name goes on this report to the board — if there's an error, I'm personally responsible and the CFO calls me directly.'"
+            },
+            {
+              "id": "CC5.P2.O3",
+              "rationale": "Positive prior automation experience predicts willingness — professionals who have successfully adopted AI/automation before are more likely to adopt again.",
+              "observable": "Prior positive automation experience",
+              "observable_indicator": "The professional references past automation or AI tools they adopted successfully and expresses openness to similar interventions — demonstrating they have a mental model of acceptable AI assistance.",
+              "provisional_example_pass": "Professional says 'I love what Grammarly does for my emails — if something could do the same thing for these data summaries, I'd use it in a heartbeat.'",
+              "provisional_example_fail": "Professional expresses blanket skepticism: 'Every tool we've tried has made things worse — I've given up on automation for this kind of work.'"
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "Adoption Readiness is about the PERSON and ORGANIZATION's willingness/ability to adopt AI — clearly distinct from CC3 (which is about the TASK's structural compatibility with AI). A task can be perfectly structured for AI but face adoption resistance from identity/trust barriers.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables assess language about delegation, ownership, verification, accountability, and prior experience — directly codable from interview transcripts and journals without requiring the judge to assess AI capabilities.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Informed by Shao et al. (2025) Human Agency Scale which quantifies preferred level of human involvement. The four-zone framework's distinction between 'Green Light' and 'Red Light' zones is essentially adoption readiness gating technical capability.",
+          "pass": true
+        },
+        "completeness": {
+          "rationale": "Covers both positive signals (willingness, desire, positive precedent) and negative barriers (craft protection, accountability stakes, verification economics). Two patterns separate the personal willingness dimension from the structural trust/accountability dimension.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns are warranted because delegation willingness (personal attitude) and trust/accountability barriers (structural constraints) can diverge — a professional may WANT to delegate but be prevented by compliance requirements, or be structurally free to delegate but unwilling.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "The automation skeptic validates this as critical — 'Even when pain is genuine and automation is technically feasible, I've seen dozens of initiatives die on the adoption floor.' Without this CC, the metric would overvalue technically-valid but practically-unrealizable opportunities.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CONF1",
+      "between": [
+        "survey_methodologist",
+        "qualitative_researcher"
+      ],
+      "issue": "The survey methodologist proposed meta-level measurement validity CCs (signal integrity, anchoring clarity, calibration grounding) as constituent concepts of AI Value Opportunity itself. The qualitative researcher implicitly treats these as methodological concerns external to the construct — their CCs focus on what can be coded from artifacts, not on whether responses are valid.",
+      "resolution_rationale": "The measurement validity concerns (response bias, strategic responding, calibration) are properties of the MEASUREMENT PROCESS, not dimensions of the CONSTRUCT being measured. They inform how to measure AI Value Opportunity validly but are not constituent parts of it. A task's AI value opportunity exists independent of whether a particular respondent reports it accurately.",
+      "resolution": "Survey methodologist's CCs are documented as methodological guidance (informing survey design and coding protocol) but not included as CCs in the concept spec. Their insights about strategic responding, anchoring, and calibration are captured as warnings in the judge's anti-bias guardrails.",
+      "dissent": [
+        {
+          "view_of": "survey_methodologist",
+          "position": "Measurement validity should be part of the construct — a score is meaningless without knowing whether the signal is trustworthy. Proposed 'Solution Dissatisfaction Signal Integrity' and 'Automation Candidacy Grounding' as explicit CCs that discount for response bias."
+        }
+      ]
+    },
+    {
+      "id": "CONF2",
+      "between": [
+        "automation_skeptic",
+        "ai_product_strategist"
+      ],
+      "issue": "The automation skeptic proposed 'Pain Authenticity' as a separate CC (discounting inflated pain reports). The product strategist treats pain measurement as straightforwardly valid if corroborated by behavioral evidence (workarounds, time estimates).",
+      "resolution_rationale": "Prefer the more observable framing: rather than creating a separate 'authenticity' CC requiring judges to assess sincerity, the authenticity concern is addressed by structuring CC1's observables to require BEHAVIORAL corroboration (quality degradation, workarounds) alongside stated affect. Observables that require only self-report (verbal complaints) are complemented by observables requiring demonstrated action — achieving authenticity checking within the CC structure rather than as a separate dimension.",
+      "resolution": "Pain Authenticity is not a separate CC. Instead, CC1 (Bottleneck Severity) includes both affect-based observables (stated pain) and behavior-based observables (quality degradation, effort-output disproportion) — requiring corroboration for the pattern to score high overall.",
+      "dissent": [
+        {
+          "view_of": "automation_skeptic",
+          "position": "Pain authenticity needs explicit scoring because behavioral corroboration doesn't catch all inflation — respondents can perform workarounds for the interviewer, and social desirability bias affects behavioral descriptions too. A separate CC would force judges to actively look for authenticity red flags."
+        }
+      ]
+    }
+  ],
+  "convergence": {
+    "converged": true,
+    "rounds_run": 2,
+    "delta_last_round": 0,
+    "open_contradictions": [],
+    "warnings": []
+  },
+  "version": "1.0",
+  "generated_by": "delphi-synthesis v1"
+}

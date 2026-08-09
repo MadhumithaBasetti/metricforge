@@ -1,0 +1,18 @@
+{
+  "scenario": "simulated_user",
+  "samples": 50,
+  "seed": 42,
+  "archetype_counts": {
+    "high_quality": 5,
+    "goal_drift": 5,
+    "fabricated_context": 5,
+    "ignores_question": 5,
+    "simulation_tell": 5,
+    "persona_mismatch": 5,
+    "information_dump": 5,
+    "premature_satisfaction": 5,
+    "no_redirect": 5,
+    "no_pushback": 5
+  },
+  "hidden_targets_are_prompt_excluded": true
+}

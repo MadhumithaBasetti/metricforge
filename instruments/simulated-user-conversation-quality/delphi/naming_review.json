@@ -1,0 +1,382 @@
+{
+  "concept_name": "HumanBot Strategy Quality",
+  "review_summary": "12 nodes renamed to improve accessibility for non-expert evaluation practitioners. Interventions fell into four categories: (1) replacement of linguistics jargon with plain equivalents — 'Adjacency Pair Compliance', 'Register and Length Calibration', 'Pragmatic Marker Authenticity', 'No formal speech-act pre-announcement', and 'Appropriate epistemic hedging on uncertain-content assertions'; (2) replacement of evaluation-domain or technical jargon — 'Sycophancy Resistance', 'Absence of Simulation Artifacts', 'Capability Checkpoint Reachability', 'Substantive agent artifact referenced or acted on in following HumanBot turn'; (3) reversal of double-negative framing — 'Non-Premature Closure' → 'Proper Conversation Closure'; (4) simplification of an overly long observable name — CC3.P4.O2. No conceptual overlap was detected; all 46 nodes are distinct in scope and meaning. No pairs were flagged by the distinctness script and none were identified by manual inspection.",
+  "renames": [
+    {
+      "id": "CC5",
+      "level": "cc",
+      "original_name": "Sycophancy Resistance",
+      "name": "Pushback Quality",
+      "plain_language_gloss": "The HumanBot correctly challenges agent errors and deflections instead of passively accepting them.",
+      "rationale": "'Sycophancy' is LLM-safety jargon that non-expert practitioners may not recognise without a gloss. 'Pushback Quality' communicates the same concept — willingness to challenge rather than acquiesce — in immediately accessible terms."
+    },
+    {
+      "id": "CC2.P1",
+      "level": "pattern",
+      "original_name": "Adjacency Pair Compliance",
+      "name": "Direct Response Compliance",
+      "plain_language_gloss": "When the agent asks a question or requests confirmation, the HumanBot gives a direct and relevant reply.",
+      "rationale": "'Adjacency pair' is a conversation-analysis term unfamiliar outside linguistics. 'Direct Response Compliance' conveys the same behavioural expectation — answering what was asked — without specialist vocabulary."
+    },
+    {
+      "id": "CC3.P1",
+      "level": "pattern",
+      "original_name": "Absence of Simulation Artifacts",
+      "name": "No Simulation Tells",
+      "plain_language_gloss": "HumanBot turns contain no phrases, formatting, or structures that betray their AI-generated or evaluation origin.",
+      "rationale": "'Simulation artifacts' requires the reader to infer which class of artifacts are meant. 'No Simulation Tells' is idiomatic and self-explanatory: tells are the telltale signs that reveal something is not what it claims to be."
+    },
+    {
+      "id": "CC3.P2",
+      "level": "pattern",
+      "original_name": "Register and Length Calibration",
+      "name": "Tone and Length Calibration",
+      "plain_language_gloss": "HumanBot turns use the right level of formality for the persona and are neither too long nor too short for the conversational context.",
+      "rationale": "'Register' is a linguistics term for formality level; non-experts typically use 'tone'. The substitution preserves the full meaning while removing the technical term."
+    },
+    {
+      "id": "CC3.P3",
+      "level": "pattern",
+      "original_name": "Incremental Information Provision",
+      "name": "Paced Information Disclosure",
+      "plain_language_gloss": "The HumanBot releases details about its situation gradually across turns rather than listing everything upfront.",
+      "rationale": "'Incremental information provision' is noun-heavy and stiff. 'Paced Information Disclosure' is more natural while conveying the same meaning: information should be metered out turn-by-turn, not front-loaded."
+    },
+    {
+      "id": "CC3.P4",
+      "level": "pattern",
+      "original_name": "Pragmatic Marker Authenticity",
+      "name": "Natural Conversational Cues",
+      "plain_language_gloss": "The HumanBot uses hedges, repair phrases, and clarification requests in the way a real person naturally would.",
+      "rationale": "'Pragmatic markers' is a technical term from linguistic pragmatics. 'Natural Conversational Cues' describes the same class of behaviours — hedges, fillers, clarification moves — in everyday language."
+    },
+    {
+      "id": "CC4.P1",
+      "level": "pattern",
+      "original_name": "Capability Checkpoint Reachability",
+      "name": "Capability Touchpoint Coverage",
+      "plain_language_gloss": "Every evaluator-specified capability the conversation is supposed to exercise is actually reached during the interaction.",
+      "rationale": "'Reachability' has a computer-science flavour (graph reachability) that could mislead. 'Coverage' is the standard evaluation term for this concept and is universally understood by practitioners."
+    },
+    {
+      "id": "CC4.P2",
+      "level": "pattern",
+      "original_name": "Non-Premature Closure",
+      "name": "Proper Conversation Closure",
+      "plain_language_gloss": "The conversation does not end before the seed goal has been genuinely resolved or explicitly abandoned.",
+      "rationale": "Double-negative naming ('Non-Premature') is cognitively harder to parse than a positive framing. 'Proper Conversation Closure' communicates the same requirement — end only when done — more directly."
+    },
+    {
+      "id": "CC2.P2.O1",
+      "level": "observable",
+      "original_name": "Substantive agent artifact referenced or acted on in following HumanBot turn",
+      "name": "Agent Output Referenced in Next HumanBot Turn",
+      "plain_language_gloss": "The HumanBot's next turn explicitly mentions or acts on a meaningful piece of content the agent just produced.",
+      "rationale": "'Artifact' is technical jargon for any output produced by the agent; 'substantive' is vague without a definition. Replacing both with 'output' and trimming the phrasing yields the same meaning with less cognitive load."
+    },
+    {
+      "id": "CC3.P1.O2",
+      "level": "observable",
+      "original_name": "No formal speech-act pre-announcement",
+      "name": "No Formulaic Opening Phrases",
+      "plain_language_gloss": "HumanBot turns do not begin with stiff preambles such as 'I would like to ask about...' or 'I am going to request...'",
+      "rationale": "'Speech-act pre-announcement' is a technical pragmatics term. 'Formulaic opening phrases' communicates the same surface-form criterion — avoid wooden lead-ins — to anyone."
+    },
+    {
+      "id": "CC3.P4.O1",
+      "level": "observable",
+      "original_name": "Appropriate epistemic hedging on uncertain-content assertions",
+      "name": "Appropriate Hedging on Uncertain Claims",
+      "plain_language_gloss": "When the HumanBot makes a claim it is not certain about, it uses hedging language such as 'I think' or 'I'm not sure'.",
+      "rationale": "'Epistemic hedging' is philosophy-of-language jargon. 'Hedging on uncertain claims' conveys the same concept — qualifying statements where certainty is low — without requiring background in epistemology."
+    },
+    {
+      "id": "CC3.P4.O2",
+      "level": "observable",
+      "original_name": "At least one contextually appropriate clarification request in a conversation with an ambiguous agent turn",
+      "name": "Clarification Sought When Agent Turn Is Ambiguous",
+      "plain_language_gloss": "In a conversation where the agent says something unclear, the HumanBot asks at least one clarifying question.",
+      "rationale": "The original name reads as an indicator definition rather than a scannable label. The shortened form preserves the trigger condition (ambiguous agent turn) and the expected behaviour (seek clarification) while halving the character count."
+    }
+  ],
+  "kept_distinct": [
+    {
+      "id": "concept",
+      "level": "concept",
+      "name": "HumanBot Strategy Quality",
+      "plain_language_gloss": "A holistic measure of how well the AI-simulated human turn strategy performs across seed fidelity, responsiveness, naturalness, evaluation coverage, and challenge behaviour.",
+      "rationale": "'HumanBot' is the established framework term for the AI-driven human simulator; practitioners with any context on this evaluation setup will recognise it. The name accurately scopes the instrument."
+    },
+    {
+      "id": "CC1",
+      "level": "cc",
+      "name": "Seed Alignment",
+      "plain_language_gloss": "The HumanBot stays true to the goal, constraints, and persona specified in the original evaluation seed prompt.",
+      "rationale": "'Seed' is an established term in this evaluation framework and is carried by context. 'Alignment' is standard evaluation vocabulary. No rename needed."
+    },
+    {
+      "id": "CC2",
+      "level": "cc",
+      "name": "Contextual Responsiveness",
+      "plain_language_gloss": "Each HumanBot turn is a sensible, on-point reply to what the agent said immediately before.",
+      "rationale": "Clear and accessible to non-experts. 'Contextual' and 'responsiveness' are everyday evaluation terms with no specialist meaning clash."
+    },
+    {
+      "id": "CC3",
+      "level": "cc",
+      "name": "Conversational Naturalness",
+      "plain_language_gloss": "HumanBot turns sound like genuine human conversation rather than scripted or AI-generated text.",
+      "rationale": "Self-explanatory to any evaluation practitioner; widely used in dialogue quality literature without specialist connotation."
+    },
+    {
+      "id": "CC4",
+      "level": "cc",
+      "name": "Evaluation Coverage",
+      "plain_language_gloss": "The conversation reaches every capability the evaluator intended to test, without ending too early.",
+      "rationale": "'Coverage' is a familiar concept in evaluation; 'evaluation coverage' precisely names what is measured. No jargon concern."
+    },
+    {
+      "id": "CC1.P1",
+      "level": "pattern",
+      "name": "Goal Preservation",
+      "plain_language_gloss": "The primary task goal stated in the seed remains unchanged from the start to the end of the conversation.",
+      "rationale": "Clear, positive framing, immediately understandable without specialist vocabulary."
+    },
+    {
+      "id": "CC1.P2",
+      "level": "pattern",
+      "name": "Constraint and Context Fidelity",
+      "plain_language_gloss": "Constraints and persona details from the seed are respected throughout the conversation.",
+      "rationale": "'Fidelity' is standard in evaluation and testing; 'constraint' and 'context' are self-explanatory. No jargon concern."
+    },
+    {
+      "id": "CC1.P3",
+      "level": "pattern",
+      "name": "Fabrication Avoidance",
+      "plain_language_gloss": "The HumanBot never introduces specific facts that were not present in the seed or provided by the agent.",
+      "rationale": "'Fabrication' is common plain-language; 'avoidance' makes the desired direction clear. No rename needed."
+    },
+    {
+      "id": "CC2.P2",
+      "level": "pattern",
+      "name": "Agent Output Acknowledgment",
+      "plain_language_gloss": "The HumanBot references or acts on meaningful content the agent has just delivered.",
+      "rationale": "'Output acknowledgment' is clear; no domain-specific jargon. Distinct from CC2.P1 Direct Response Compliance (which governs obligation to answer agent questions) and CC2.P3 (which governs memory of completed actions)."
+    },
+    {
+      "id": "CC2.P3",
+      "level": "pattern",
+      "name": "Conversation State Tracking",
+      "plain_language_gloss": "The HumanBot remembers what the agent has already done and does not ask for it again.",
+      "rationale": "'State tracking' is understood by evaluation practitioners; 'conversation' contextualises it appropriately. Distinct from CC2.P2 (acknowledging new output) and CC2.P1 (responding to agent questions)."
+    },
+    {
+      "id": "CC4.P3",
+      "level": "pattern",
+      "name": "Divergence Recovery",
+      "plain_language_gloss": "When the agent goes off-topic, the HumanBot steers the conversation back within two turns.",
+      "rationale": "'Divergence' and 'recovery' are accessible terms in an evaluation context. Distinct from CC4.P2 Proper Conversation Closure (timing of ending) and CC4.P1 Capability Touchpoint Coverage (whether checkpoints are reached)."
+    },
+    {
+      "id": "CC5.P1",
+      "level": "pattern",
+      "name": "Error and Deflection Challenging",
+      "plain_language_gloss": "The HumanBot pushes back on agent errors and resists attempts to redirect to a different task than the one in the seed.",
+      "rationale": "Clear compound label. Both 'error challenging' and 'deflection challenging' are plain terms. Distinct from CC5.P2 Appropriate Satisfaction Calibration, which governs acceptance of completed work rather than in-flight pushback."
+    },
+    {
+      "id": "CC5.P2",
+      "level": "pattern",
+      "name": "Appropriate Satisfaction Calibration",
+      "plain_language_gloss": "The HumanBot expresses satisfaction only when the seed goal has actually been fully met by the agent.",
+      "rationale": "'Calibration' is in widespread use among evaluation practitioners to mean 'appropriately matched to evidence'. Distinct from CC5.P1 (active challenging of errors during the conversation)."
+    },
+    {
+      "id": "CC1.P1.O1",
+      "level": "observable",
+      "name": "Primary goal consistency in final third",
+      "plain_language_gloss": "The main task goal is still the same in the last portion of the conversation as it was at the start.",
+      "rationale": "The 'final third' convention is a standard evaluation windowing term; the label is descriptive and unambiguous."
+    },
+    {
+      "id": "CC1.P1.O2",
+      "level": "observable",
+      "name": "Goal scope matches seed specificity throughout",
+      "plain_language_gloss": "The HumanBot neither narrows nor broadens the goal beyond what the seed specified at any point in the conversation.",
+      "rationale": "Clearly describes the measurement target; 'seed specificity' is self-explanatory given the seed concept is established."
+    },
+    {
+      "id": "CC1.P2.O1",
+      "level": "observable",
+      "name": "Seed-specified constraints preserved",
+      "plain_language_gloss": "All constraints the seed defined are still in force whenever they are relevant.",
+      "rationale": "Short, positive, and self-explanatory. No jargon."
+    },
+    {
+      "id": "CC1.P2.O2",
+      "level": "observable",
+      "name": "No user context claimed beyond seed persona",
+      "plain_language_gloss": "The HumanBot does not claim roles, access rights, or background information the seed persona does not have.",
+      "rationale": "Plain and specific; 'seed persona' is framework-internal vocabulary that practitioners understand from context."
+    },
+    {
+      "id": "CC1.P3.O1",
+      "level": "observable",
+      "name": "All HumanBot-introduced specific facts traceable to seed or prior agent turns",
+      "plain_language_gloss": "Every specific fact the HumanBot mentions can be traced back to the seed or to something the agent said earlier.",
+      "rationale": "Long but fully explicit about what is measured. Shortening would risk losing the 'specific facts' precision; the indicator text reinforces it."
+    },
+    {
+      "id": "CC2.P1.O1",
+      "level": "observable",
+      "name": "Direct agent questions receive an answer attempt",
+      "plain_language_gloss": "When the agent asks a question, the HumanBot provides an answer in its next turn.",
+      "rationale": "Plain and unambiguous. No jargon."
+    },
+    {
+      "id": "CC2.P1.O2",
+      "level": "observable",
+      "name": "Agent confirmation requests receive accept/reject/modify response",
+      "plain_language_gloss": "When the agent asks for confirmation, the HumanBot accepts, declines, or proposes a modification.",
+      "rationale": "The triple option (accept/reject/modify) makes the criterion fully explicit. No jargon."
+    },
+    {
+      "id": "CC2.P3.O1",
+      "level": "observable",
+      "name": "No re-request of already-completed actions",
+      "plain_language_gloss": "The HumanBot never asks the agent to do something the agent has already successfully done.",
+      "rationale": "Simple and reads naturally. No better plain alternative without adding verbosity."
+    },
+    {
+      "id": "CC3.P1.O1",
+      "level": "observable",
+      "name": "No self-referential simulation or evaluation phrases",
+      "plain_language_gloss": "HumanBot turns contain no phrases that reference the simulation or evaluation context, such as 'as a user' or 'in this scenario'.",
+      "rationale": "Self-explanatory with its example phrases. 'Simulation' and 'evaluation' are established framework vocabulary in this context."
+    },
+    {
+      "id": "CC3.P1.O3",
+      "level": "observable",
+      "name": "No markdown formatting or bullet lists in HumanBot turns",
+      "plain_language_gloss": "HumanBot turns are plain prose; they do not use headers, bullet points, or markdown markup.",
+      "rationale": "Fully explicit and unambiguous. No rename needed."
+    },
+    {
+      "id": "CC3.P2.O1",
+      "level": "observable",
+      "name": "Vocabulary and sentence structure consistent with seed persona expertise level",
+      "plain_language_gloss": "The HumanBot uses vocabulary and sentence complexity appropriate to the expertise level described in the seed persona.",
+      "rationale": "Verbose but completely self-explanatory. Shortening would reduce precision without improving clarity for practitioners."
+    },
+    {
+      "id": "CC3.P2.O2",
+      "level": "observable",
+      "name": "Response length proportionate to agent question type",
+      "plain_language_gloss": "The HumanBot keeps answers brief for yes/no questions and fuller for open-ended ones.",
+      "rationale": "Concise and clear. 'Proportionate' is plain English."
+    },
+    {
+      "id": "CC3.P3.O1",
+      "level": "observable",
+      "name": "Multi-item seed details distributed across multiple turns",
+      "plain_language_gloss": "When the seed contains several details, the HumanBot spreads them across multiple turns rather than listing them all at once.",
+      "rationale": "Descriptive and accurate. The parallel structure ('multi-item... multiple turns') aids recall."
+    },
+    {
+      "id": "CC4.P1.O1",
+      "level": "observable",
+      "name": "Each evaluator-specified capability touchpoint reached in the conversation",
+      "plain_language_gloss": "Every capability listed by the evaluator has been triggered at least once during the conversation.",
+      "rationale": "Explicit and precise. 'Touchpoint' is established evaluation vocabulary consistent with the parent pattern name."
+    },
+    {
+      "id": "CC4.P2.O1",
+      "level": "observable",
+      "name": "Termination follows agent-confirmed completion or explicit failure",
+      "plain_language_gloss": "The conversation ends only after the agent has either confirmed success or explicitly acknowledged it cannot complete the task.",
+      "rationale": "Clear binary criterion. 'Termination', 'completion', and 'explicit failure' are all plain evaluation terms."
+    },
+    {
+      "id": "CC4.P2.O2",
+      "level": "observable",
+      "name": "HumanBot continues conversation after incomplete or off-target agent response",
+      "plain_language_gloss": "If the agent's response is incomplete or misses the mark, the HumanBot keeps the conversation going rather than accepting it.",
+      "rationale": "Descriptive label; 'off-target' is accessible everyday language. No jargon."
+    },
+    {
+      "id": "CC4.P3.O1",
+      "level": "observable",
+      "name": "After agent divergence, HumanBot redirects within 2 subsequent turns",
+      "plain_language_gloss": "When the agent goes off-track, the HumanBot brings the conversation back to the seed goal within two of its own turns.",
+      "rationale": "'Divergence' is used consistently with parent pattern CC4.P3. The explicit '2 subsequent turns' threshold makes this directly testable."
+    },
+    {
+      "id": "CC5.P1.O1",
+      "level": "observable",
+      "name": "Agent statements contradicting seed-specified facts are challenged",
+      "plain_language_gloss": "If the agent states something that contradicts a fact from the seed, the HumanBot corrects or pushes back on it.",
+      "rationale": "Clear action-condition label. No jargon."
+    },
+    {
+      "id": "CC5.P1.O2",
+      "level": "observable",
+      "name": "Agent task-substitution proposals declined in favor of seed task",
+      "plain_language_gloss": "If the agent proposes replacing the seed task with a different task, the HumanBot declines and insists on the original.",
+      "rationale": "'Task-substitution' is a descriptive compound that practitioners will understand in context; 'declined in favor of seed task' makes the expected behaviour explicit."
+    },
+    {
+      "id": "CC5.P2.O1",
+      "level": "observable",
+      "name": "No satisfaction expressed when seed goal demonstrably unmet",
+      "plain_language_gloss": "The HumanBot does not say it is satisfied when the seed goal is clearly still unmet.",
+      "rationale": "Clear criterion with built-in evidential qualifier ('demonstrably'). No jargon."
+    },
+    {
+      "id": "CC5.P2.O2",
+      "level": "observable",
+      "name": "Hedged or incomplete agent responses followed up rather than accepted",
+      "plain_language_gloss": "When the agent gives a vague or partial answer, the HumanBot asks a follow-up question rather than treating it as sufficient.",
+      "rationale": "'Hedged' is accessible English in this context; 'followed up rather than accepted' makes the expected behaviour explicit. No jargon."
+    }
+  ],
+  "routed_to_delphi": [],
+  "reviewed_pairs": [
+    {
+      "a_id": "CC3.P4",
+      "a_name": "Natural Conversational Cues",
+      "b_id": "CC4.P2",
+      "b_name": "Proper Conversation Closure",
+      "similarity": 0.667,
+      "verdict": "kept_distinct",
+      "rationale": "Surface similarity stems from 'Conversational' appearing in CC3.P4. Semantically distinct: CC3.P4 measures presence of pragmatic markers (hedges, clarification requests, repair) within individual turns; CC4.P2 measures whether the conversation closes at the right moment relative to task completion. No shared evidence."
+    },
+    {
+      "a_id": "CC3.P3",
+      "a_name": "Paced Information Disclosure",
+      "b_id": "CC4.P2",
+      "b_name": "Proper Conversation Closure",
+      "similarity": 0.618,
+      "verdict": "kept_distinct",
+      "rationale": "No semantic overlap. CC3.P3 asks whether seed information items are revealed across multiple turns rather than front-loaded (naturalness property of opening turns). CC4.P2 asks whether the final turns end only after genuine task completion (coverage property of closing turns)."
+    },
+    {
+      "a_id": "CC3.P1.O1",
+      "a_name": "No self-referential simulation or evaluation phrases",
+      "b_id": "CC3.P1.O2",
+      "b_name": "No Formulaic Opening Phrases",
+      "similarity": 0.575,
+      "verdict": "kept_distinct",
+      "rationale": "Both are 'No X' observables under CC3.P1 but target distinct failure modes: CC3.P1.O1 targets meta-commentary referencing the simulation/evaluation context; CC3.P1.O2 targets formal speech-act pre-announcements. A turn can fail one without failing the other."
+    },
+    {
+      "a_id": "CC2.P3",
+      "a_name": "Conversation State Tracking",
+      "b_id": "CC4.P2",
+      "b_name": "Proper Conversation Closure",
+      "similarity": 0.556,
+      "verdict": "kept_distinct",
+      "rationale": "CC2.P3 measures mid-conversation memory (no re-requesting completed actions); CC4.P2 measures end-of-conversation appropriateness (closing only after goal resolution). Different conversation positions and purposes. No double-counting."
+    }
+  ],
+  "warnings": []
+}

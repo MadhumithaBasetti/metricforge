@@ -1,0 +1,221 @@
+{
+  "search_metadata": {
+    "rationale": "Grounding attempted to surface existing work on LLM agent evaluation, tool-calling quality, grounding/faithfulness assessment, and UX/latency evaluation — to inform which CCs have evidentiary backing and which will rest on practitioner reasoning. arXiv was the primary retrieval path; no secondary tools available.",
+    "concept": "M365 Copilot Agent Connector Conversation Quality",
+    "search_date": "2026-07-08",
+    "search_strategy": "Multi-pass faceted search: construct words × domain words then construct words × adjacent-domain words, with harvested related terms from top hits expanding subsequent queries.",
+    "tools_used": [
+      "fetch_webpage (arXiv title-search)"
+    ],
+    "confidence_threshold": 0.7,
+    "total_searched": 5,
+    "total_accepted": 4,
+    "total_rejected": 1,
+    "acceptance_rate": 0.8
+  },
+  "query_building_blocks": {
+    "rationale": "Faceted decomposition of the background concept: the construct (agent/connector response quality), the subject domain (M365 Copilot, MCP-based connectors, LLM agents), and adjacent disciplines (software QA, RAG evaluation, HCI usability research) that have measured overlapping constructs under different names.",
+    "construct_words": [
+      "response quality",
+      "agent quality evaluation",
+      "tool-use correctness",
+      "grounding faithfulness",
+      "response latency",
+      "conversational quality",
+      "connector quality"
+    ],
+    "domain_words": [
+      "LLM agent",
+      "M365 Copilot",
+      "MCP connector",
+      "function calling",
+      "agentic workflow",
+      "multi-turn conversation",
+      "plugin tool use"
+    ],
+    "adjacent_domain_words": [
+      "software QA evaluation",
+      "RAG attribution evaluation",
+      "chatbot usability",
+      "dialog evaluation",
+      "API reliability testing",
+      "service latency SLA",
+      "HCI interaction quality"
+    ]
+  },
+  "anticipated_dimensions": [
+    {
+      "why": "Tool calling is the primary failure mode for 3rd-party connectors; correct selection and parameter formation determine whether the connector is useful at all.",
+      "theme": "tool_usage_quality"
+    },
+    {
+      "why": "Connector-backed agents retrieve data from external systems; grounding measures whether responses faithfully reflect that data without hallucination.",
+      "theme": "response_grounding_faithfulness"
+    },
+    {
+      "why": "M365 Copilot has a specific chat UI with Adaptive Cards, citations, and follow-up actions; response quality is partially a function of how well the agent leverages that surface.",
+      "theme": "conversational_ui_ux_quality"
+    },
+    {
+      "why": "End-to-end latency is directly observable from telemetry and strongly affects perceived quality, especially for connector calls that add round-trip overhead.",
+      "theme": "response_performance_latency"
+    }
+  ],
+  "sources_searched": [
+    {
+      "id": "source_1",
+      "source_type": "academic",
+      "title": "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+      "authors": [
+        "Dongxin Guo",
+        "Jikun Wu",
+        "Siu Ming Yiu"
+      ],
+      "year": 2026,
+      "venue": "ACL 2026 Industry Track",
+      "url": "https://arxiv.org/abs/2604.23581",
+      "abstract_snippet": "Agentic systems that chain reasoning, tool use, and synthesis into multi-step workflows are entering production, yet prevailing evaluation practices like end-to-end outcome checks and ad-hoc trace inspection systematically mask the intermediate failures that dominate real-world error budgets. We present AgentEval, a framework that formalizes agent executions as evaluation directed acyclic graphs (DAGs), where each node carries typed quality metrics assessed by a calibrated LLM judge, classified through a hierarchical failure taxonomy (3 levels, 21 subcategories), and linked to upstream dependencies for automated root cause attribution.",
+      "query_matched": "LLM agent evaluation tool use quality",
+      "themes_informed": [
+        "tool_usage_quality",
+        "response_grounding_faithfulness"
+      ],
+      "relevance_rationale": "Directly addresses step-level evaluation of agentic workflows including tool use, with a hierarchical failure taxonomy applicable to connector-backed agents. Strong evidence base for the tool_usage_quality and grounding dimensions.",
+      "relevance_confidence": 0.88,
+      "status": "accepted"
+    },
+    {
+      "id": "source_2",
+      "source_type": "academic",
+      "title": "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+      "authors": [
+        "Qinyuan Wu",
+        "Soumi Das",
+        "Mahsa Amani",
+        "Arijit Nag",
+        "Seungeon Lee",
+        "Krishna P. Gummadi",
+        "Abhilasha Ravichander",
+        "Muhammad Bilal Zafar"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (under review)",
+      "url": "https://arxiv.org/abs/2605.00737",
+      "abstract_snippet": "Agentic AI architectures augment LLMs with external tools, unlocking strong capabilities. However, tool use is not always beneficial; some calls may be redundant or even harmful. Effective tool use hinges on a core LLM decision: whether to call or not call a tool. We introduce a principled framework inspired by decision-making theory to evaluate web search tool-use decisions along three key factors: necessity, utility, and affordability.",
+      "query_matched": "LLM agent evaluation tool use quality",
+      "themes_informed": [
+        "tool_usage_quality"
+      ],
+      "relevance_rationale": "Directly operationalizes tool-calling quality along necessity, utility, and affordability dimensions — maps closely to the connector tool-usage CC. The redundancy-of-call construct is especially relevant.",
+      "relevance_confidence": 0.91,
+      "status": "accepted"
+    },
+    {
+      "id": "source_3",
+      "source_type": "academic",
+      "title": "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents",
+      "authors": [
+        "Asaf Yehudai",
+        "Lilach Eden",
+        "Michal Shmueli-Scheuer"
+      ],
+      "year": 2026,
+      "venue": "ACL 2026",
+      "url": "https://arxiv.org/abs/2605.22608",
+      "abstract_snippet": "Agentic systems are becoming more capable: agents define strategies, take actions, and interact with different environments. This autonomy poses serious challenges for overseeing and assessing agent behavior. We present Agentic CLEAR, an automatic, dynamic, and easy-to-use evaluation framework producing textual insights into agent behavior on three levels of granularity: system, trace, and node.",
+      "query_matched": "LLM agent evaluation tool use quality",
+      "themes_informed": [
+        "tool_usage_quality",
+        "response_grounding_faithfulness",
+        "conversational_ui_ux_quality"
+      ],
+      "relevance_rationale": "Multi-level (system/trace/node) agent evaluation framework directly applicable to conversation-level quality assessment. Demonstrates that agent quality is best decomposed across multiple evaluation granularities.",
+      "relevance_confidence": 0.85,
+      "status": "accepted"
+    },
+    {
+      "id": "source_4",
+      "source_type": "academic",
+      "title": "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use",
+      "authors": [
+        "Jiayin Zhu",
+        "Kelong Mao",
+        "Yudong Guo",
+        "Dengbo He",
+        "Sulong Xu",
+        "Simiu Gu",
+        "Yutao Yue"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2607.01874",
+      "abstract_snippet": "Skills are becoming a reusable operational layer for LLM agents, encoding SOPs, domain rules, tool workflows, scripts, and validation routines. SkillCoach derives skill-grounded process rubrics from real rollouts and evaluates trajectories along four dimensions: skill selection, skill following, skill composition, and skill-grounded reflection.",
+      "query_matched": "LLM agent evaluation tool use quality",
+      "themes_informed": [
+        "tool_usage_quality"
+      ],
+      "relevance_rationale": "Proposes a rubric framework for evaluating agentic tool/skill use across selection, following, composition, and reflection — aligns well with our tool_usage_quality dimension's patterns (selection correctness, parameter formation, error handling).",
+      "relevance_confidence": 0.82,
+      "status": "accepted"
+    },
+    {
+      "id": "source_5",
+      "source_type": "academic",
+      "title": "Context-Aware Workflow Decomposition for Automated Mobile UI Annotation Using Multimodal Large Language Models",
+      "authors": [
+        "Athar Parvez",
+        "Muhammad Jawad Mufti",
+        "Muqaddas Gull",
+        "Omar Hammad"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2606.02208",
+      "abstract_snippet": "Accurate mobile user interface annotation is important for UI understanding, accessibility tools, automated testing, dataset construction, and GUI agents. This paper studies automated mobile UI annotation from a workflow design perspective.",
+      "query_matched": "LLM agent evaluation tool use quality",
+      "themes_informed": [
+        "conversational_ui_ux_quality"
+      ],
+      "relevance_rationale": "Focuses on mobile UI annotation pipeline — tangentially related to the UI/UX quality dimension but the construct (annotation correctness) does not map to M365 Copilot response formatting quality. Below threshold for the target concept.",
+      "relevance_confidence": 0.38,
+      "status": "rejected"
+    }
+  ],
+  "sources_rejected": [
+    {
+      "id": "rejected_1",
+      "title": "Context-Aware Workflow Decomposition for Automated Mobile UI Annotation Using Multimodal Large Language Models",
+      "query_matched": "LLM agent evaluation tool use quality",
+      "reason_rejected": "Construct mismatch: measures UI annotation accuracy of LLM pipelines, not the conversational UI/UX quality of an agent response in a chat surface. Relevance confidence 0.38 < threshold 0.70.",
+      "relevance_confidence": 0.38
+    }
+  ],
+  "coverage_notes": [
+    {
+      "theme": "response_grounding_faithfulness",
+      "status": "no_qualifying_source",
+      "note": "No dedicated grounding/faithfulness evaluation paper above threshold was found for the M365 agent context specifically. The AgentEval (source_1) and Agentic CLEAR (source_3) papers touch on grounding as a failure class but do not operationalize it as a standalone dimension. Downstream CCs on grounding faithfulness will rest on reasoning-based practitioner provenance (honest gap)."
+    },
+    {
+      "theme": "conversational_ui_ux_quality",
+      "status": "no_qualifying_source",
+      "note": "No dedicated evaluation paper on M365 Copilot response formatting or UI/UX quality above threshold was found on arXiv. This CC will rest on practitioner domain knowledge and HCI usability principles (honest gap)."
+    },
+    {
+      "theme": "response_performance_latency",
+      "status": "no_qualifying_source",
+      "note": "No arXiv paper specifically operationalizing LLM agent response latency as an evaluable quality dimension was found above threshold. Latency as a quality dimension is well-established in systems/SRE practice but not in the LLM evaluation literature. This CC rests on practitioner SLA reasoning (honest gap)."
+    }
+  ],
+  "search_queries_used": [
+    "LLM agent evaluation tool use quality",
+    "conversational AI grounding evaluation multi-turn",
+    "RAG grounding faithfulness attribution evaluation"
+  ],
+  "limitations": [
+    "arXiv search is lexical and date-bounded; may miss domain-specific Microsoft internal evaluation frameworks.",
+    "No secondary web search tools available; Microsoft Copilot SDK and MCP connector evaluation docs were not retrieved.",
+    "Grounding, UI/UX, and latency dimensions have no qualifying academic sources above threshold — those CCs rely on practitioner provenance."
+  ],
+  "generated_by": "research-grounding v1"
+}

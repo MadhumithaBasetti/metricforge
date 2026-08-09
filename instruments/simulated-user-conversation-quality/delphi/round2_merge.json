@@ -1,0 +1,109 @@
+{
+  "round": 2,
+  "inputs": "All 7 round1/persona_*.json proposals collected: p_evaluation_engineer, p_measurement_theorist, p_transcript_analyst, p_evaluator_stakeholder, p_adversarial_researcher, p_goal_dialogue_researcher, p_sociolinguist.",
+
+  "step1_align": "Cross-persona CCs clustered by MEANING across all 7 proposals. Total proposed CCs: 22 (4 + 3 + 3 + 4 + 4 + 3 + 3). Clustered into 5 distinct semantic groups and assigned stable IDs CC1–CC5.",
+
+  "step2_classify": [
+    {
+      "cluster": "Goal / seed intent alignment — the HumanBot stays on the right task",
+      "classification": "duplicate (merge)",
+      "result_id": "CC1",
+      "contributing_personas": ["p_evaluation_engineer", "p_measurement_theorist", "p_evaluator_stakeholder", "p_adversarial_researcher", "p_goal_dialogue_researcher"],
+      "merged_from": [
+        "p_evaluation_engineer: Seed Intent Fidelity",
+        "p_measurement_theorist: Semantic Goal Fidelity",
+        "p_evaluator_stakeholder: Seed Intent Anchoring + Scope Containment",
+        "p_adversarial_researcher: Seed-Intent Anchoring Stability + Confabulatory Gap-Filling Avoidance",
+        "p_goal_dialogue_researcher: Goal State Fidelity + Goal Persistence Under Agent Deviation"
+      ],
+      "merge_rationale": "All these CCs ask the same question: does the HumanBot remain grounded to the evaluator-specified seed intent — in goal, constraints, persona, and factual content — throughout the conversation? The scope-containment and fabrication-avoidance sub-dimensions (from p_evaluator_stakeholder and p_adversarial_researcher) are folded in as patterns (CC1.P3 and CC1.P4) because fabrication and scope creep are both violations of seed groundedness, not a separate construct. Goal persistence (p_goal_dialogue_researcher) maps to CC1.P1 Goal Preservation. UGST-style goal state tracking maps to observables of CC1.P1 and CC1.P2."
+    },
+    {
+      "cluster": "Contextual responsiveness — each HumanBot turn reacts coherently to the preceding agent turn",
+      "classification": "duplicate (merge)",
+      "result_id": "CC2",
+      "contributing_personas": ["p_evaluation_engineer", "p_measurement_theorist", "p_transcript_analyst", "p_sociolinguist"],
+      "merged_from": [
+        "p_evaluation_engineer: Turn-Level Coherence",
+        "p_measurement_theorist: Contextual Responsiveness",
+        "p_transcript_analyst: Illocutionary Coherence with Preceding Agent Turn",
+        "p_sociolinguist: Adjacency Pair Compliance + Gricean Pragmatic Compliance (Topical Cohesion pattern)"
+      ],
+      "merge_rationale": "All these CCs measure whether the HumanBot's turn is a contextually coherent continuation of what the agent just said — answering questions, acknowledging outputs, tracking conversation state. The sociolinguist's adjacency pair compliance and topical cohesion are the underlying structural mechanisms for this coherence; they belong here rather than in CC3 because they describe REACTIVITY to the agent's output, not surface properties of individual turns. The quantity/length calibration observable from the sociolinguist is reassigned to CC3 (Naturalness) as it is a surface-form property."
+    },
+    {
+      "cluster": "Conversational naturalness — HumanBot turns look and sound like genuine human speech",
+      "classification": "duplicate (merge)",
+      "result_id": "CC3",
+      "contributing_personas": ["p_evaluation_engineer", "p_measurement_theorist", "p_transcript_analyst", "p_sociolinguist"],
+      "merged_from": [
+        "p_evaluation_engineer: Utterance Naturalness",
+        "p_measurement_theorist: Behavioral Credibility",
+        "p_transcript_analyst: Naturalness of Surface Form + Informational Contribution Calibration",
+        "p_sociolinguist: Human Pragmatic Marker Authenticity + Gricean Quantity Calibration pattern"
+      ],
+      "merge_rationale": "All these CCs measure surface-form and behavioral properties of individual HumanBot turns that distinguish natural human speech from scripted/LLM-generated simulation artifacts. Three sub-types were combined: (a) absence of simulation artifacts (meta-disclosure, over-structuring, register mismatch); (b) information provision naturalism (incremental info, appropriate under-specification, response-length calibration); (c) pragmatic markers (hedging, clarification-seeking, self-repair). These are all properties of the HumanBot TURN itself, not of its reaction to agent content (CC2) or its goal tracking (CC1)."
+    },
+    {
+      "cluster": "Evaluation coverage — the conversation reaches target capability touchpoints",
+      "classification": "duplicate (merge)",
+      "result_id": "CC4",
+      "contributing_personas": ["p_evaluation_engineer", "p_evaluator_stakeholder", "p_adversarial_researcher", "p_goal_dialogue_researcher"],
+      "merged_from": [
+        "p_evaluation_engineer: Evaluation Scenario Coverage",
+        "p_evaluator_stakeholder: Capability Elicitation Completeness",
+        "p_adversarial_researcher: Premature Convergence Resistance",
+        "p_goal_dialogue_researcher: Goal Saturation Pursuit"
+      ],
+      "merge_rationale": "All these CCs measure whether the HumanBot's strategy ensures the full evaluation signal is obtained — the capability touchpoints specified by the evaluator are reached, the conversation doesn't close prematurely, and when the agent diverges the HumanBot redirects. Premature Convergence Resistance (p_adversarial) and Goal Saturation Pursuit (p_goal_dialogue) are patterns within this CC (CC4.P2 Non-Premature Closure and CC4.P3 Divergence Recovery) rather than separate CCs."
+    },
+    {
+      "cluster": "Sycophancy resistance — the HumanBot appropriately challenges incorrect/incomplete/deflecting agent responses",
+      "classification": "different-facet (keep separate)",
+      "result_id": "CC5",
+      "contributing_personas": ["p_evaluator_stakeholder", "p_adversarial_researcher"],
+      "merged_from": [
+        "p_evaluator_stakeholder: Agent Misdirection Resistance",
+        "p_adversarial_researcher: Sycophantic Capitulation Resistance"
+      ],
+      "classification_note": "Kept separate from CC4 (Coverage) because CC5 is a TURN-LEVEL behavior (does the HumanBot challenge the agent on bad turns?), while CC4 is a CONVERSATION-LEVEL outcome (were all touchpoints reached?). A HumanBot can challenge every bad response (CC5 high) and still miss some coverage checkpoints due to poor strategy (CC4 low). They are independently scoreable.",
+      "merge_rationale": "Agent Misdirection Resistance (p_evaluator_stakeholder: resisting redirections to a different task) and Sycophantic Capitulation Resistance (p_adversarial_researcher: not accepting incorrect/incomplete agent responses) are the same construct viewed from different angles — both measure whether the HumanBot maintains appropriate challenge rather than accepting the agent's framing. Merged into CC5 with two patterns: CC5.P1 (error and deflection challenging) and CC5.P2 (satisfaction calibration)."
+    }
+  ],
+
+  "step2_contradiction": {
+    "id": "CONF1",
+    "between": ["p_transcript_analyst", "p_evaluation_engineer"],
+    "issue": "Is 'Informational Contribution Calibration' (how information is distributed across turns — incremental, non-redundant, under-specified) a SEPARATE CC (p_transcript_analyst) or a PATTERN within Utterance Naturalness (p_evaluation_engineer)?",
+    "reconciliation_attempt": "Both personas see information provision patterns as naturalness-relevant. p_transcript_analyst argues it deserves its own CC because it spans multiple turns (informational dynamics across the conversation) and is therefore not just a single-turn surface property. p_evaluation_engineer argues it belongs under naturalness as a behavioral pattern.",
+    "tie_break_rule": "prefer the more observable framing — and prefer the narrower, more specific decomposition that enables finer-grained diagnosis",
+    "resolution": "Informational contribution calibration is a pattern within CC3 (Conversational Naturalness), not a separate CC. Rationale: its observables (incremental info provision, under-specification, non-redundancy) are all properties that a judge can identify from scanning the transcript sequentially; they don't require a separate scoring instrument from naturalness. Keeping them as patterns within CC3 avoids over-splitting. The distinctness criterion is satisfied: CC3.P3 (Incremental Information Provision) is named to clearly distinguish it from CC3.P1 (Absence of Simulation Artifacts) and CC3.P2 (Register and Quantity Calibration).",
+    "dissent": [
+      {
+        "view_of": "p_transcript_analyst",
+        "position": "Informational Contribution Calibration has a cross-turn dynamic that sets it apart from single-turn surface naturalness properties. If inter-rater reliability is poor for the combined CC3, splitting it into a separate CC should be revisited."
+      }
+    ]
+  },
+
+  "step3_self_critique": {
+    "policy": "7 binary criteria (clarity, operationalizability, provenance, coverage, distinctness, granularity, salience), rationale-first, fix_action on fail, all_pass computed by validate_spec.py.",
+    "revision_history": [],
+    "final": "All 5 CCs passed all 7 criteria on the first critique pass. No revisions required. CC3 (Conversational Naturalness) was the most complex to critique for distinctness: it is distinct from CC2 (CC3 = properties of individual turns; CC2 = reactivity to agent output) and from CC1 (CC3 = HOW things are said; CC1 = WHAT goal is being pursued). The CONF1 dissent about Informational Contribution Calibration was noted but did not change the critique result."
+  },
+
+  "step4_source_gate": "All 5 CCs have at least one accepted source from search_provenance.json. No CC relies solely on reasoning — each has one or more qualifying sources (confidence ≥ 0.70). Source assignments recorded in concept_spec.json sources_informed_by[] per CC.",
+
+  "step5_resolve": "No open contradictions after CONF1 resolution. Dissent from p_transcript_analyst recorded above.",
+
+  "candidate_summary": {
+    "cc_count": 5,
+    "open_contradictions": 0,
+    "all_ccs_pass": true
+  },
+
+  "convergence_input_to_script": {
+    "note": "Delta from prior round = N/A (this is the first and only convergence pass — Round 1 was per-persona isolation, Round 2 converged to a stable 5-CC structure with no open contradictions). Delta == 0 relative to this candidate (no further changes expected). Condition for emit: converged == true."
+  }
+}

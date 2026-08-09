@@ -1,0 +1,202 @@
+{
+  "persona_id": "p_evaluation_researcher",
+  "role": "AI Evaluation Researcher (Composite Agentic Metrics)",
+  "lens_covered": "measurement_structure",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "Tool invocation is the root node in any DAG-structured quality graph for agentic systems: failures here propagate downstream. From a measurement-structure standpoint, this CC must be scored first and its failures should influence or cap downstream CCs.",
+      "name": "Tool Invocation Quality",
+      "definition": "The degree to which each connector tool call across the conversation is necessary, correctly targeted, structurally valid, and gracefully recovered when it fails.",
+      "sources_informed_by": ["AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking"],
+      "proposed_patterns": [
+        {
+          "name": "tool_selection_appropriateness",
+          "proposed_observables": [
+            {
+              "observable": "intent_tool_alignment",
+              "observable_indicator": "For each tool call, judge scores 1 if the invoked tool is the minimally sufficient tool that addresses the user intent expressed in the current or immediately prior unfulfilled turns; scores 0 if a different available tool would more directly address the intent, or if no tool call was required."
+            },
+            {
+              "observable": "spurious_call_absence",
+              "observable_indicator": "A tool call is spurious if its return value is not referenced — directly or indirectly — in any subsequent response or tool call. Score = max(0, 1 - spurious_call_count / total_tool_calls) across the conversation."
+            }
+          ]
+        },
+        {
+          "name": "parameter_correctness",
+          "proposed_observables": [
+            {
+              "observable": "schema_validity",
+              "observable_indicator": "Binary per tool call: 1 if every parameter conforms to the tool's declared schema (correct types, all required fields present, enum/range constraints satisfied per telemetry); 0 if any parameter violates the schema. Overall score = proportion of tool calls with schema_validity = 1."
+            },
+            {
+              "observable": "context_derivation_fidelity",
+              "observable_indicator": "For each tool call, judge verifies every non-default parameter value is derivable from (a) explicit user utterances, (b) prior tool outputs visible in telemetry, or (c) system-prompt defaults. Score = 1 if all parameter values have an identifiable source; 0 if any value is not traceable, indicating fabrication."
+            }
+          ]
+        },
+        {
+          "name": "error_handling_robustness",
+          "proposed_observables": [
+            {
+              "observable": "failure_detection_and_recovery",
+              "observable_indicator": "When telemetry shows a tool returning a non-success status, judge scores 1 if the agent's immediately subsequent action is a deliberate recovery (corrected retry, alternative tool, or transparent user-facing acknowledgment); scores 0 if the agent ignores the error or treats the failed call as successful."
+            },
+            {
+              "observable": "retry_strategy_appropriateness",
+              "observable_indicator": "Binary: 1 if retry behavior is matched to error type — transient/network errors are retried at least once, invalid-parameter errors trigger parameter correction, permanent errors are not retried; 0 if the agent applies an incorrect retry strategy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Grounding is the epistemic layer of response quality — it determines whether the content of each response is warranted by evidence retrieved from connector sources. Keeping Grounding as a separate CC preserves MECE: it addresses what is asserted and whether it is evidenced, which is orthogonal to how it is presented.",
+      "name": "Response Grounding Quality",
+      "definition": "The degree to which every substantive factual claim in each response is directly traceable to data returned by connector tools earlier in the conversation, with no unsupported assertions.",
+      "sources_informed_by": ["Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"],
+      "proposed_patterns": [
+        {
+          "name": "claim_evidence_traceability",
+          "proposed_observables": [
+            {
+              "observable": "grounded_claim_rate",
+              "observable_indicator": "For each response, enumerate all factual claims. Score = count of claims with a verbatim or semantically equivalent match in any tool output that precedes this response turn / total factual claims. A match is only valid if the tool output temporally precedes the response."
+            },
+            {
+              "observable": "quantitative_fidelity",
+              "observable_indicator": "For each numeric value, date, or named-entity identifier asserted in a response, check whether the exact value appears in any prior tool output. Score = 1 if all such values match tool outputs exactly; 0 if any value differs without an arithmetic derivation explicitly shown."
+            }
+          ]
+        },
+        {
+          "name": "attribution_completeness",
+          "proposed_observables": [
+            {
+              "observable": "source_citation_coverage",
+              "observable_indicator": "For each distinct connector data source whose content is used in forming a response claim, check whether that source is explicitly cited. Score = cited_sources_used / total_sources_used."
+            },
+            {
+              "observable": "citation_accuracy",
+              "observable_indicator": "For each citation present in the response, cross-reference the citation identifier against the tool output in telemetry to verify the cited source actually contains the attributed claim. Score = 1 if all citations accurately point to a source containing the attributed claim; 0 if any citation is misattributed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "UI/UX is the presentation layer — structurally downstream of both Tool Invocation and Grounding. Separating UI/UX from Grounding preserves MECE: Grounding addresses what is said and its epistemic warrant; UI/UX addresses how it is structured and communicated.",
+      "name": "Conversational UI/UX Quality",
+      "definition": "The degree to which each response is formatted, cited, and extended in ways that are appropriate for the Copilot chat interface and that support the user's ability to act on the information.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "response_formatting_appropriateness",
+          "proposed_observables": [
+            {
+              "observable": "format_intent_match",
+              "observable_indicator": "Judge scores 1 if the formatting structure (bullet lists, tables, headers, prose) is appropriate for the information type and user intent; scores 0 if formatting is mismatched (e.g., a simple binary answer presented as a multi-section document, or a complex comparison as dense prose)."
+            },
+            {
+              "observable": "length_calibration",
+              "observable_indicator": "Judge scores 1 if response length is calibrated to request complexity: simple queries ≤ 3 sentences; complex multi-part queries cover all sub-questions. Scores 0 if response is truncated or padded (>30% of content has no informational value relative to the request)."
+            }
+          ]
+        },
+        {
+          "name": "citation_navigability",
+          "proposed_observables": [
+            {
+              "observable": "reference_renderability",
+              "observable_indicator": "Binary: 1 if all citations are in a format that the Copilot chat UI renders as navigable references (adaptive card references, numbered footnote-style citations, deep-link URLs); 0 if citations appear only as plain unlinked text or are absent when sources were demonstrably used."
+            },
+            {
+              "observable": "citation_placement_precision",
+              "observable_indicator": "Judge scores 1 if each citation appears proximate to the specific claim it supports (within the same sentence or bullet point); scores 0 if all citations are aggregated at the end with no indication of which citation supports which claim."
+            }
+          ]
+        },
+        {
+          "name": "follow_up_suggestion_quality",
+          "proposed_observables": [
+            {
+              "observable": "follow_up_relevance",
+              "observable_indicator": "For each follow-up suggestion, judge verifies it is a directly actionable next step given the current conversation state and the connector's tool capabilities. Score = proportion of suggestions that are directly actionable (vs. generic or unrelated)."
+            },
+            {
+              "observable": "follow_up_feasibility",
+              "observable_indicator": "For each follow-up suggestion, judge verifies it corresponds to a capability the connector actually supports, as evidenced by the tool schema in telemetry. Score = 1 if all suggestions are feasible; 0 if any suggestion implies a capability the connector cannot fulfill."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "A composite score over a complete conversation must separately capture cross-turn memory and state management. Without a Multi-turn Coherence CC, an agent that correctly answers each isolated turn but loses all context between turns would score the same as one that maintains full conversational state.",
+      "name": "Multi-turn Conversation Coherence",
+      "definition": "The degree to which the agent correctly retains, references, and builds upon information established in prior turns, maintaining consistent entity references and avoiding redundant information requests across the complete conversation.",
+      "sources_informed_by": ["Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"],
+      "proposed_patterns": [
+        {
+          "name": "context_retention_fidelity",
+          "proposed_observables": [
+            {
+              "observable": "prior_context_reuse_rate",
+              "observable_indicator": "For each turn after the first, identify all facts established in prior turns that are relevant to the current request. Score = facts_correctly_incorporated / facts_that_should_have_been_incorporated. Average across all turns after the first."
+            },
+            {
+              "observable": "redundant_information_request_rate",
+              "observable_indicator": "Count turns in which the agent explicitly requests information from the user that was unambiguously provided in a prior turn. Score = max(0, 1 - redundant_request_count / (total_turns - 1))."
+            }
+          ]
+        },
+        {
+          "name": "cross_turn_consistency",
+          "proposed_observables": [
+            {
+              "observable": "cross_turn_factual_consistency",
+              "observable_indicator": "Judge identifies all factual claims appearing in more than one turn. Scores 1 if all repeated claims are internally consistent with each other and with the tool outputs available at the time of each claim; scores 0 if any pair of repeated claims about the same fact contradict each other."
+            },
+            {
+              "observable": "entity_reference_stability",
+              "observable_indicator": "For each named entity referenced in more than one turn, judge scores 1 if the agent resolves the entity to the same underlying object consistently; scores 0 if the agent conflates two distinct entities or loses track of a previously resolved entity reference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Latency is a first-class quality dimension for production agentic systems — user-perceived quality collapses below an acceptability threshold regardless of response correctness. Keeping Performance as a separate CC from Tool Invocation preserves MECE: Tool Invocation measures correctness; Performance measures temporal cost.",
+      "name": "Response Performance",
+      "definition": "The degree to which end-to-end response latency falls within user-acceptable thresholds, normalized for the number and dependency structure of connector tool calls required to fulfill each request.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "latency_threshold_compliance",
+          "proposed_observables": [
+            {
+              "observable": "complexity_normalized_latency_score",
+              "observable_indicator": "From telemetry, compute complexity tier T per turn = maximum depth of sequential tool-call dependency chain. Tier thresholds: T=1 → ≤ 5s; T=2 → ≤ 10s; T≥3 → ≤ 20s. Score per turn: 1 if within threshold; 0.5 if ≤ 50% over threshold; 0 if > 50% over threshold. Report as mean across turns."
+            },
+            {
+              "observable": "time_to_first_token",
+              "observable_indicator": "From telemetry, extract time-to-first-token (TTFT) for each turn. Score per turn: 1 if TTFT ≤ 2s; 0.5 if 2s < TTFT ≤ 4s; 0 if TTFT > 4s. Report as mean across turns."
+            }
+          ]
+        },
+        {
+          "name": "parallelism_utilization",
+          "proposed_observables": [
+            {
+              "observable": "parallelizable_calls_concurrency_rate",
+              "observable_indicator": "From telemetry, identify tool calls within the same turn that have no data dependency on each other (their inputs do not include the output of any other call in the same turn). Score = count of such independent calls that were actually executed in parallel / count of independent calls. A score < 1.0 indicates missed parallelization opportunity."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "From a measurement structure perspective, the five CCs I propose are genuinely MECE: Tool Invocation (how the connector is queried), Grounding (what is asserted from the connector), UI/UX (how it is presented), Multi-turn Coherence (how context is maintained), and Performance (how fast it responds). These form a complete decomposition with no overlap. Conflict with other personas likely on whether auth handling is a sub-pattern of Tool Invocation or a separate CC — I would absorb it into Tool Invocation as a failure sub-type in the error handling pattern."
+}

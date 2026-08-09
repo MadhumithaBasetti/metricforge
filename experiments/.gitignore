@@ -1,0 +1,17 @@
+.cache/
+.pytest_cache/
+__pycache__/
+*.egg-info/
+results/.copilot-*/
+results/*
+!results/README.md
+!results/synthetic_agent_response.jsonl
+!results/synthetic_agent_response.manifest.json
+!results/synthetic_simulated_user.jsonl
+!results/synthetic_simulated_user.manifest.json
+!results/analysis/
+results/analysis/*
+!results/analysis/synthetic_agent_response/
+!results/analysis/synthetic_agent_response/**
+!results/analysis/synthetic_simulated_user/
+!results/analysis/synthetic_simulated_user/**

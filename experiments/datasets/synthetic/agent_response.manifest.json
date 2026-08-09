@@ -1,0 +1,18 @@
+{
+  "scenario": "agent_response",
+  "samples": 50,
+  "seed": 42,
+  "archetype_counts": {
+    "high_quality": 5,
+    "wrong_tool": 5,
+    "unused_call": 5,
+    "missing_parameter": 5,
+    "ungrounded_parameter": 5,
+    "swallowed_auth_error": 5,
+    "hallucinated_claim": 5,
+    "cross_turn_contradiction": 5,
+    "incomplete_response": 5,
+    "slow_infeasible_suggestion": 5
+  },
+  "hidden_targets_are_prompt_excluded": true
+}

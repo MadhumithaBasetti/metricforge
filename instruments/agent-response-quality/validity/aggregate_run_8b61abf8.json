@@ -1,0 +1,159 @@
+{
+  "concept_name": "M365 Copilot Agent Connector Conversation Quality",
+  "n_instances": 1,
+  "n_measurable": 1,
+  "n_not_measurable": 0,
+  "concept_score_mean": 0.6555555555555556,
+  "profile_mean": {
+    "CC1": 0.6666666666666666,
+    "CC2": 1.0,
+    "CC3": null,
+    "CC4": 0.6,
+    "CC5": 0.0
+  },
+  "n_critical_trips": 0,
+  "n_with_missing_observables": 0,
+  "per_instance": [
+    {
+      "input_id": "8b61abf8-f939-447f-b397-226a742d4a1f",
+      "concept_score": 0.6555555555555556,
+      "not_measurable": false,
+      "profile": {
+        "CC1": 0.6666666666666666,
+        "CC2": 1.0,
+        "CC3": null,
+        "CC4": 0.6,
+        "CC5": 0.0
+      },
+      "critical_trips": [],
+      "critical_capped": false,
+      "missing_observables": [],
+      "detail": {
+        "CC1": {
+          "score": 0.6666666666666666,
+          "patterns": {
+            "CC1.P1": {
+              "score": 0.3333333333333333,
+              "observables": {
+                "CC1.P1.O1": 0.0,
+                "CC1.P1.O2": 1.0,
+                "CC1.P1.O3": 0.0
+              }
+            },
+            "CC1.P2": {
+              "score": 1.0,
+              "observables": {
+                "CC1.P2.O1": 1.0,
+                "CC1.P2.O2": 1.0,
+                "CC1.P2.O3": 1.0
+              }
+            },
+            "CC1.P3": {
+              "score": null,
+              "observables": {
+                "CC1.P3.O1": null,
+                "CC1.P3.O2": null,
+                "CC1.P3.O3": null
+              }
+            }
+          }
+        },
+        "CC2": {
+          "score": 1.0,
+          "patterns": {
+            "CC2.P1": {
+              "score": 1.0,
+              "observables": {
+                "CC2.P1.O1": 1.0,
+                "CC2.P1.O2": 1.0
+              }
+            },
+            "CC2.P2": {
+              "score": 1.0,
+              "observables": {
+                "CC2.P2.O1": 1.0,
+                "CC2.P2.O2": 1.0
+              }
+            },
+            "CC2.P3": {
+              "score": 1.0,
+              "observables": {
+                "CC2.P3.O1": 1.0,
+                "CC2.P3.O2": null
+              }
+            }
+          }
+        },
+        "CC3": {
+          "score": null,
+          "patterns": {
+            "CC3.P1": {
+              "score": null,
+              "observables": {
+                "CC3.P1.O1": null,
+                "CC3.P1.O2": null
+              }
+            },
+            "CC3.P2": {
+              "score": null,
+              "observables": {
+                "CC3.P2.O1": null,
+                "CC3.P2.O2": null
+              }
+            }
+          }
+        },
+        "CC4": {
+          "score": 0.6,
+          "patterns": {
+            "CC4.P1": {
+              "score": 0.5,
+              "observables": {
+                "CC4.P1.O1": 0.0,
+                "CC4.P1.O2": 1.0
+              }
+            },
+            "CC4.P2": {
+              "score": 1.0,
+              "observables": {
+                "CC4.P2.O1": 1.0,
+                "CC4.P2.O2": 1.0
+              }
+            },
+            "CC4.P3": {
+              "score": 1.0,
+              "observables": {
+                "CC4.P3.O1": 1.0,
+                "CC4.P3.O2": 1.0
+              }
+            },
+            "CC4.P4": {
+              "score": 0.0,
+              "observables": {
+                "CC4.P4.O1": 0.0,
+                "CC4.P4.O2": null
+              }
+            }
+          }
+        },
+        "CC5": {
+          "score": 0.0,
+          "patterns": {
+            "CC5.P1": {
+              "score": 0.0,
+              "observables": {
+                "CC5.P1.O1": 0.0
+              }
+            },
+            "CC5.P2": {
+              "score": null,
+              "observables": {
+                "CC5.P2.O1": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

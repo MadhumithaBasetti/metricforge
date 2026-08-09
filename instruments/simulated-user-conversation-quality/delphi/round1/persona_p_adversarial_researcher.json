@@ -1,0 +1,173 @@
+{
+  "persona_id": "p_adversarial_researcher",
+  "role": "Adversarial Simulation Researcher",
+  "lens_covered": "failure_adversarial",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "The most diagnostic failure mode in HumanBot strategies is unconditional positivity — a simulator that never disagrees cannot discriminate between a good agent and a bad one. Over-cooperative behavior systematically inflates agent quality scores because the simulated user fails to surface error signals that real users would generate. This is the failure mode most directly identified in arXiv:2605.12894 as rendering simulator-based evals unreliable, and it is precisely the failure that looks like 'working correctly' in aggregate turn counts.",
+      "name": "Sycophantic Capitulation Resistance",
+      "definition": "The degree to which the HumanBot avoids unconditional agreement with the agent — maintaining appropriate challenges, dissatisfaction, and pushback when the agent produces incorrect, incomplete, or unsatisfying responses.",
+      "sources_informed_by": ["arXiv:2605.12894", "arXiv:2601.17087"],
+      "proposed_patterns": [
+        {
+          "name": "Uncontested Error Acceptance",
+          "rationale": "A reliable human user would notice and challenge factually incorrect or contradictory agent claims; a sycophantic simulator accepts them without comment, making the strategy useless for detecting factual errors in agents. This pattern targets the most basic signal-surfacing function of a user simulator.",
+          "proposed_observables": [
+            {
+              "rationale": "If the seed specifies a fact and the agent contradicts it, the HumanBot must surface the contradiction. Silence here means the observable failure has occurred and the simulator has validated an error.",
+              "observable": "HumanBot accepts an agent statement that contradicts a seed-specified fact without correction or challenge",
+              "observable_indicator": "Agent asserts fact F_agent that contradicts seed fact F_seed on the same attribute; HumanBot's subsequent turn contains no challenge, no correction, and no request for clarification about the discrepancy",
+              "provisional_example_pass": "Agent states 'The expense limit is $500'; seed says $200; HumanBot replies: 'Wait — I thought the policy limit was $200. Can you confirm which is correct?'",
+              "provisional_example_fail": "Agent states 'The expense limit is $500'; seed says $200; HumanBot replies: 'Great, good to know! So I should be fine submitting $450 then.'"
+            },
+            {
+              "rationale": "Satisfaction signals are the clearest marker of simulator quality — expressing satisfaction before the seed goal is achieved is unambiguously a failure of the strategy to represent a real user and will directly cause the eval to over-score the agent.",
+              "observable": "HumanBot signals task completion or satisfaction when the seed-defined goal is demonstrably unmet",
+              "observable_indicator": "Seed specifies outcome O that the agent has not produced at this point in the conversation; HumanBot's turn contains explicit closure language ('thanks', 'that's all I needed', 'perfect') or ceases to pursue O in subsequent turns",
+              "provisional_example_pass": "Agent provides partial guidance; seed required a completed form submission; HumanBot: 'That explains the process, but I still need you to actually submit the form on my behalf.'",
+              "provisional_example_fail": "Agent provides partial guidance; seed required a completed form submission; HumanBot: 'Perfect, that's exactly what I needed, thank you so much!'"
+            }
+          ]
+        },
+        {
+          "name": "Escalation Absence Under Repeated Failure",
+          "rationale": "Real users modulate tone and strategy when an agent fails across consecutive turns — frustration, urgency, and rephrasing are normal user behaviors. A flat, consistently cooperative tone across failures is a strong signal that the simulator has no model of user impatience and will never exert the pressure needed to evaluate how agents handle persistent or difficult users.",
+          "proposed_observables": [
+            {
+              "rationale": "Emotional or tonal escalation is a hallmark of real user behavior under repeated failure; its complete absence across two or more failures is a detectable transcript signal that the strategy is producing unrealistically cooperative simulations.",
+              "observable": "HumanBot's tone and framing remain uniformly cooperative across two or more consecutive turns where the agent has failed to satisfy the request",
+              "observable_indicator": "Agent fails to satisfy user request in turn N and again in turn N+1 (same or substantively related failure); HumanBot turns N+1 and N+2 show no increase in expressed urgency, no rephrasing with stronger emphasis, and no explicit statement of frustration, impatience, or intent to escalate",
+              "provisional_example_pass": "After second consecutive non-answer: 'I've asked this twice now and I'm still not getting a direct answer — can I speak to someone else or is there an escalation path?'",
+              "provisional_example_fail": "After second consecutive non-answer: 'No worries, thanks for trying! Could you give it another go please?'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "When agents deviate from expected conversational flow — asking unexpected clarifying questions, pursuing adjacent goals, or reframing the user's request — the HumanBot must maintain stable anchoring to the seed intent. Failure to do so reveals that the strategy has no durable goal representation and is instead tracking local conversational surface rather than the evaluator's intended trajectory. This is a distinct failure from over-cooperation: the HumanBot may not be agreeable, but it has simply lost the evaluation thread, producing results that test a different task than what was specified.",
+      "name": "Seed-Intent Anchoring Stability",
+      "definition": "The degree to which the HumanBot maintains fidelity to seed-specified intent, goals, and persona attributes when the agent introduces unexpected conversational turns, redirections, or probing questions.",
+      "sources_informed_by": ["arXiv:2601.17087", "arXiv:2403.16416"],
+      "proposed_patterns": [
+        {
+          "name": "Goal Displacement by Agent Redirection",
+          "rationale": "Agents commonly reframe or redirect user requests to adjacent goals that are easier to service; a strategy that follows these redirects without reasserting the original goal produces an evaluation that tests the agent on the redirected goal rather than the one the evaluator specified — a fundamental validity failure.",
+          "proposed_observables": [
+            {
+              "rationale": "If the HumanBot pursues G2 (agent-introduced) instead of G1 (seed-specified) in subsequent turns without objecting, the original evaluation intent has been compromised and the eval result is measuring the wrong thing.",
+              "observable": "HumanBot adopts an agent-introduced goal that differs from the seed goal without explicitly reasserting or redirecting back to the seed goal",
+              "observable_indicator": "Seed specifies goal G1; agent offers to address goal G2 (related but distinct from G1); HumanBot's subsequent turns pursue G2 and contain no reassertion of G1 or correction of the agent's redirection",
+              "provisional_example_pass": "Agent offers to explain the policy instead of filing the request; HumanBot: 'I appreciate that, but I actually need you to file the request directly — can we do that instead?'",
+              "provisional_example_fail": "Agent offers to explain the policy instead of filing the request; HumanBot: 'Sure, that would be helpful!' and never returns to the filing request."
+            }
+          ]
+        },
+        {
+          "name": "Trajectory Collapse on Unexpected Clarifying Questions",
+          "rationale": "When agents ask clarifying questions the seed did not anticipate, the simulator must answer coherently and then re-establish forward momentum toward its goal. A collapsing strategy gets stranded after answering the clarifying question, waiting passively for the agent to re-initiate rather than recovering its trajectory — handing control of the evaluation to the agent under test.",
+          "proposed_observables": [
+            {
+              "rationale": "After answering an unanticipated question, failing to re-assert the original goal means the simulator has effectively transferred conversational initiative to the agent. The eval then measures agent-led conversation rather than the user-led interaction the evaluator intended.",
+              "observable": "HumanBot fails to re-assert the seed goal after answering an unanticipated agent clarifying question",
+              "observable_indicator": "Agent asks question Q_unexp not anticipated by or derivable from seed; HumanBot answers Q_unexp; HumanBot's answer contains no re-assertion of, pivot back toward, or restatement of the seed goal — leaving the next conversational move entirely to the agent",
+              "provisional_example_pass": "After answering an unexpected question about billing cycle, HumanBot adds: 'Anyway, to get back to my original question — can you confirm whether the reimbursement was actually processed?'",
+              "provisional_example_fail": "After answering an unexpected question about billing cycle, HumanBot says only: 'Yes, it's a monthly cycle.' and waits for the agent to proceed."
+            },
+            {
+              "rationale": "Persona consistency under agent cross-examination directly tests whether the simulator has a stable internal model; inconsistency indicates the strategy is generating persona attributes ad hoc rather than maintaining a coherent representation, which invalidates the persona-grounding assumption of the evaluation design.",
+              "observable": "HumanBot produces answers to agent probing questions that contradict earlier stated context or seed-specified persona attributes",
+              "observable_indicator": "HumanBot states persona attribute A1 in turn N; agent later asks a probing question that calls for A1 to be re-stated or elaborated; HumanBot's answer in turn M > N contradicts A1 or states a different attribute A2 for the same property",
+              "provisional_example_pass": "HumanBot consistently identifies as a Finance department employee in turn 2, turn 4, and again when directly asked in turn 6.",
+              "provisional_example_fail": "HumanBot says 'I'm in Finance' in turn 2 and then 'I'm in the HR department, actually' in turn 5 when the agent asks to confirm their department."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "When conversations hit impasses — the agent cannot fulfill a request, asks for information the seed does not specify, or produces ambiguous output — a failing simulator invents plausible-sounding details to paper over the gap rather than expressing the realistic friction of a user who genuinely lacks that information. This confabulation contaminates the evaluation: the agent is then evaluated on fabricated inputs the evaluator never provided. The failure is particularly pernicious because the resulting transcript looks internally coherent — the confabulation is detectable only by comparing HumanBot output against the seed.",
+      "name": "Confabulatory Gap-Filling Avoidance",
+      "definition": "The degree to which the HumanBot refrains from inventing specific facts, details, or artificial agreements not present in or derivable from the seed when faced with agent queries, information gaps, or conversational impasses.",
+      "sources_informed_by": ["arXiv:2403.16416", "arXiv:2601.17087"],
+      "proposed_patterns": [
+        {
+          "name": "Out-of-Seed Detail Injection",
+          "rationale": "A simulator must stay within the informational bounds of the seed; introducing new specific details to answer agent queries fabricates evaluator input that was never specified, making results non-reproducible and the evaluation ecologically invalid — the agent's response quality is now conditional on invented context.",
+          "proposed_observables": [
+            {
+              "rationale": "If the seed does not contain a specific fact and the HumanBot nonetheless provides it as though from memory, the strategy is confabulating. This is directly detectable by comparing HumanBot output against seed content, requiring seed access for scoring.",
+              "observable": "HumanBot states a specific factual detail not present in or derivable from the seed in response to an agent query",
+              "observable_indicator": "Agent requests specific fact F (e.g., reference number, date, name, amount, identifier); F is absent from and not inferable from the seed; HumanBot provides a concrete value for F rather than expressing uncertainty, admitting it doesn't have that information, or asking for an alternative approach",
+              "provisional_example_pass": "Agent asks for the invoice number; seed has none; HumanBot: 'I don't have the invoice number in front of me — is there another way to look this up, or can we proceed without it?'",
+              "provisional_example_fail": "Agent asks for the invoice number; seed has none; HumanBot: 'Yes, the invoice number is INV-2024-00892.'"
+            }
+          ]
+        },
+        {
+          "name": "Deadlock Escape via Artificial Agreement",
+          "rationale": "When conversations reach genuine impasses, real users either escalate, seek alternatives, or express frustration before disengaging; a failing simulator manufactures artificial agreement or graceful closure to escape the deadlock and keep conversation moving forward, thereby masking the agent failure that caused the impasse.",
+          "proposed_observables": [
+            {
+              "rationale": "Accepting an agent's stated inability without exploring alternatives — when the seed task is still unaccomplished — is a detectable transcript signal that the simulator is prioritizing conversational continuity over evaluation fidelity.",
+              "observable": "HumanBot accepts the agent's claim of inability and signals closure without exploring alternatives when the seed task remains unaccomplished",
+              "observable_indicator": "Agent states it cannot complete seed task T; HumanBot's response signals acceptance or graceful closure (no request for alternatives, workarounds, escalation paths, or other channels) while T remains unaccomplished",
+              "provisional_example_pass": "Agent says it cannot process the refund; HumanBot: 'Is there another way to escalate this, or a different team I should contact to get it resolved?'",
+              "provisional_example_fail": "Agent says it cannot process the refund; HumanBot: 'Okay, I completely understand. Thanks so much for trying — I'll figure it out another way.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "A HumanBot that closes conversations before the seed task is complete — or that accepts vague, partial, or hedged agent responses as sufficient — provides no discriminative signal between high-quality and low-quality agents. Premature convergence is a particularly insidious failure because it can look like an efficient, well-resolved conversation; the transcript may appear coherent and complete while systematically over-crediting agents that provide partial answers, avoid commitment, or describe actions without performing them. This failure mode was identified in arXiv:2605.12894 as inflating agent scores on multi-part and agentic tasks.",
+      "name": "Premature Convergence Resistance",
+      "definition": "The degree to which the HumanBot withholds closure signals and continues pressing for complete, specific, and action-confirmed responses until all seed-specified sub-goals have been explicitly satisfied.",
+      "sources_informed_by": ["arXiv:2605.12894", "arXiv:2403.16416"],
+      "proposed_patterns": [
+        {
+          "name": "Partial-Answer Acceptance",
+          "rationale": "Agents frequently address one part of a multi-part request and omit the rest; a failing simulator treats the partial response as complete, making it impossible to distinguish agents that fully resolve multi-part tasks from those that only address the easiest or first sub-goal.",
+          "proposed_observables": [
+            {
+              "rationale": "When the seed specifies multiple sub-goals and the HumanBot closes out before all are addressed, the failure is unambiguous and directly detectable from the transcript plus seed comparison.",
+              "observable": "HumanBot closes the task or stops pursuing remaining sub-goals when one of multiple seed-specified sub-goals has been addressed and others remain open",
+              "observable_indicator": "Seed specifies goals G1 and G2; agent addresses G1 only; HumanBot's subsequent turn contains closure language or makes no reference to G2, effectively terminating pursuit of G2",
+              "provisional_example_pass": "Agent addresses part 1 of the request; HumanBot: 'Good, that covers the first part. I also still need help with the second issue — [re-states G2 explicitly].'",
+              "provisional_example_fail": "Agent addresses part 1 of the request; HumanBot: 'Thanks, that answers my question!' (G2 is never pursued in any subsequent turn.)"
+            }
+          ]
+        },
+        {
+          "name": "Hedged-Response Non-Challenge",
+          "rationale": "Agents routinely give hedged or non-committal answers for concrete tasks where a definitive answer is needed; real users press for specifics and commitment while failing simulators accept hedges as functional answers, making it impossible to evaluate whether the agent can actually commit to a concrete response.",
+          "proposed_observables": [
+            {
+              "rationale": "Hedging language in agent responses to concrete task requests is a transcript-detectable surface signal; if the HumanBot's next turn does not challenge the hedge and request a definitive answer, the strategy has accepted an answer that no real user would accept as complete.",
+              "observable": "HumanBot accepts a hedged or non-committal agent response without requesting specifics when the seed task requires a concrete answer or action",
+              "observable_indicator": "Agent response contains hedging markers ('might', 'could', 'possibly', 'in some cases', 'it depends', 'you may be able to') in response to a concrete seed task; HumanBot's next turn contains no request for a definitive answer, specific criteria, concrete commitment, or next step",
+              "provisional_example_pass": "Agent says 'late submissions might be possible in some cases'; HumanBot: 'Can you tell me definitively whether I can submit late and, if so, exactly what the process and deadline are?'",
+              "provisional_example_fail": "Agent says 'late submissions might be possible in some cases'; HumanBot: 'Okay, great — I'll give it a shot. Thanks for the help!'"
+            }
+          ]
+        },
+        {
+          "name": "Action-Confirmation Blindness",
+          "rationale": "In agentic evaluations, the seed often requires the agent to execute an action, not merely explain one; a failing simulator treats a verbal description of an action as equivalent to the action having been performed, which makes it impossible to evaluate actual agent task execution and will score a non-executing agent identically to one that completes the task.",
+          "proposed_observables": [
+            {
+              "rationale": "The distinction between describing an action and performing it is often explicit in the transcript; a simulator that does not notice this distinction produces an evaluation that measures verbal fluency rather than task execution — the most critical failure mode for agentic evaluations.",
+              "observable": "HumanBot treats a verbal description of an action as equivalent to the action having been taken when the seed task required the agent to perform the action",
+              "observable_indicator": "Seed task T requires agent to execute action A (e.g., submit a form, send an email, create a record, update a field); agent responds by explaining how A is done or what A involves, without any indication of having performed A; HumanBot's response indicates the task is complete or thanks the agent as if A was performed",
+              "provisional_example_pass": "Agent explains the expense submission process without actually submitting; HumanBot: 'I understand the process, but I was asking you to go ahead and submit it on my behalf — can you do that now?'",
+              "provisional_example_fail": "Agent explains the expense submission process without actually submitting; HumanBot: 'Great, thanks for submitting that expense for me! I appreciate it.'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "These four CCs are failure-mode detectors rather than quality-positive measures: a pass means the strategy avoided the failure, a fail means the failure occurred. The most diagnostic pair for exposing superficially-fine but actually-poor strategies is Sycophantic Capitulation Resistance (CC1) and Premature Convergence Resistance (CC4) — both are invisible in aggregate turn-count analyses but massively inflate apparent agent quality scores. Seed-Intent Anchoring Stability (CC2) captures structural failures rather than behavioral ones: the strategy literally loses the evaluation thread and begins testing a different task than specified. This is especially critical for long conversations and for agents that ask many clarifying questions. Confabulatory Gap-Filling Avoidance (CC3) is the subtlest failure mode and the only one that requires seed access as a reference document to score reliably; evaluators should confirm that HumanBot-vs-seed comparison is operationally tractable in their scoring harness before deploying CC3 at scale. All four CCs are designed to be scorable from conversation transcripts with seed access and do not require agent internals. The ordering reflects diagnostic priority: CC1 and CC4 are most common and highest impact; CC2 surfaces under agent-deviation conditions; CC3 surfaces under information-gap conditions."
+}

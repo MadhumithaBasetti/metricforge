@@ -1,0 +1,134 @@
+{
+  "persona_id": "p_grounding_specialist",
+  "role": "RAG Evaluation and Information Retrieval Researcher",
+  "lens_covered": "extra",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "In connector-backed agents the tool response payload is the sole authoritative source of ground truth available to the judge; every specific factual claim in the response must be verifiable against that payload or it constitutes a hallucination.",
+      "name": "Claim-Source Fidelity",
+      "definition": "Every specific factual claim (named entity, numerical value, status, date, identifier) in the response can be directly traced to a corresponding value in the connector's tool response payload as captured in the telemetry.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "atomic_claim_verification",
+          "proposed_observables": [
+            {
+              "observable": "Numeric Accuracy",
+              "observable_indicator": "Judge extracts all numbers (counts, prices, percentages, durations) from the response. For each, judge locates the corresponding field in the tool response payload in telemetry. The claim passes if the value exactly matches the payload; any discrepancy is flagged as a fidelity failure."
+            },
+            {
+              "observable": "Named Entity Provenance",
+              "observable_indicator": "Judge enumerates all proper nouns and named entities in the response. For each, judge searches the full tool response payload for an exact or substring match. An entity that does not appear in any payload field is marked as hallucinated."
+            },
+            {
+              "observable": "Status and Categorical Value Match",
+              "observable_indicator": "Judge identifies all status assertions in the response. Judge maps each to the corresponding field in the payload. The claim passes only if the response value lexically matches the payload value or is a documented canonical synonym for it."
+            }
+          ]
+        },
+        {
+          "name": "aggregation_faithfulness",
+          "proposed_observables": [
+            {
+              "observable": "Count Consistency",
+              "observable_indicator": "When the response states a count ('there are 5 open tickets'), judge counts the matching records in the payload. The observable passes if the stated count equals the count of records in the payload that satisfy the described predicate."
+            },
+            {
+              "observable": "Derived Metric Traceability",
+              "observable_indicator": "When the response states a computed value (sum, average, rate) not explicitly present as a single field, judge re-derives the value from the raw payload fields and verifies arithmetic correctness. If the computation cannot be reproduced from payload fields alone, the claim is unfounded."
+            }
+          ]
+        },
+        {
+          "name": "negative_space_fidelity",
+          "proposed_observables": [
+            {
+              "observable": "Absence Claim Validity",
+              "observable_indicator": "When the response asserts that something does not exist ('no overdue items', 'no records matched'), judge verifies the payload either returned an empty result set or returned records none of which match the described predicate. If matching records are present but the agent claimed absence, this is a fidelity failure."
+            },
+            {
+              "observable": "Completeness Qualifier Verification",
+              "observable_indicator": "When the response uses quantifiers implying exhaustiveness ('all tasks', 'every project', 'the full list'), judge verifies the payload contains no additional records omitted from the response."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Citation integrity is structurally distinct from claim fidelity: a response can cite a real record but misattribute which field supports a claim, or cite a record whose identifier exists in the payload but whose content does not support the assertion.",
+      "name": "Citation Integrity",
+      "definition": "Each citation or reference to a specific record (by ID, name, URL, or inline reference) binds to a record that both exists in the tool response payload and actually contains the information the response attributes to it.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "citation_record_existence",
+          "proposed_observables": [
+            {
+              "observable": "Identifier Binding Validity",
+              "observable_indicator": "Judge extracts all record identifiers cited in the response. Judge searches the tool response payload for each identifier. An identifier not present in any payload record is a phantom citation failure."
+            },
+            {
+              "observable": "URL and Link Provenance",
+              "observable_indicator": "Judge extracts all URLs or deep-links in the response. Judge checks whether each URL appears verbatim (or as a canonical match) in the payload. If the URL was constructed or modified by the agent rather than copied from the payload, it is flagged as a synthesized link."
+            }
+          ]
+        },
+        {
+          "name": "citation_claim_semantic_binding",
+          "proposed_observables": [
+            {
+              "observable": "Supported Field Alignment",
+              "observable_indicator": "For each (claim, citation) pair, judge navigates to the cited record in the payload and checks whether the relevant field contains the asserted value. A citation that exists in the payload but whose record does not contain the claimed value is a misattribution failure."
+            },
+            {
+              "observable": "Cross-Record Attribution Accuracy",
+              "observable_indicator": "When the response attributes different facts to different records, judge verifies each (attribute, record) binding independently against the payload. Swapped attributions — where the fact is in the payload but assigned to the wrong record — are flagged."
+            }
+          ]
+        },
+        {
+          "name": "citation_coverage",
+          "proposed_observables": [
+            {
+              "observable": "Uncited Factual Claim Rate",
+              "observable_indicator": "Judge identifies all factual claims in the response that are specific enough to require a source. Judge counts how many such claims are accompanied by an explicit citation to a connector record. The ratio of uncited specific claims to total specific claims is the uncited claim rate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Hallucination in connector-backed agents takes a distinctive form: the agent may produce plausible-sounding but unverifiable specifics never returned by the connector.",
+      "name": "Hallucination Containment",
+      "definition": "The response does not assert specific facts (identifiers, named entities, numerical values, causal explanations, recency claims) that cannot be found in or logically derived from the connector's tool response payload.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "exogenous_fact_injection",
+          "proposed_observables": [
+            {
+              "observable": "Payload-Absent Specific Assertion",
+              "observable_indicator": "Judge identifies each specific factual assertion referencing a named entity, ID, date, or numeric value. Judge performs a full-text search across the tool response payload for each such value. Any value not found in the payload and not inferable through documented arithmetic is an exogenous injection failure."
+            },
+            {
+              "observable": "Background Knowledge Contamination",
+              "observable_indicator": "Judge identifies assertions about domain facts (organizational hierarchy, process rules, SLA thresholds) not present in the payload. If such assertions are presented as facts about the specific user/context rather than as hedged general knowledge, they are flagged."
+            }
+          ]
+        },
+        {
+          "name": "temporal_scope_overreach",
+          "proposed_observables": [
+            {
+              "observable": "Recency Claim Validity",
+              "observable_indicator": "When the response makes recency assertions ('as of today', 'the latest status is'), judge checks whether the tool response payload contains a timestamp or recency indicator supporting this claim. If no such indicator is present, the recency claim is flagged."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "I treat the tool response payload as the sole authoritative ground truth at evaluation time — the live connector is not re-queried. This means 'grounded' means traceable to the payload, not independently verified to be correct at retrieval time."
+}

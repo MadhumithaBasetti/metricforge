@@ -1,0 +1,292 @@
+{
+  "search_metadata": {
+    "rationale": "Grounding attempted to find existing frameworks for measuring AI opportunity value at the task/workflow level within professional roles — spanning labor economics (automation probability), HCI (human agency), service design (pain/satisfaction measurement), and qualitative research methodology (interview-to-quantitative translation).",
+    "concept": "AI Value Opportunity",
+    "search_date": "2026-06-27",
+    "search_strategy": "Multi-source (arXiv title search) via fetch_webpage tool against arXiv title-search URL. Cross-domain queries spanning labor economics, HCI, service quality, ergonomics, and innovation management.",
+    "tools_used": [
+      "fetch_webpage (arXiv title search URL)"
+    ],
+    "confidence_threshold": 0.7,
+    "total_searched": 7,
+    "total_accepted": 4,
+    "total_rejected": 3,
+    "acceptance_rate": 0.571
+  },
+  "query_building_blocks": {
+    "rationale": "The concept straddles AI/HCI (where to apply AI), labor economics (automation exposure at task level), service design (pain point measurement), and qualitative research methodology (converting interviews to quantitative measures). Three facets plus divergence into adjacent disciplines that have measured opportunity/suitability constructs under other names.",
+    "construct_words": [
+      "opportunity",
+      "value",
+      "suitability",
+      "readiness",
+      "potential",
+      "exposure",
+      "pain intensity",
+      "solution gap",
+      "automation feasibility"
+    ],
+    "domain_words": [
+      "AI intervention",
+      "professional role",
+      "workflow task",
+      "copilot plugin",
+      "agent",
+      "scenario mapping"
+    ],
+    "adjacent_domain_words": [
+      "automation probability (labor economics)",
+      "task exposure (Acemoglu-Restrepo)",
+      "Human Agency Scale (HCI)",
+      "needs assessment (program evaluation)",
+      "SERVQUAL gap model (service design)",
+      "Technology Readiness Level (innovation)",
+      "Kano model (product management)",
+      "NASA-TLX workload (ergonomics)",
+      "job demands-resources (I/O psychology)"
+    ]
+  },
+  "anticipated_dimensions": [
+    {
+      "why": "Pain intensity determines whether the task is worth solving at all — a task with low friction has no opportunity regardless of AI capability.",
+      "theme": "pain intensity"
+    },
+    {
+      "why": "Current solution inadequacy determines whether existing tools (human workflows, software, existing AI) already solve the pain — if they do, the marginal value of new AI is low.",
+      "theme": "solution gap"
+    },
+    {
+      "why": "AI suitability determines whether the task's structure (data availability, decision complexity, ambiguity level) makes it tractable for AI at all.",
+      "theme": "AI feasibility"
+    },
+    {
+      "why": "Frequency and scale determine the total value at stake — a painful task done once a year has less opportunity than one done daily.",
+      "theme": "frequency and scale"
+    },
+    {
+      "why": "Human agency preference captures whether users actually want AI here — high-autonomy tasks may be resisted even if technically feasible.",
+      "theme": "human agency preference"
+    },
+    {
+      "why": "Post-AI bottleneck shift captures that after initial AI adoption, new constraints emerge — measuring what broke or shifted is needed for iteration.",
+      "theme": "post-adoption bottleneck shift"
+    }
+  ],
+  "sources_searched": [
+    {
+      "id": "source_1",
+      "source_type": "academic",
+      "title": "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce",
+      "authors": [
+        "Yijia Shao",
+        "Humishka Zope",
+        "Yucheng Jiang",
+        "Jiaxin Pei",
+        "David Nguyen",
+        "Erik Brynjolfsson",
+        "Diyi Yang"
+      ],
+      "year": 2025,
+      "venue": "arXiv preprint (Stanford, cs.CY)",
+      "url": "https://arxiv.org/abs/2506.06576",
+      "abstract_snippet": "Introduces a novel auditing framework to assess which occupational tasks workers want AI agents to automate or augment, and how those desires align with the current technological capabilities. Features an audio-enhanced mini-interview to capture nuanced worker desires and introduces the Human Agency Scale (HAS) as a shared language to quantify the preferred level of human involvement. Constructs the WORKBank database building on O*NET, captures preferences from 1,500 domain workers and capability assessments from AI experts across 844 tasks spanning 104 occupations. Divides tasks into four zones: Automation Green Light, Automation Red Light, R&D Opportunity Zone, Low Priority Zone.",
+      "query_matched": "automation potential",
+      "themes_informed": [
+        "human agency preference",
+        "AI feasibility",
+        "solution gap"
+      ],
+      "relevance_rationale": "Directly addresses the same problem: mapping AI opportunity across professional tasks by combining worker desire (pain/preference) with technical feasibility. The four-zone framework and Human Agency Scale are highly relevant measurement constructs. The mini-interview methodology parallels the user's qualitative approach.",
+      "relevance_confidence": 0.97,
+      "status": "accepted"
+    },
+    {
+      "id": "source_2",
+      "source_type": "academic",
+      "title": "Agentic AI and Occupational Displacement: A Multi-Regional Task Exposure Analysis of Emerging Labor Market Disruption",
+      "authors": [
+        "Ravish Gupta",
+        "Saket Kumar"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (submitted to IMF-OECD-PIIE-World Bank Conference)",
+      "url": "https://arxiv.org/abs/2604.00186",
+      "abstract_snippet": "Extends the Acemoglu-Restrepo task exposure framework to address labor market effects of agentic AI systems: autonomous AI agents capable of completing entire occupational workflows rather than discrete tasks. Unlike prior automation technologies that substitute for individual subtasks, agentic AI systems execute end-to-end workflows involving multi-step reasoning.",
+      "query_matched": "AI exposure occupations tasks",
+      "themes_informed": [
+        "AI feasibility",
+        "frequency and scale",
+        "post-adoption bottleneck shift"
+      ],
+      "relevance_rationale": "Extends the canonical task-exposure economic framework specifically to agentic AI (not just narrow automation). Relevant because the user's context involves building agent-based plugins that execute whole workflows, not just individual operations. The multi-regional analysis also provides a quantitative methodology for measuring exposure at task granularity.",
+      "relevance_confidence": 0.85,
+      "status": "accepted"
+    },
+    {
+      "id": "source_3",
+      "source_type": "academic",
+      "title": "The Future of Employment Revisited: How Model Selection Determines Automation Forecasts",
+      "authors": [
+        "Fabian Stephany",
+        "Hanno Lorenz"
+      ],
+      "year": 2021,
+      "venue": "arXiv preprint (econ.GN, stat.AP)",
+      "url": "https://arxiv.org/abs/2104.13747",
+      "abstract_snippet": "Revisits Frey and Osborne (2017) who estimated that half of US employment will be automated by algorithms within the next 20 years. Examines how model selection methodology determines the automation probability forecast — showing that choice of classification approach and feature engineering significantly affects predictions of automation potential.",
+      "query_matched": "future employment automation",
+      "themes_informed": [
+        "AI feasibility",
+        "pain intensity"
+      ],
+      "relevance_rationale": "Provides methodological grounding on how automation potential is measured and how different model/feature choices alter the measurement — a critical concern when building our own quantitative scoring instrument. The critique of Frey & Osborne's approach highlights pitfalls to avoid (single-number probability, occupation-level vs. task-level granularity).",
+      "relevance_confidence": 0.78,
+      "status": "accepted"
+    },
+    {
+      "id": "source_4",
+      "source_type": "academic",
+      "title": "AI for bureaucratic productivity: Measuring the potential of AI to help automate 143 million UK government transactions",
+      "authors": [
+        "Vincent J. Straub",
+        "Youmna Hashem",
+        "Jonathan Bright",
+        "Satyam Bhagwanani",
+        "Deborah Morgan",
+        "John Francis",
+        "Saba Esnaashari",
+        "Helen Margetts"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint (cs.CY, cs.AI)",
+      "url": "https://arxiv.org/abs/2403.14712",
+      "abstract_snippet": "Explores the size of the AI automation opportunity by mapping out the scale of citizen-facing bureaucratic decision-making procedures within UK central government. Measures potential for AI to improve public service productivity through automation of complex but repetitive bureaucratic tasks, freeing up the time of skilled staff.",
+      "query_matched": "automation potential",
+      "themes_informed": [
+        "frequency and scale",
+        "pain intensity",
+        "solution gap"
+      ],
+      "relevance_rationale": "Demonstrates an applied methodology for measuring AI potential at the task level within a specific professional domain (government services). Relevant as a concrete instance of moving from qualitative task mapping to quantitative opportunity measurement — exactly the transition the user seeks.",
+      "relevance_confidence": 0.82,
+      "status": "accepted"
+    },
+    {
+      "id": "source_5",
+      "source_type": "academic",
+      "title": "Exploring the Potential of Large Language Models for Automation in Technical Customer Service",
+      "authors": [
+        "Jochen Wulf",
+        "Juerg Meierhofer"
+      ],
+      "year": 2024,
+      "venue": "Proceedings of Spring Servitization Conference (SSC2024)",
+      "url": "https://arxiv.org/abs/2405.09161",
+      "abstract_snippet": "Investigates the potential of LLMs in transforming technical customer service through the automation of cognitive tasks. Uses a prototyping approach to assess feasibility of automating cognitive tasks in TCS with LLMs, employing real-world technical incident data from a Swiss telecom.",
+      "query_matched": "automation potential",
+      "themes_informed": [
+        "AI feasibility"
+      ],
+      "relevance_rationale": "While it demonstrates LLM automation assessment for a specific domain (TCS), it is narrow in scope — a single domain with prototyping-based feasibility rather than a generalizable measurement framework. Below threshold for informing the metric's general structure.",
+      "relevance_confidence": 0.55,
+      "status": "rejected"
+    },
+    {
+      "id": "source_6",
+      "source_type": "academic",
+      "title": "Proving the Potential of Skeleton Based Action Recognition to Automate the Analysis of Manual Processes",
+      "authors": [
+        "Marlin Berger",
+        "Frederik Cloppenburg",
+        "Jens Eufinger",
+        "Thomas Gries"
+      ],
+      "year": 2023,
+      "venue": "Proceedings of IntelliSys 2023",
+      "url": "https://arxiv.org/abs/2310.08451",
+      "abstract_snippet": "Proposes ML methods for analyzing manual processes in manufacturing compared to established approaches such as Methods-Time-Measurement (MTM). Addresses automation of process analysis in textiles and electronics sectors.",
+      "query_matched": "automation potential",
+      "themes_informed": [
+        "frequency and scale"
+      ],
+      "relevance_rationale": "Focuses narrowly on computer vision for manufacturing process analysis. The Methods-Time-Measurement (MTM) reference is interesting as an adjacent methodology for task decomposition, but the paper itself does not provide a generalizable measurement framework for AI opportunity.",
+      "relevance_confidence": 0.4,
+      "status": "rejected"
+    },
+    {
+      "id": "source_7",
+      "source_type": "academic",
+      "title": "Issues with Measuring Task Complexity via Random Policies in Robotic Tasks",
+      "authors": [
+        "Reabetswe M. Nkhumise",
+        "Mohamed S. Talamali",
+        "Aditya Gilra"
+      ],
+      "year": 2026,
+      "venue": "AAMAS 2026",
+      "url": "https://arxiv.org/abs/2602.18856",
+      "abstract_snippet": "Examines measuring task complexity in reinforcement learning, noting that RL task complexity measurement is essential for creating meaningful benchmarks and designing effective curricula. Discusses metrics for assessing task complexity in tabular vs non-tabular domains.",
+      "query_matched": "task complexity measurement",
+      "themes_informed": [
+        "AI feasibility"
+      ],
+      "relevance_rationale": "Addresses task complexity measurement but exclusively in the RL/robotics domain. The concept of task complexity is tangentially related (complex tasks may be harder for AI) but this paper does not address the human professional task domain or opportunity assessment.",
+      "relevance_confidence": 0.35,
+      "status": "rejected"
+    }
+  ],
+  "sources_rejected": [
+    {
+      "id": "rejected_1",
+      "title": "Exploring the Potential of Large Language Models for Automation in Technical Customer Service",
+      "query_matched": "automation potential",
+      "reason_rejected": "Too narrow in scope — single-domain prototype, not a generalizable measurement framework.",
+      "relevance_confidence": 0.55
+    },
+    {
+      "id": "rejected_2",
+      "title": "Proving the Potential of Skeleton Based Action Recognition to Automate the Analysis of Manual Processes",
+      "query_matched": "automation potential",
+      "reason_rejected": "Manufacturing-specific computer vision approach. MTM reference is interesting but paper does not generalize to AI opportunity measurement.",
+      "relevance_confidence": 0.4
+    },
+    {
+      "id": "rejected_3",
+      "title": "Issues with Measuring Task Complexity via Random Policies in Robotic Tasks",
+      "query_matched": "task complexity measurement",
+      "reason_rejected": "RL/robotics-only; does not address professional task domain or opportunity assessment.",
+      "relevance_confidence": 0.35
+    }
+  ],
+  "coverage_notes": [
+    {
+      "theme": "post-adoption bottleneck shift",
+      "status": "no_qualifying_source",
+      "note": "No source >= threshold specifically addressing measurement of new bottlenecks that emerge after AI adoption. Downstream CCs on this theme will rest on reasoning-based provenance (honest gap)."
+    },
+    {
+      "theme": "pain intensity",
+      "status": "partially_covered",
+      "note": "No dedicated pain-measurement source found (e.g. NASA-TLX, SERVQUAL gap model). Accepted sources touch pain obliquely through task exposure and bureaucratic productivity. Adjacent-discipline frameworks (SERVQUAL, Kano, JD-R) are well-known but did not surface via arXiv title search."
+    }
+  ],
+  "search_queries_used": [
+    "task automation potential assessment framework",
+    "AI readiness measurement scale workforce",
+    "occupation automation AI impact",
+    "SERVQUAL service quality measurement",
+    "automation potential",
+    "task complexity measurement",
+    "future employment automation",
+    "AI exposure occupations tasks",
+    "needs assessment prioritization",
+    "technology adoption readiness"
+  ],
+  "limitations": [
+    "Only arXiv title-search was available — no full-text search, Google Scholar, or Semantic Scholar.",
+    "Adjacent-discipline sources (SERVQUAL, Kano model, NASA-TLX, JD-R model) are primarily published in non-arXiv venues (journals, books) and were not retrievable with the available tool.",
+    "No web search tool available to fetch non-arXiv academic databases."
+  ],
+  "advisory_note": "Sources are ADVISORY. They refine panel roles and fill delphi's sources_informed_by[]; they NEVER decide whether a constituent concept exists. The real source->CC linkage is delphi-synthesis's job.",
+  "summary": "Grounding found strong direct coverage from labor economics and HCI research on measuring AI automation/augmentation potential at the task level. The Stanford WORKBank/HAS framework (Shao et al. 2025) is the most directly relevant — it combines qualitative worker interviews with quantitative scoring of both human desire and technical feasibility, and maps tasks into four opportunity zones. The Acemoglu-Restrepo task-exposure extension (Gupta & Kumar 2026) provides economic methodology for measuring agentic AI impact. Methodological critique (Stephany & Lorenz 2021) grounds the measurement validity concern. Applied exemplar (Straub et al. 2024) shows task-level AI opportunity measurement in practice. Gaps remain in dedicated pain-measurement scales and post-adoption bottleneck shift measurement, where downstream CCs will rely on practitioner reasoning informed by well-known but unretrievable frameworks (SERVQUAL, Kano, NASA-TLX, JD-R)."
+}

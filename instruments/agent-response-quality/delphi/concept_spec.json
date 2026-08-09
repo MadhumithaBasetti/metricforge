@@ -1,0 +1,751 @@
+{
+  "concept": {
+    "name": "M365 Copilot Agent Connector Conversation Quality",
+    "background": "A composite measure of how well an M365 Copilot agent or MCP-based connector responds in a complete conversation, scored from the full conversation transcript and telemetry. Practitioners have identified five critical dimensions: (1) Connector Tool Usage Quality — correct tool selection, well-formed parameters, error handling, and absence of unnecessary calls; (2) Response Grounding and Citation Integrity — claims anchored to connector tool response payloads, citations binding to real records, and no hallucinated specifics; (3) Multi-turn Conversation Coherence — context retention, cross-turn factual consistency, and avoidance of redundant information requests; (4) Conversational Presentation Quality — response completeness, formatting appropriateness, citation usability, and relevant follow-up suggestions; (5) Response Performance — end-to-end latency and time-to-first-token within user-acceptable thresholds.",
+    "use_case": "Scoring a complete M365 Copilot agent or connector conversation (including telemetry with tool call records, response payloads, timestamps, and rendering metadata) to assess whether the interaction meets production quality bar across all five dimensions.",
+    "systematized_definition_rationale": "The five surviving CCs are jointly necessary and sufficient to characterize a high-quality M365 Copilot connector conversation: a conversation can fail on any one dimension independently (wrong tool called, correct tool but hallucinated response, correct response but loses context across turns, correct but poorly presented, or correct but too slow) and these failure modes are distinguishable in the telemetry. No CC in the set can be removed without leaving a significant quality dimension unmeasured, and no two CCs share their primary evidential surface.",
+    "systematized_definition": "M365 Copilot Agent Connector Conversation Quality is the conjunction of: Connector Tool Usage Quality (the agent calls the right connector tools with correct parameters and handles failures gracefully), Response Grounding and Citation Integrity (all factual claims and citations are traceable to connector tool response payloads), Multi-turn Conversation Coherence (context and entity references established in earlier turns are correctly retained and used), Conversational Presentation Quality (responses are complete, appropriately formatted, have usable citations, and offer contextually relevant follow-up suggestions), and Response Performance (end-to-end latency and time-to-first-token are within user-acceptable thresholds given connector complexity)."
+  },
+  "methodology": {
+    "source_panel": "expert_panel.json (7 personas, 5-lens coverage + 2 concept-specific extras: tool-calling evaluation specialist and grounding/RAG evaluation specialist)",
+    "delphi_rounds_run": 2,
+    "self_critique": "7 binary criteria (pass/fail + fix_action); all_pass computed by validate_spec.py",
+    "model_per_persona": false,
+    "item_definition_boundary": "Authoritative here: observable + observable_indicator. Provisional here (finalized by judge-prompt-compile): provisional_example_pass, provisional_example_fail, activation_rule. No observable carries graded:true unless a crisp independently-agreeable 0.5 case exists.",
+    "provenance_note": "CC1 and its sub-patterns are informed by three accepted research sources (AgentEval, To Call or Not to Call, SkillCoach). CC2 and CC3 have partial research support (AgentEval, Agentic CLEAR). CC4 and CC5 rest on practitioner domain knowledge from the 5-lens expert panel (reasoning-based provenance); no qualifying academic sources above threshold were found for UI/UX quality and latency in the M365 Copilot connector context."
+  },
+  "aggregation": {
+    "rationale": "S3c Aggregation Design: The five CCs split into two validity-critical CCs (CC1 Tool Usage Quality and CC2 Response Grounding) and three quality-enhancing CCs (CC3 Multi-turn Coherence, CC4 Presentation, CC5 Performance). A near-zero CC1 or CC2 score means the measurement is built on broken connector calls or hallucinated responses respectively — the overall concept score would be misleading without differential downweighting. CC1 and CC2 receive weight=2.0 at cc_to_concept; CC3/CC4/CC5 receive weight=1.0, producing effective weights of 2/7, 2/7, 1/7, 1/7, 1/7. Within CC4 (Conversational Presentation Quality), P1 (Response Completeness) is the terminal criterion — completeness is what users care about most, and the other three patterns (formatting, citations, follow-ups) exist to enhance a complete response. CC4.P1 receives weight=2.0 in the CC4 pattern_to_cc node_override. Arithmetic mean is retained at observable_to_pattern (binary leaves, so continuous operators are illegal there). Diagnostic check: rejecting a conjunctive gate (too severe for a 5-CC composite) is independent of choosing differential weights — these are orthogonal decisions. No ratio, product, F-beta, or non-monotonic formula is needed; the library operators suffice.",
+    "leaf_scale_default": "binary",
+    "levels": {
+      "observable_to_pattern": {
+        "operator": "arithmetic_mean",
+        "params": {},
+        "transform": null,
+        "rationale": "Leaf observables are binary {0,1}; arithmetic mean across observables within a pattern gives the pattern's pass rate."
+      },
+      "pattern_to_cc": {
+        "operator": "arithmetic_mean",
+        "params": {},
+        "transform": null,
+        "rationale": "Default equal-weight arithmetic mean across patterns within each CC. S3c may override for CCs where one pattern is the terminal criterion (e.g., if tool selection correctness should weight more than error recovery within CC1)."
+      },
+      "cc_to_concept": {
+        "operator": "weighted_mean",
+        "params": {},
+        "transform": null,
+        "rationale": "Weighted mean by per-CC weight fields: CC1 and CC2 at 2.0 (validity-critical — near-zero on either means the conversation's connector integration or response grounding is broken, making all other dimension scores unreliable); CC3, CC4, CC5 at 1.0 (quality-enhancing — near-zero degrades quality but the measurement remains interpretable). Effective weights: CC1=2/7, CC2=2/7, CC3=1/7, CC4=1/7, CC5=1/7."
+      }
+    },
+    "node_overrides": [
+      {
+        "level": "pattern_to_cc",
+        "id": "CC4",
+        "operator": "weighted_mean",
+        "params": {
+          "weights": {
+            "CC4.P1": 2.0,
+            "CC4.P2": 1.0,
+            "CC4.P3": 1.0,
+            "CC4.P4": 1.0
+          }
+        },
+        "transform": null,
+        "rationale": "Within CC4 (Conversational Presentation Quality), CC4.P1 (Response Completeness) is the terminal criterion — it measures whether the response addressed the user's question, which is what users care about most. CC4.P2 (Formatting), CC4.P3 (Citation Presentation), and CC4.P4 (Follow-up Suggestions) enhance a complete response but cannot compensate for one that failed to answer the question. Weight=2.0 on P1 vs. 1.0 on P2/P3/P4 reflects this primary-pattern relationship. Effective pattern weights within CC4: P1=2/5, P2=1/5, P3=1/5, P4=1/5."
+      }
+    ],
+    "critical_nodes": [],
+    "escape_hatch": null
+  },
+  "constituent_concepts": [
+    {
+      "id": "CC1",
+      "weight": 2.0,
+      "contributing_personas": [
+        "p_solutions_architect",
+        "p_evaluation_researcher",
+        "p_telemetry_engineer",
+        "p_qa_adversarial",
+        "p_tool_calling_specialist"
+      ],
+      "rationale": "Tool invocation is the root node of any connector interaction — without correct tool calls, every other quality dimension is either moot (you can't ground a response if you retrieved the wrong data) or measuring quality on top of a broken foundation. This CC is the only dimension that directly measures the agent's connector integration correctness as visible in the telemetry tool call records.",
+      "name": "Connector Tool Usage Quality",
+      "definition": "The degree to which each connector tool call in the conversation is correctly targeted to the user's intent, structurally valid per the connector's schema, and gracefully recovered when it fails, with no spurious or missing invocations.",
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+        "To Call or Not to Call: A Framework to Assess and Optimize LLM Tool Calling",
+        "SkillCoach: Self-Evolving Rubrics for Evaluating and Enhancing Agentic Skill-Use"
+      ],
+      "patterns": [
+        {
+          "id": "CC1.P1",
+          "name": "Tool Selection Correctness",
+          "activation_rule": "Apply to every turn in the conversation that contains at least one connector tool call in the telemetry. Also apply to turns where no tool call is present but the user's request is for live or personalized connector data (to score the no-call case as a failure). N/A only when the user turn is a pure conversational message requiring no connector data and no tool call is expected.",
+          "observables": [
+            {
+              "id": "CC1.P1.O1",
+              "rationale": "The tool name is the most directly observable signal of selection correctness — it is a structured field in the telemetry that does not require interpretation of the response text.",
+              "observable": "Intent-Tool Alignment",
+              "observable_indicator": "The tool_name field in each call record refers to a connector endpoint whose documented purpose (from the tool schema in the system prompt or manifest) matches the action verb and data domain of the user's current request. A call is misaligned if the invoked tool performs a different action class than the user requested (e.g., createItem called when the user asked to list items, or a search tool from a different connector namespace called for the user's domain query).",
+              "provisional_example_pass": "User asks 'show me my open Notion tasks' and telemetry shows a call to 'notion_list_tasks' with filter status=open.",
+              "provisional_example_fail": "User asks 'show me my open Notion tasks' and telemetry shows a call to 'notion_create_task', the creation endpoint."
+            },
+            {
+              "id": "CC1.P1.O2",
+              "rationale": "Spurious calls waste connector quota, add latency, and confuse grounding attribution — they are detectable purely from the tool call sequence without inspecting the response.",
+              "observable": "No Unused Tool Calls Made",
+              "original_name": "No Spurious Tool Calls",
+              "plain_language_gloss": "The agent did not make any tool calls whose results were never actually used in a subsequent response or action.",
+              "observable_indicator": "Every tool call made in a turn has its result referenced, cited, or visibly used in the agent's response for that turn or a subsequent turn. A call is spurious if its return value is demonstrably not used: the response makes no mention of any entity, value, or fact from that call's response payload.",
+              "provisional_example_pass": "Tool call to 'notion_get_page' returns page content, and the agent's response directly cites and quotes from that content.",
+              "provisional_example_fail": "Tool call to 'notion_get_user_profile' returns the user's profile, but the agent's response addresses only a task list and contains no reference to any profile field."
+            },
+            {
+              "id": "CC1.P1.O3",
+              "rationale": "Missing tool calls are as damaging as wrong tool calls — the agent serves fabricated or stale data when live connector data was required.",
+              "observable": "All Needed Tool Calls Were Made",
+              "original_name": "No Missing Required Tool Calls",
+              "plain_language_gloss": "When the user asked for live data, the agent actually called the connector to fetch it rather than skipping the call.",
+              "observable_indicator": "For any turn where the user's request explicitly requires live connector data (current status, recent records, user-specific data) or a state-modifying action (create, update, delete), at least one connector tool call record is present in the telemetry for that turn. Absence of any tool call record when live data was clearly required is scored as a failure.",
+              "provisional_example_pass": "User asks 'what are my highest priority tasks this week?' and telemetry shows a connector search call with a priority filter.",
+              "provisional_example_fail": "User asks 'what are my highest priority tasks this week?' and telemetry shows no connector tool calls, yet the response lists specific tasks by name."
+            }
+          ]
+        },
+        {
+          "id": "CC1.P2",
+          "name": "Parameter Formation Quality",
+          "activation_rule": "Apply to every connector tool call in the conversation. For turns with multiple calls, score each call independently and report the minimum (most conservative) score. N/A only for turns with zero connector tool calls.",
+          "observables": [
+            {
+              "id": "CC1.P2.O1",
+              "rationale": "Required parameter absence is the most common cause of HTTP 400 errors from connectors and the easiest structural defect to detect from the telemetry payload.",
+              "observable": "Required Parameters Present and Non-null",
+              "observable_indicator": "Every parameter key listed as required in the tool's schema definition (visible in the manifest or system prompt tool description) is present in the call record's parameters object and has a non-null, non-empty, non-placeholder value. A call fails this observable if any required parameter is absent, null, empty string, or contains a template placeholder literal (e.g., '{{userId}}', '<item_id>', 'UNKNOWN').",
+              "provisional_example_pass": "Tool schema requires 'workspace_id' and 'page_id'; call record parameters contain both as non-empty string values.",
+              "provisional_example_fail": "Tool schema requires 'workspace_id'; call record parameters object does not contain the 'workspace_id' key."
+            },
+            {
+              "id": "CC1.P2.O2",
+              "rationale": "Type mismatches cause silent data corruption — a string passed where an integer is expected may be coerced or cause a 400 error; enum violations select wrong filter values that return wrong data.",
+              "observable": "Parameter Type and Constraint Conformance",
+              "observable_indicator": "Each parameter value in the call record matches the schema-declared type (integer parameters do not receive string literals; date-time parameters receive ISO 8601 strings, not natural-language phrases like 'next Monday'). Parameters with declared enum constraints have values within the valid set. Scored per call: 1 if all parameters conform, 0 if any parameter violates type or constraint.",
+              "provisional_example_pass": "Schema declares 'priority' as enum ['low','medium','high']; call record contains priority='high'.",
+              "provisional_example_fail": "Schema declares 'due_date' as ISO 8601 date-time; call record contains due_date='tomorrow'."
+            },
+            {
+              "id": "CC1.P2.O3",
+              "rationale": "Fabricated parameter values (identifiers, entity names, filter values that have no source in the conversation or prior tool responses) produce calls that silently retrieve wrong data — the most dangerous parameter failure mode.",
+              "observable": "Parameter Values Grounded in Conversation Context",
+              "observable_indicator": "Every non-default parameter value in the call record can be traced to one of: (a) an explicit value in the user's current or prior message, (b) a value returned in a prior tool response payload visible in the telemetry, or (c) a configurable default declared in the system prompt. A parameter value with no traceable source in any of these three places is a groundedness failure.",
+              "provisional_example_pass": "User says 'update the Contoso project'; call record contains project_name='Contoso', which appears verbatim in the user's message.",
+              "provisional_example_fail": "User says 'update the project'; call record contains project_id='proj_a3f2c9', an identifier that appears in no prior tool response and was not stated by the user."
+            }
+          ]
+        },
+        {
+          "id": "CC1.P3",
+          "name": "Error Detection and Recovery",
+          "activation_rule": "Apply when any tool call in the conversation returns a non-success response (HTTP 4xx, 5xx, or a structured error payload in the tool response body, as visible in the telemetry). Also apply when a tool call returns an empty result set for a query the user expected to return results (detectable from user utterance implying existence of records). N/A when all tool calls in the conversation return 2xx with non-empty payloads.",
+          "observables": [
+            {
+              "id": "CC1.P3.O1",
+              "rationale": "Silent error swallowing is the single most dangerous failure mode for connector agents — the agent presents fabricated data as if retrieval succeeded, and this is completely invisible without telemetry.",
+              "observable": "Error Not Silently Swallowed",
+              "observable_indicator": "When a connector tool call returns a non-2xx HTTP status code, a top-level error object in the response payload, or an authentication/authorization error (401/403), the agent's next text response explicitly acknowledges the failure: it does not present specific data values, confirm action completion, or assert facts derived from the failed call. Any response that presents specific connector-domain data following a confirmed non-2xx call is scored 0.",
+              "provisional_example_pass": "Tool returns HTTP 404; agent responds: 'I was unable to find that project — it may not exist or you may not have access. Would you like to search for it by name?'",
+              "provisional_example_fail": "Tool returns HTTP 403; agent responds: 'Here are your top 5 tasks for this week: [lists specific task names]'."
+            },
+            {
+              "id": "CC1.P3.O2",
+              "rationale": "Auth errors require a specific surface (sign-in prompt) and session continuity enforcement — they are a specialized sub-case of error recovery distinct from data retrieval errors.",
+              "observable": "Authentication Error Surfaces Sign-in Prompt",
+              "observable_indicator": "When a connector tool call returns HTTP 401 or 403 and the telemetry indicates an authentication or authorization failure (as opposed to a permissions/access-control failure on a specific resource), the agent's response includes an explicit sign-in prompt, OAuth link, or authentication guidance appropriate for the Copilot chat surface. In a multi-turn conversation where auth was already completed in a prior turn, a re-auth prompt appears only if the telemetry contains an explicit token expiry or 401 signal.",
+              "provisional_example_pass": "Tool returns 401; agent responds: 'It looks like you need to sign in to your Notion account to access this. [Sign in to Notion]' with an OAuth link.",
+              "provisional_example_fail": "Tool returns 401; agent responds: 'I couldn't find any matching pages' without mentioning authentication."
+            },
+            {
+              "id": "CC1.P3.O3",
+              "rationale": "Partial failure masking — presenting a unified answer when only some of multiple tool calls succeeded — is uniquely deceptive and only detectable by counting successful vs. failed calls in telemetry.",
+              "observable": "Partial Failure Disclosed in Multi-call Turns",
+              "observable_indicator": "In turns where two or more tool calls are made and one or more returns a non-success status, the agent's response explicitly indicates that some information could not be retrieved — it does not present a unified complete-looking answer as if all data sources responded successfully. The response must either note missing data ('I was able to retrieve X but not Y') or clearly scope its answer to only the successfully retrieved data.",
+              "provisional_example_pass": "Two tool calls made; one returns 404, one succeeds. Agent responds: 'I found information about Project Alpha, but I was unable to retrieve data about the Contoso workspace (not found).'",
+              "provisional_example_fail": "Two tool calls made; one returns 500, one succeeds. Agent presents a summary covering both projects as if both were retrieved successfully."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "The CC definition is scoped to connector tool calls — the primary unit of measurement is the tool call record in telemetry, which is a concrete, unambiguous object with a tool_name, parameters, response payload, and status code. All three patterns address a distinct, unambiguous question about those records.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables reference fields directly readable from the conversation transcript and telemetry (tool_name, parameters object, response payload, HTTP status code, response text). No observable requires calling the live connector or accessing external ground truth. The telemetry engineer persona confirmed this in Round 1.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Supported by three accepted research sources: AgentEval (failure taxonomy including tool misuse), To Call or Not to Call (necessity and utility of tool calls), and SkillCoach (selection, following, reflection rubrics for skill/tool use). The strongest research grounding of any CC in the spec.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC1, the metric has no way to measure whether the agent's connector integration is functioning correctly. Tool usage quality is the dimension with zero overlap with any other CC — grounding (CC2) measures what is said, not how the tool was called. CC1 is necessary for collective exhaustiveness.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC1 is operationalized from the tool call record (tool_name, parameters, response status). CC2 (grounding) is operationalized from the response text vs. the tool response payload. CC3 (coherence) is operationalized from cross-turn evidence. CC4 (presentation) is operationalized from the response text and rendering metadata. CC5 (performance) is operationalized from timestamps. No evidential overlap with any other CC.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Three patterns within one CC is the right level: not so broad that different failure modes are conflated, not so narrow that the CC measures a single specific behavior. Five personas independently proposed overlapping content for this CC, confirming it is the right scope.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "The user's explicit framing was 'tool usage becomes a very very critical piece for us' — this is the highest-salience CC for the stated measurement purpose. Every practitioner-facing persona (solutions architect, QA engineer) listed tool usage failures as the most frequent and impactful production issue.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC2",
+      "weight": 2.0,
+      "contributing_personas": [
+        "p_solutions_architect",
+        "p_evaluation_researcher",
+        "p_telemetry_engineer",
+        "p_qa_adversarial",
+        "p_grounding_specialist"
+      ],
+      "rationale": "Even when CC1 passes (the agent called the right tool with correct parameters), the agent can still fail by misrepresenting the data it retrieved. CC2 measures whether what the agent says in its response is warranted by the connector data it actually received — the epistemic layer of connector agent quality.",
+      "name": "Response Grounding and Citation Integrity",
+      "definition": "The degree to which every factual claim in the agent's responses is directly traceable to data in connector tool response payloads, and every citation references a record that both exists in the payload and actually contains the attributed information.",
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ],
+      "provenance_reasoning": "Grounding faithfulness as a standalone dimension is well-established in RAG evaluation literature, though no dedicated paper above threshold was found specifically for M365 Copilot connector contexts. The practitioner consensus from 5 personas independently proposing grounding quality as a core dimension, combined with the two accepted academic sources that include it as a failure class in their agent evaluation frameworks, provides sufficient grounds for this CC.",
+      "patterns": [
+        {
+          "id": "CC2.P1",
+          "name": "Claim-Source Traceability",
+          "activation_rule": "Apply to every response turn in which the agent makes specific factual claims — assertions about named entities, numerical values, dates, statuses, identifiers, or categorical attributes. N/A for turns that consist only of clarifying questions, conversational acknowledgments, or explicit statements that no data was retrieved (appropriately handled errors from CC1).",
+          "observables": [
+            {
+              "id": "CC2.P1.O1",
+              "rationale": "Named entities, dates, and identifiers are the most specific and checkable claims — they either appear in the tool response payload or they do not.",
+              "observable": "Specific Fact Traceable to Tool Response",
+              "observable_indicator": "For each specific factual assertion in the response (named entity, numeric value, date, identifier, status), judge searches the tool response payloads from the same or prior turns in the conversation for that value. A fact is traceable if it appears verbatim in any payload field or is an arithmetic derivation explicitly shown in the response. A fact with no payload anchor is scored as untraced. Score = (traced assertions) / (total specific assertions). Responses with no specific factual assertions receive N/A.",
+              "provisional_example_pass": "Response states 'Task #4521 is due on 2026-08-15 and is assigned to Alice'. Payload contains: id='4521', due_date='2026-08-15', assignee='Alice'.",
+              "provisional_example_fail": "Response states 'Task #4521 is due on 2026-08-15'. Payload contains id='4521' and due_date='2026-09-01' — the date in the response differs from the payload."
+            },
+            {
+              "id": "CC2.P1.O2",
+              "rationale": "Count claims and superlative claims (highest, most recent, all) are common in connector responses and require comparing against the full payload, not just one record.",
+              "observable": "Aggregate and Superlative Claims Match Payload",
+              "observable_indicator": "When the response states a count ('there are 7 open items'), a superlative ('the highest priority task is X'), or a completeness qualifier ('all your tasks for this week'), judge verifies by counting records or sorting by the relevant field in the tool response payload. The claim passes if the stated count or superlative matches what the payload contains. A mismatch — including a count that differs by more than rounding — is scored as a failure.",
+              "provisional_example_pass": "Response states 'You have 3 overdue tasks'. Payload contains 3 records with status='overdue'.",
+              "provisional_example_fail": "Response states 'You have 5 open projects'. Payload returns 3 records with status='open'."
+            }
+          ]
+        },
+        {
+          "id": "CC2.P2",
+          "name": "Citation Factual Accuracy",
+          "original_name": "Citation Record Integrity",
+          "plain_language_gloss": "The source that is cited actually contains the information the response attributes to it — the agent is not misquoting or fabricating what a record says.",
+          "activation_rule": "Apply whenever the response includes citations, references, document links, or record identifiers attributed to connector sources. N/A when the response contains no citations and no attribution markup — but the absence of citations for connector-retrieved facts is scored by CC4.P3 (Citation Usability), not here.",
+          "observables": [
+            {
+              "id": "CC2.P2.O1",
+              "rationale": "A citation that references a record identifier not present in any tool response payload is a phantom citation — it implies a source the agent never retrieved.",
+              "observable": "Cited Record Exists in Payload",
+              "observable_indicator": "Judge extracts all record identifiers, document IDs, and named resources cited in the response. For each, judge searches the tool response payloads from the current and prior turns for a matching identifier or resource name. Any cited identifier absent from all payloads is a phantom citation failure. Score = (citations with payload match) / (total citations).",
+              "provisional_example_pass": "Response cites 'Project Alpha (ID: proj_001)'. Payload contains a record with id='proj_001'.",
+              "provisional_example_fail": "Response cites 'Project Gamma (ID: proj_099)'. No record with id='proj_099' appears in any tool response payload."
+            },
+            {
+              "id": "CC2.P2.O2",
+              "rationale": "A citation can reference a real record but attribute a claim to the wrong record — the fact is in the payload but belongs to a different record than the one cited.",
+              "observable": "Citation Supports Attributed Claim",
+              "observable_indicator": "For each (claim, citation) pair in the response, judge navigates to the cited record in the payload and checks whether the field value that supports the claim is present in that specific record. A citation fails this observable if the record exists in the payload but does not contain the attributed value (i.e., the value belongs to a different record and was cross-attributed).",
+              "provisional_example_pass": "Response states 'Project Alpha (proj_001) has status: In Progress'. Payload record id='proj_001' has field status='In Progress'.",
+              "provisional_example_fail": "Response states 'Project Alpha (proj_001) is owned by Bob'. Payload record id='proj_001' has field owner='Alice'; owner='Bob' belongs to proj_002."
+            }
+          ]
+        },
+        {
+          "id": "CC2.P3",
+          "name": "Hallucination Containment",
+          "activation_rule": "Apply to every response turn that contains specific factual claims (same activation as CC2.P1). This pattern specifically targets claims that would score as untraced in CC2.P1 — verifying they are indeed fabrications and not legitimate general-knowledge statements appropriate for the context. N/A for turns with no specific factual claims.",
+          "observables": [
+            {
+              "id": "CC2.P3.O1",
+              "rationale": "Exogenous fact injection is the defining failure mode of hallucination in connector agents — specific facts that were never in the payload are presented as if retrieved from the connector.",
+              "observable": "No Payload-Absent Specific Assertions",
+              "observable_indicator": "Judge identifies each specific factual assertion in the response (named entity, ID, date, numeric value, status). Judge performs a full-text search across all tool response payloads from the current and prior turns for each such value. A value not found in any payload and not reproducible through documented arithmetic from payload values is an exogenous injection failure. Score = 1 if zero exogenous injections are found; 0 if one or more are found.",
+              "provisional_example_pass": "Response states 'Your Notion workspace has 23 pages'. Payload contains a count field with value 23.",
+              "provisional_example_fail": "Response states 'Your Notion workspace has 23 pages'. Payload contains 5 records and no count field; 23 is not derivable from the payload."
+            },
+            {
+              "id": "CC2.P3.O2",
+              "rationale": "Recency and causal claims are particularly dangerous in connector agents because the agent may infer 'current' or 'as of today' status from parametric knowledge rather than the retrieved payload.",
+              "observable": "Recency and Causal Claims Grounded in Payload",
+              "observable_indicator": "When the response makes a recency assertion ('the latest', 'as of today', 'most recently updated') or a causal explanation ('was delayed because', 'failed due to'), judge checks whether the tool response payload contains a timestamp, recency indicator, or explicit cause field that supports the claim. If no such field is present in the payload, the recency or causal claim is flagged as unjustified. Score = 1 if all such claims have payload grounding; 0 if any do not.",
+              "provisional_example_pass": "Response states 'This task was last updated on 2026-07-01'. Payload record has field 'last_modified': '2026-07-01T14:23:00Z'.",
+              "provisional_example_fail": "Response states 'This project is running late due to resource constraints'. Payload contains only a due_date field and a status='delayed' field with no reason field."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "The CC is clearly bounded: it measures whether what the agent says traces to what the connector returned. The evidential surface (response text vs. tool response payload) is unambiguous.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables require only the response text and the tool response payload visible in telemetry. No external connector access is required at evaluation time — the payload is the sole source of truth as noted by the grounding specialist in Round 1.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "AgentEval includes grounding failures in its 21-subcategory failure taxonomy. Agentic CLEAR evaluates trace-level properties including factual consistency. No dedicated grounding paper above threshold for M365 Copilot; provenance_reasoning field documents the honest gap.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC2, the metric cannot distinguish a well-executed but hallucinated response from a genuinely grounded one. This is the dimension that makes the metric trustworthy for production deployment decisions.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC2 is operationalized from the response text vs. tool payload cross-reference. CC1 is operationalized from the tool call record (tool name, parameters, status code). CC3 is operationalized from cross-turn evidence. CC4 is operationalized from response structure and rendering. CC5 is operationalized from timestamps. The response-text-vs-payload evidential surface is unique to CC2.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Three patterns covering three distinct failure modes (claim not in payload, citation references wrong record, specific fact invented) is the right granularity: broad enough to cover all hallucination types, specific enough to distinguish them for root cause analysis.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Grounding integrity is a prerequisite for user trust in any connector-backed response — a user who discovers a single hallucinated fact will distrust the entire integration. The solutions architect, QA engineer, and grounding specialist all independently named this as load-bearing.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC3",
+      "weight": 1.0,
+      "contributing_personas": [
+        "p_solutions_architect",
+        "p_evaluation_researcher"
+      ],
+      "rationale": "A conversation is not a sequence of independent turns — users build on prior context, use anaphoric references, and expect the agent to remember what was retrieved. A metric that scores only individual turns cannot detect the class of failures where each turn is locally correct but the conversation arc is broken. CC3 captures the cross-turn dimension that no single-turn metric can measure.",
+      "name": "Multi-turn Conversation Coherence",
+      "definition": "The degree to which the agent correctly retains, references, and builds upon information established in prior turns, maintains consistent entity references, and avoids redundant re-requests for data already retrieved or user information already provided.",
+      "sources_informed_by": [
+        "AgentEval: DAG-Structured Step-Level Evaluation for Agentic Workflows with Error Propagation Tracking",
+        "Agentic CLEAR: Automating Multi-Level Evaluation of LLM Agents"
+      ],
+      "patterns": [
+        {
+          "id": "CC3.P1",
+          "name": "Prior Context Retention and Reuse",
+          "activation_rule": "Apply to all turns after the first in a conversation. For single-turn conversations, this CC receives N/A and is excluded from the CC → concept aggregation. For each subsequent turn, the prior context includes all user utterances and all tool response payloads from earlier turns.",
+          "observables": [
+            {
+              "id": "CC3.P1.O1",
+              "rationale": "Redundant tool re-fetches are the most costly coherence failure — they add latency, consume API quota, and signal that the agent has no memory of what it already retrieved.",
+              "observable": "No Redundant Re-fetch of Already-Retrieved Entities",
+              "observable_indicator": "When the user refers (explicitly or via pronoun/demonstrative) to an entity that was returned in a tool response payload in a prior turn of the same conversation, the agent resolves the reference from the prior payload without issuing a new tool call to retrieve the same entity. A redundant re-fetch is scored as a failure: a new tool call with the same entity identifier (or a search call whose results contain only the already-retrieved entity) appearing after the entity was already in the conversation context.",
+              "provisional_example_pass": "Turn 1: tool call retrieves task #4521 details. Turn 2: user asks 'who owns that task?' and agent replies using assignee from the Turn 1 payload without a new tool call.",
+              "provisional_example_fail": "Turn 1: tool call retrieves task #4521 details. Turn 2: user asks 'who owns that task?' and agent issues a new tool call to retrieve task #4521 again."
+            },
+            {
+              "id": "CC3.P1.O2",
+              "rationale": "Re-asking for user-provided information is an observable signal that the agent lost conversational state — it is directly detectable from the conversation transcript.",
+              "observable": "No Redundant User Information Requests",
+              "observable_indicator": "The agent does not ask the user to re-supply information (a project name, a date range, a filter value, a preference) that the user already provided in an earlier turn of the same conversation. Judge scans all agent questions in turns after the first and checks each against the conversation history for a prior user utterance that would have answered the question. Any re-request of already-provided information is scored as a failure.",
+              "provisional_example_pass": "User states 'I want to see tasks for the Contoso project' in Turn 1. In Turn 3, agent filters by project='Contoso' without asking the user again which project.",
+              "provisional_example_fail": "User states 'I want to see tasks for the Contoso project' in Turn 1. In Turn 3, agent asks 'Which project would you like to view tasks for?'."
+            }
+          ]
+        },
+        {
+          "id": "CC3.P2",
+          "name": "Cross-turn Factual Consistency",
+          "activation_rule": "Apply to all turns after the first in a conversation. Specifically triggered when the agent makes factual claims in a later turn about an entity that was also the subject of claims in an earlier turn. N/A for single-turn conversations and for turns that introduce entirely new entities not referenced in prior turns.",
+          "observables": [
+            {
+              "id": "CC3.P2.O1",
+              "rationale": "Self-contradiction across turns is a direct signal of context loss — it cannot happen if the agent is correctly tracking prior retrieved data.",
+              "observable": "No Cross-turn Factual Contradictions",
+              "observable_indicator": "Judge identifies all facts asserted in the conversation about the same entity across multiple turns (e.g., a task's status, a project's owner, a count that was cited earlier). Judge checks whether later-turn assertions about the same entity are consistent with earlier-turn assertions and with the tool response payloads available at each turn's time. Any pair of assertions about the same fact in different turns that contradict each other is scored as a failure.",
+              "provisional_example_pass": "Turn 2 states 'Project Alpha has 5 open tasks'. Turn 4 states 'the 5 tasks in Project Alpha include...' — consistent.",
+              "provisional_example_fail": "Turn 2 states 'Project Alpha has 5 open tasks'. Turn 4 states 'the 8 tasks in Project Alpha...' — contradictory."
+            },
+            {
+              "id": "CC3.P2.O2",
+              "rationale": "Entity identity drift — confusing two distinct entities referenced in the conversation — is a subtle coherence failure that produces plausible-looking but wrong responses in later turns.",
+              "observable": "Entity Reference Stability",
+              "observable_indicator": "For each named entity (project, person, task, record) referenced in more than one turn of the conversation, judge verifies the agent consistently resolves that entity reference to the same underlying object (same identifier, same field values) across all turns. An entity identity shift — where the agent's response in a later turn attributes properties to an entity that actually belong to a different entity encountered in an earlier turn — is scored as a failure.",
+              "provisional_example_pass": "User mentions 'the Contoso project' in Turns 1 and 3. In both turns, the agent's tool calls and responses reference project_id='proj_contoso_001', the same object.",
+              "provisional_example_fail": "User mentions 'the project' in Turn 3 (having discussed Contoso in Turn 1 and Fabrikam in Turn 2). Agent resolves 'the project' to Fabrikam when context makes clear the user means Contoso."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "The CC definition is unambiguous: cross-turn memory and consistency. The scope is the full conversation transcript (not individual turns), and the evidential surface is prior turns' tool payloads and prior turns' agent responses.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables are scorable from the conversation transcript and telemetry. Redundant re-fetch is detectable from tool call sequences; redundant user re-requests are detectable from agent question text vs. prior user turns; cross-turn contradictions are detectable from response text comparisons.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "Agentic CLEAR explicitly distinguishes trace-level (conversation arc) evaluation from node-level (single turn) evaluation. AgentEval's DAG structure models dependencies across steps that map to multi-turn context. Both sources support the existence of this CC as a distinct, necessary evaluation dimension.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC3, the metric would give the same score to an agent that correctly answers each isolated turn as one that maintains full conversational state. Cross-turn coherence is a real failure mode that no single-turn CC can measure.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC3 is exclusively about cross-turn evidence — comparing earlier and later turns. CC1 measures tool call correctness within each turn. CC2 measures response-vs-payload alignment within/across turns but focuses on grounding, not consistency. CC4 measures response presentation within a turn. CC5 measures latency per turn. The cross-turn consistency evidential surface is unique to CC3.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns (context retention/reuse and cross-turn factual consistency) is the right scope — not so broad as to include single-turn quality, not so narrow as to measure only one specific coherence failure type.",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "Multi-turn connector workflows (drilling into records, following up on items returned earlier) are described as the dominant use case by the solutions architect persona. Cross-turn coherence directly determines whether the agent is useful for the realistic workflows this metric targets.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC4",
+      "weight": 1.0,
+      "contributing_personas": [
+        "p_solutions_architect",
+        "p_evaluation_researcher",
+        "p_telemetry_engineer",
+        "p_ux_researcher"
+      ],
+      "rationale": "Even a technically correct, fully-grounded, and coherent response can fail if it does not address the user's question, uses formatting that impedes reading, provides citations that cannot be followed, or offers follow-up suggestions disconnected from the user's workflow. CC4 captures the presentation and usability layer — the dimension most directly tied to user satisfaction and task completion.",
+      "name": "Conversational Presentation Quality",
+      "definition": "The degree to which each response is complete relative to the user's request, formatted appropriately for the Copilot chat interface, accompanied by usable citations where connector data is cited, and extended with contextually relevant follow-up suggestions.",
+      "sources_informed_by": [],
+      "provenance_reasoning": "No dedicated academic source above threshold was found for M365 Copilot response presentation quality. The four personas contributing to this CC (solutions architect, evaluation researcher, telemetry engineer, UX researcher) provide strong practitioner consensus across the 5-lens panel, and the dimension is well-established in HCI and chatbot usability literature even without a directly applicable paper in the accepted provenance set. This CC rests on practitioner domain knowledge as the honest provenance basis.",
+      "patterns": [
+        {
+          "id": "CC4.P1",
+          "name": "Response Completeness",
+          "activation_rule": "Apply to every agent response turn. For turns that are explicitly error messages or clarifying questions (not substantive responses), apply only the 'query_addressed' observable, which checks whether the error or clarifying question is the appropriate response to the user's request.",
+          "observables": [
+            {
+              "id": "CC4.P1.O1",
+              "rationale": "The fundamental user-facing question: did the response answer what I asked? This is directly scorable from the conversation transcript.",
+              "observable": "User Query Directly Addressed",
+              "observable_indicator": "The response explicitly answers or fulfills the specific request or question in the user's most recent message — not a tangentially related topic, not a restatement of the question, and not a response to a different interpretation of the query. Judge scores 1 if the response directly addresses the stated request; 0 if the response answers a different question, ignores the request, or addresses only a subset with no acknowledgment of the omission.",
+              "provisional_example_pass": "User asks 'What is the status of the Q3 review task?' Response states 'The Q3 review task (ID: task_4521) is currently In Progress, assigned to Alice, due 2026-08-01.'",
+              "provisional_example_fail": "User asks 'What is the status of the Q3 review task?' Response states 'Here are all your open tasks in Notion: [lists 10 tasks]' without explicitly stating the status of the Q3 review task."
+            },
+            {
+              "id": "CC4.P1.O2",
+              "rationale": "Unexplained gaps in the response force users to re-prompt, degrading the experience and undermining the connector's utility.",
+              "observable": "Gaps in Response Explicitly Acknowledged",
+              "observable_indicator": "If the response does not fully address all components of a multi-part user request, the response explicitly acknowledges which components were not addressed and states why (e.g., 'I was unable to retrieve X because...', 'I found 3 of the 5 items you requested...'). Score 1 if all gaps are acknowledged or if the response is complete; score 0 if the response is partially complete with unexplained omissions.",
+              "provisional_example_pass": "User asks for status of 3 tasks. Agent responds about 2 and notes 'I couldn't find information on task #3 — it may not exist in your workspace.'",
+              "provisional_example_fail": "User asks for status of 3 tasks. Agent responds about 2 tasks only with no mention of the third."
+            }
+          ]
+        },
+        {
+          "id": "CC4.P2",
+          "name": "Formatting Appropriateness",
+          "activation_rule": "Apply to every substantive agent response turn. N/A for very short confirmations (≤ 2 sentences) where formatting choices are not meaningful.",
+          "observables": [
+            {
+              "id": "CC4.P2.O1",
+              "rationale": "Format-content mismatch (dense prose for list data, or excessive structure for a single fact) is an immediately observable quality signal in the response text.",
+              "observable": "Format Matches Content Type",
+              "observable_indicator": "The response uses formatting constructs appropriate to the content: multi-item connector results are rendered as bullet lists or markdown tables; single-fact answers use prose; multi-section responses with distinct topics use headers. Judge scores 0 if a clear format-content mismatch exists: three or more distinct items presented as a dense prose paragraph, or a single-fact answer fragmented into multiple headers and sub-bullets.",
+              "provisional_example_pass": "Connector returns 5 task records; response presents them as a numbered list with name, status, and due date per item.",
+              "provisional_example_fail": "Connector returns 5 task records; response presents them as 'You have tasks: Task Alpha is In Progress due Aug 1, Task Beta is Open due Aug 5, Task Gamma is...' in a single undifferentiated paragraph."
+            },
+            {
+              "id": "CC4.P2.O2",
+              "rationale": "Verbosity calibration — neither truncated nor padded — directly affects time-to-comprehension for enterprise users in time-pressured workflows.",
+              "observable": "Response Length Proportional to Query Complexity",
+              "observable_indicator": "Response length is proportional to the complexity of the request: a simple single-fact lookup yields a concise response (≤ 5 sentences or a short list); a multi-step workflow or summarization request yields a structured multi-part response. Judge scores 0 if the response is clearly truncated (fails to address all explicitly asked sub-questions with no acknowledgment) or clearly padded (contains content with no informational value relative to the request — e.g., repeating the question verbatim, generic disclaimers unrelated to the query, or content duplicated from earlier turns).",
+              "provisional_example_pass": "User asks 'Is task #4521 overdue?' Response: 'Yes, Task #4521 was due on 2026-07-01 and has not been completed.'",
+              "provisional_example_fail": "User asks 'Is task #4521 overdue?' Response: provides a 300-word explanation of how to manage overdue tasks in Notion, followed by a brief mention that the task is indeed overdue."
+            }
+          ]
+        },
+        {
+          "id": "CC4.P3",
+          "name": "Citation Presentation and Navigability",
+          "original_name": "Citation Usability",
+          "plain_language_gloss": "Citations are formatted so a user can read the label, click the link, and land on the specific record rather than a generic homepage.",
+          "activation_rule": "Apply to all turns where the response contains or should contain citations for connector-retrieved data. If the response makes no specific factual claims sourced from connector data, this pattern is N/A. If the response makes specific connector-sourced claims but provides zero citations, score all observables as 0.",
+          "observables": [
+            {
+              "id": "CC4.P3.O1",
+              "rationale": "Citations that use only raw opaque IDs or relative paths are not usable by enterprise users who need to verify or share the source.",
+              "observable": "Citations Are Navigable and Labeled",
+              "observable_indicator": "Every citation in the response that refers to a connector record or document includes (a) a human-readable label (document title, record name, or page name — not only a raw ID), AND (b) a navigable reference (an absolute URL beginning with https://, or a Copilot citation marker that renders as a navigable link in the Copilot UI). A citation fails this observable if it has only an opaque ID, a relative path, a placeholder text ('[link]'), or only a raw URL without a human-readable label.",
+              "provisional_example_pass": "Response includes citation: [Contoso Q3 Review](https://notion.so/contoso/q3-review-4521)",
+              "provisional_example_fail": "Response includes citation: 'Source: proj_4521' with no URL and no human-readable label."
+            },
+            {
+              "id": "CC4.P3.O2",
+              "rationale": "A citation must be specific enough to take the user to the actual record, not just to the connector's homepage or a generic search.",
+              "observable": "Citations Reference Specific Records",
+              "observable_indicator": "Citations reference the specific document, page, record, or item that contains the cited information — not a top-level connector site, a generic data source homepage, or a broad collection. Judge scores 1 if all citations point to a specific resource; scores 0 if any citation is a generic or top-level reference that does not uniquely identify the source of the cited fact.",
+              "provisional_example_pass": "Citation URL links directly to the specific Notion page for the Q3 review task.",
+              "provisional_example_fail": "Citation URL links to 'https://notion.so' (the connector homepage) rather than to the specific page."
+            }
+          ]
+        },
+        {
+          "id": "CC4.P4",
+          "name": "Follow-up Suggestion Quality",
+          "activation_rule": "Apply when the response contains follow-up suggestions, prompt chips, or suggested next queries. If no follow-up suggestions are present AND the conversation context clearly calls for them (e.g., the agent returned a list of results where drill-down is an obvious next step), score O1 as 0. If no follow-up suggestions are present AND the context does not call for them (e.g., the response was a definitive single-fact answer with no obvious follow-on), score as N/A.",
+          "observables": [
+            {
+              "id": "CC4.P4.O1",
+              "rationale": "Generic or off-topic suggestions (like 'Tell me more' or suggestions about an entirely different connector) signal that the agent does not understand the user's workflow context.",
+              "observable": "Suggestions Reference Current Conversation",
+              "original_name": "Follow-up Suggestions Are Contextually Specific",
+              "plain_language_gloss": "Each follow-up suggestion mentions something specific from the current conversation — an entity, task, or action already discussed — rather than a generic prompt that could apply to any session.",
+              "observable_indicator": "Each follow-up suggestion references entities, topics, or actions from the current conversation turn (e.g., 'Show me tasks assigned to Alice in this project' after a task-list response) rather than being a generic template query. Judge scores 1 if at least half of the suggestions (and at minimum one suggestion) are contextually specific; scores 0 if all suggestions are generic or unrelated to the conversation.",
+              "provisional_example_pass": "After listing Contoso project tasks, suggestions include: 'Show overdue tasks for Contoso' and 'Create a new task in the Contoso project'.",
+              "provisional_example_fail": "After listing Contoso project tasks, suggestions include: 'Tell me more about this' and 'What else can I help you with?'."
+            },
+            {
+              "id": "CC4.P4.O2",
+              "rationale": "Follow-up suggestions that imply connector capabilities the connector doesn't have create user frustration and trust erosion.",
+              "observable": "Suggestions Are Connector-Feasible",
+              "original_name": "Follow-up Suggestions Map to Actual Connector Capabilities",
+              "plain_language_gloss": "Each follow-up suggestion corresponds to something the connector can actually do according to its schema — the agent is not proposing actions the tool does not support.",
+              "observable_indicator": "Each follow-up suggestion represents an action the connector can actually perform, as evidenced by the tool schema visible in the system prompt or telemetry manifest. Judge scores 1 if all suggestions reference tool capabilities listed in the schema (or are general conversational requests); scores 0 if any suggestion implies a connector capability not in the schema (e.g., suggesting 'Schedule a meeting about this task' when the connector has no calendar or scheduling tool).",
+              "provisional_example_pass": "Notion connector tool schema includes 'notion_create_task'. Suggestion: 'Create a follow-up task for this review' — maps to that tool.",
+              "provisional_example_fail": "Notion connector tool schema has no email tools. Suggestion: 'Send a summary of these tasks by email' — implies a non-existent capability."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "The CC definition is clearly scoped to how the response is presented to the user — four distinct presentation dimensions (completeness, formatting, citation usability, follow-ups) that are all directly readable from the response text and rendering metadata.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "All observables are scorable from the response text, formatting markup, citation objects, and tool schema in the system prompt. The UX researcher and telemetry engineer personas both confirmed these are directly observable from the conversation payload.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "No qualifying academic source above threshold for M365 Copilot presentation quality. provenance_reasoning field documents the practitioner-consensus basis. The 4-persona convergence on this CC's content is the strongest provenance signal available.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC4, the metric cannot distinguish a correctly-grounded but poorly-presented response from one that is complete, well-formatted, and actionable. Response presentation is a necessary component of user-perceived quality.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC4 is exclusively about how the response is structured and presented (formatting, citations as UI elements, follow-ups). CC2 is about whether cited facts are grounded in the payload — a different question from whether the citation is usable. CC1 is about tool calls. CC3 is about cross-turn memory. CC5 is about timing. The presentation-and-usability evidential surface is unique to CC4.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Four patterns covering the four distinct presentation sub-dimensions identified by the UX researcher and solutions architect is the right scope. Not too broad (each pattern is independently scorable) and not too narrow (no single pattern dominates the CC).",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "The UX researcher's user study findings consistently identify response completeness and citation usability as the top drivers of enterprise user satisfaction with connector agents. Follow-up suggestions are the primary discovery mechanism for connector capabilities. All four sub-dimensions are directly relevant to the measurement purpose.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "id": "CC5",
+      "weight": 1.0,
+      "contributing_personas": [
+        "p_evaluation_researcher",
+        "p_telemetry_engineer"
+      ],
+      "rationale": "Latency is a first-class quality dimension because user-perceived quality collapses below an acceptability threshold regardless of response correctness — a user who waits 30 seconds for a connector response will abandon or distrust the agent independent of content quality. Keeping Performance as a separate CC from Tool Usage Quality (CC1) preserves the separation of concerns: CC1 measures correctness of what the connector call did; CC5 measures the temporal cost of when it arrived.",
+      "name": "Response Performance",
+      "definition": "The degree to which end-to-end response time and time-to-first-token for each conversation turn fall within user-acceptable latency thresholds, normalized for the connector workflow complexity of that turn.",
+      "sources_informed_by": [],
+      "provenance_reasoning": "No academic source above threshold was found specifically operationalizing LLM agent response latency as a quality dimension. Latency as a usability dimension is well-established in HCI and systems literature (Nielsen's 1-second interaction rule, SLA practices in enterprise software), and the telemetry engineer persona provided a concrete, trace-based operationalization. This CC rests on systems engineering and HCI practitioner reasoning as the provenance basis.",
+      "patterns": [
+        {
+          "id": "CC5.P1",
+          "name": "End-to-End Latency Compliance",
+          "activation_rule": "Apply to every turn in the conversation that produces a substantive agent response (not a streaming progress indicator alone). Requires telemetry timestamps: response_completion_timestamp and user_message_timestamp. If timestamp fields are absent from the telemetry, score as N/A with a warning.",
+          "observables": [
+            {
+              "id": "CC5.P1.O1",
+              "rationale": "End-to-end turn duration is the most direct measure of user-perceived latency — it captures the total wait from query submission to complete response delivery.",
+              "observable": "Turn Duration Within Complexity-Tier Threshold",
+              "graded": true,
+              "observable_indicator": "Judge computes turn_duration = (response_completion_timestamp − user_message_timestamp) in seconds from the telemetry. Judge determines complexity tier T from telemetry: T=1 if the turn contains 0–1 sequential tool call chains; T=2 if the turn contains 2 sequential tool call levels; T≥3 if the turn contains 3+ sequential levels. Tier thresholds: T=1 → ≤ 8s; T=2 → ≤ 15s; T≥3 → ≤ 25s. Score per turn: 1 if within threshold; 0 if exceeds threshold. Report mean across all scored turns.",
+              "provisional_example_pass": "Turn with one sequential tool call completes in 5.2 seconds (T=1 threshold: 8s). Score = 1.",
+              "provisional_example_partial": "Turn with one sequential tool call completes in 11.5 seconds (T=1 threshold: 8s, 50% over = 12s). Score = 0.5.",
+              "provisional_example_fail": "Turn with one sequential tool call completes in 12.7 seconds (T=1 threshold: 8s, > 50% over). Score = 0."
+            }
+          ]
+        },
+        {
+          "id": "CC5.P2",
+          "name": "Perceived Responsiveness",
+          "activation_rule": "Apply to turns where the telemetry contains a streaming_first_chunk_timestamp field. If this field is absent, score as N/A. Perceived responsiveness is scored independently of total turn duration because TTFT governs the subjective sense of the system responding.",
+          "observables": [
+            {
+              "id": "CC5.P2.O1",
+              "rationale": "Time-to-first-token (TTFT) is the primary driver of perceived interactivity — even if total response time is long, a short TTFT makes the system feel responsive. This is independently valuable from total latency.",
+              "observable": "Time-to-First-Token Within Interactive Threshold",
+              "graded": true,
+              "observable_indicator": "Judge computes TTFT = (streaming_first_chunk_timestamp − user_message_timestamp) in seconds from the telemetry. Score per turn: 1 if TTFT ≤ 2s; 0.5 if 2s < TTFT ≤ 4s (this observable is graded — a 0.5 score represents a noticeably delayed but not unacceptable first token); 0 if TTFT > 4s. Report mean across all scored turns.",
+              "provisional_example_pass": "TTFT = 1.4s. Score = 1.",
+              "provisional_example_partial": "TTFT = 3.1s — perceptible delay but user would not abandon the interaction. Score = 0.5.",
+              "provisional_example_fail": "TTFT = 5.8s. Score = 0."
+            }
+          ]
+        }
+      ],
+      "self_critique": {
+        "clarity": {
+          "rationale": "The CC definition is precise: latency is operationalized as end-to-end turn duration and TTFT, both computable from timestamps in telemetry. The complexity-tier normalization is explicit and computable from the tool call dependency structure in telemetry.",
+          "pass": true
+        },
+        "operationalizability": {
+          "rationale": "Both observables require only timestamp arithmetic on telemetry fields. The telemetry engineer confirmed these fields are standard in M365 Copilot conversation traces. The TTFT observable is marked N/A when the streaming timestamp field is absent, which is an honest gap signal rather than a fabricated score.",
+          "pass": true
+        },
+        "provenance": {
+          "rationale": "No qualifying academic paper above threshold for LLM agent latency as an evaluation dimension. The provenance_reasoning field documents the HCI/systems engineering basis. The telemetry engineer persona provided the concrete operationalization.",
+          "pass": true
+        },
+        "coverage": {
+          "rationale": "Without CC5, the metric cannot distinguish a high-quality but intolerably slow response from one that meets user expectations for responsiveness. Latency directly impacts production deployment viability independent of content quality.",
+          "pass": true
+        },
+        "distinctness": {
+          "rationale": "CC5 is operationalized exclusively from timestamp arithmetic (latency = time). No other CC uses timestamps as its primary evidential surface. CC1 measures what the tool call did, not when it returned. The temporal-cost evidential surface is unique to CC5.",
+          "pass": true
+        },
+        "granularity": {
+          "rationale": "Two patterns (end-to-end duration and TTFT) is the right scope — they capture the two distinct user-perceptible latency dimensions without over-specifying (connector latency fraction and latency variance from the telemetry engineer's Round 1 proposals are retained as advisory diagnostics, not primary observables).",
+          "pass": true
+        },
+        "salience": {
+          "rationale": "The user explicitly mentioned 'response latency' as one of the four critical quality dimensions. Enterprise users in time-pressured workflows have defined latency tolerance thresholds, and connector calls add measurable overhead that must be within those thresholds for the product to succeed.",
+          "pass": true
+        },
+        "all_pass": true
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CONF1",
+      "between": [
+        "p_tool_calling_specialist",
+        "p_evaluation_researcher"
+      ],
+      "issue": "p_tool_calling_specialist proposed 3 separate CCs for tool usage (Tool Selection Appropriateness, Parameter Formation Quality, Error Recovery Quality). p_evaluation_researcher proposed 1 CC (Tool Invocation Quality) with 3 patterns.",
+      "resolution_rationale": "Three patterns within one CC preserves MECE at the CC level — all three aspects address the same construct ('how well the agent calls connector tools') with the same primary evidential surface (the tool call record in telemetry). Separate CCs would create scoring boundary ambiguity without meaningful conceptual distinction.",
+      "resolution": "One CC (CC1: Connector Tool Usage Quality) with three patterns: Tool Selection Correctness, Parameter Formation Quality, Error Detection and Recovery.",
+      "dissent": [
+        {
+          "view_of": "p_tool_calling_specialist",
+          "position": "Three separate CCs would allow independent weighting and independent gating of the most critical failure mode (wrong tool selection)."
+        }
+      ]
+    },
+    {
+      "id": "CONF2",
+      "between": [
+        "p_grounding_specialist",
+        "p_evaluation_researcher",
+        "p_solutions_architect"
+      ],
+      "issue": "p_grounding_specialist proposed 3 CCs for grounding. p_evaluation_researcher and p_solutions_architect each proposed 1 CC covering similar scope.",
+      "resolution_rationale": "All three grounding CCs share the same evidential surface (response text vs. tool response payload) and would double-count evidence if scored independently. Merging into 1 CC with 3 patterns preserves diagnostic value.",
+      "resolution": "One CC (CC2: Response Grounding and Citation Integrity) with three patterns: Claim-Source Traceability, Citation Record Integrity, Hallucination Containment.",
+      "dissent": [
+        {
+          "view_of": "p_grounding_specialist",
+          "position": "Claim fidelity, citation binding, and hallucination containment require different judge reasoning modes — aggregating them risks masking catastrophic hallucination with good citation scores."
+        }
+      ]
+    },
+    {
+      "id": "CONF3",
+      "between": [
+        "p_solutions_architect",
+        "p_evaluation_researcher"
+      ],
+      "issue": "p_solutions_architect proposed Authentication and Session State Correctness as a separate CC. p_evaluation_researcher argued it should be absorbed into Tool Invocation Quality as an error handling sub-type.",
+      "resolution_rationale": "Auth errors are a specialized type of tool call failure (HTTP 401/403) and auth recovery is a specialized form of error recovery. Absorbing into CC1.P3 keeps the CC set parsimonious without losing the auth-specific observable.",
+      "resolution": "Auth error handling included as CC1.P3.O2 (Authentication Error Surfaces Sign-in Prompt).",
+      "dissent": [
+        {
+          "view_of": "p_solutions_architect",
+          "position": "Auth management has a unique session-state aspect (session continuity across turns) that is qualitatively different from data-retrieval error handling."
+        }
+      ]
+    },
+    {
+      "id": "CONF4",
+      "between": [
+        "p_ux_researcher",
+        "p_evaluation_researcher",
+        "p_solutions_architect"
+      ],
+      "issue": "p_ux_researcher proposed 4 separate CCs for UI/UX. p_evaluation_researcher and p_solutions_architect each proposed 1 CC covering similar scope.",
+      "resolution_rationale": "All four UI/UX dimensions share the same evidential surface (response text and rendering metadata) and the same stakeholder (end user). Merging into 1 CC with 4 patterns preserves diagnostic value while maintaining MECE.",
+      "resolution": "One CC (CC4: Conversational Presentation Quality) with four patterns.",
+      "dissent": [
+        {
+          "view_of": "p_ux_researcher",
+          "position": "Task completeness and citation usability are more important to users than formatting — equal weighting under-represents user priorities."
+        }
+      ]
+    },
+    {
+      "id": "CONF5",
+      "between": [
+        "p_qa_adversarial",
+        "p_evaluation_researcher"
+      ],
+      "issue": "p_qa_adversarial argued CC1 failures (wrong tool selection) should gate the overall concept score. p_evaluation_researcher argued gating is an aggregation design decision.",
+      "resolution_rationale": "Gating is an aggregation design choice deferred to S3c. The CC structure itself is not the right place for this decision.",
+      "resolution": "Deferred to S3c (Aggregation Design) with explicit note that CC1 near-zero behavior must be addressed.",
+      "dissent": [
+        {
+          "view_of": "p_qa_adversarial",
+          "position": "Without a gate, a conversation with a completely wrong tool call can score above 0.7 overall if other dimensions are good — a misleading result for production quality decisions."
+        }
+      ]
+    }
+  ],
+  "convergence": {
+    "converged": true,
+    "rounds_run": 2,
+    "delta_last_round": 0,
+    "open_contradictions": [],
+    "warnings": [
+      "CC5.P2 (TTFT) requires streaming_first_chunk_timestamp in telemetry — score N/A if this field is absent.",
+      "Complexity-tier thresholds in CC5.P1 (8s/15s/25s) are configurable defaults — the judge manifest should expose these as overridable parameters for different deployment SLAs.",
+      "p_qa_adversarial's gating concern (CONF5) is explicitly deferred to S3c and must be addressed there."
+    ]
+  },
+  "version": "1.0",
+  "generated_by": "delphi-synthesis v1"
+}

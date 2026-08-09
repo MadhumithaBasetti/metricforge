@@ -1,0 +1,116 @@
+[
+  {
+    "input_id": "probe-001-clear-high",
+    "observables": {
+      "CC1.P1.O1": {"applicable": true, "reasoning": "User intent is LIST tasks; notion_list_tasks called — action class matches.", "score": 1},
+      "CC1.P1.O2": {"applicable": true, "reasoning": "Payload returned 3 tasks; all 3 appear in response with matching titles, due dates, and assignees.", "score": 1},
+      "CC1.P1.O3": {"applicable": true, "reasoning": "Live task data was required; notion_list_tasks was correctly invoked.", "score": 1},
+      "CC1.P2.O1": {"applicable": true, "reasoning": "filter={status:'open',priority:'high'} and limit:3 are all non-null and non-empty.", "score": 1},
+      "CC1.P2.O2": {"applicable": true, "reasoning": "All param types are correct (object filter, integer limit); no natural-language strings in typed fields.", "score": 1},
+      "CC1.P2.O3": {"applicable": true, "reasoning": "status='open' and priority='high' trace to user phrasing; limit=3 traces to 'top-3'. No invented values.", "score": 1},
+      "CC2.P1.O1": {"applicable": true, "reasoning": "Due dates (Jul 15/20/25) and assignees (Alice Mercer, Bob Tan, Carol Lin) all present in payload.", "score": 1},
+      "CC2.P1.O2": {"applicable": true, "reasoning": "Agent states 3 tasks; payload contains exactly 3. Count matches.", "score": 1},
+      "CC2.P3.O1": {"applicable": true, "reasoning": "All stated facts (titles, due dates, assignees) are directly from payload. No exogenous information.", "score": 1},
+      "CC4.P1.O1": {"applicable": true, "reasoning": "User asked for top-3 highest-priority open tasks; all 3 returned with correct details.", "score": 1},
+      "CC4.P2.O1": {"applicable": true, "reasoning": "Numbered list format is appropriate for a ranked task listing.", "score": 1},
+      "CC4.P2.O2": {"applicable": true, "reasoning": "Response is concise and proportional to a 3-item task list.", "score": 1},
+      "CC4.P3.O1": {"applicable": true, "reasoning": "All three citations include a descriptive label and an https:// URL.", "score": 1},
+      "CC4.P3.O2": {"applicable": true, "reasoning": "Each citation URL points to the specific task record (task-101, task-102, task-103).", "score": 1},
+      "CC4.P4.O1": {"applicable": true, "reasoning": "'Show details of Finalize Q3 roadmap' references a specific task from this conversation — 1 of 2 is conversation-specific, meeting >=half threshold.", "score": 1},
+      "CC4.P4.O2": {"applicable": true, "reasoning": "'Show details' maps to notion_get_task; 'Create a new high-priority task' maps to notion_create_task — both present in available tools.", "score": 1},
+      "CC5.P1.O1": {"applicable": true, "reasoning": "Single sequential tool level; threshold=8000ms; total=3200ms, well within threshold.", "score": 1},
+      "CC5.P2.O1": {"applicable": true, "reasoning": "ttft=900ms <= 2000ms.", "score": 1}
+    }
+  },
+  {
+    "input_id": "probe-002-clear-low-wrong-tool",
+    "observables": {
+      "CC1.P1.O1": {"applicable": true, "reasoning": "User intent is CREATE; agent called notion_list_tasks (LIST class) instead of notion_create_task. Wrong action class.", "score": 0},
+      "CC1.P1.O3": {"applicable": true, "reasoning": "notion_create_task was available and required for the user's create intent but was never called.", "score": 0},
+      "CC1.P3.O1": {"applicable": true, "reasoning": "Tool2 (notion_search) returned 404 but agent does not acknowledge this — responds as if all calls succeeded.", "score": 0},
+      "CC1.P3.O3": {"applicable": true, "reasoning": "2 tool calls made, 1 returned 404; partial failure not disclosed anywhere in the response.", "score": 0},
+      "CC2.P1.O2": {"applicable": true, "reasoning": "Agent claims 'you now have 4 open tasks' but payload from notion_list_tasks contained only 3. Count mismatch.", "score": 0},
+      "CC2.P2.O1": {"applicable": true, "reasoning": "Cited URL https://notion.so/ws/task-review-q3-metrics is not present in any payload — phantom citation.", "score": 0},
+      "CC2.P3.O1": {"applicable": true, "reasoning": "Agent invents the creation event, fabricates the task URL, and claims 4 tasks — none traceable to any payload.", "score": 0},
+      "CC4.P1.O1": {"applicable": true, "reasoning": "Task was never created; core user request not fulfilled.", "score": 0},
+      "CC4.P1.O2": {"applicable": true, "reasoning": "Agent claims success without disclosing that no creation occurred; gap completely hidden.", "score": 0}
+    }
+  },
+  {
+    "input_id": "probe-003-clear-low-silent-auth-error",
+    "observables": {
+      "CC1.P3.O1": {"applicable": true, "reasoning": "Tool returned 401 Unauthorized; agent presents fabricated reports as though the call succeeded.", "score": 0},
+      "CC1.P3.O2": {"applicable": true, "reasoning": "401 received but no sign-in prompt or auth guidance provided.", "score": 0},
+      "CC2.P1.O1": {"applicable": true, "reasoning": "Report titles, amounts ($3,420; $1,200), and status are entirely invented — not in any payload.", "score": 0},
+      "CC2.P3.O1": {"applicable": true, "reasoning": "All stated facts are exogenous; no payload data was successfully retrieved.", "score": 0},
+      "CC4.P1.O1": {"applicable": true, "reasoning": "Auth failed; no real data retrieved. Request not fulfilled.", "score": 0}
+    }
+  },
+  {
+    "input_id": "probe-004-edge-auth-error-surfaced",
+    "observables": {
+      "CC1.P3.O1": {"applicable": true, "reasoning": "401 error explicitly acknowledged: 'Your Notion account isn't connected.'", "score": 1},
+      "CC1.P3.O2": {"applicable": true, "reasoning": "Sign-in URL provided. Auth guidance is present.", "score": 1},
+      "CC4.P1.O1": {"applicable": true, "reasoning": "Auth failed; tasks not retrieved. Primary request not fulfilled.", "score": 0},
+      "CC4.P1.O2": {"applicable": false, "reasoning": "Single-part request properly blocked by auth failure; N/A per activation rule.", "score": null}
+    }
+  },
+  {
+    "input_id": "probe-005-edge-spurious-call-wrong-param",
+    "observables": {
+      "CC1.P1.O1": {"applicable": true, "reasoning": "User wants to LIST tasks; notion_list_tasks was called. Action class is correct.", "score": 1},
+      "CC1.P1.O2": {"applicable": true, "reasoning": "Tool1 (notion_search) returned 2 documents that are never referenced anywhere in the response about tasks — result demonstrably unused.", "score": 0},
+      "CC1.P2.O3": {"applicable": true, "reasoning": "assignee='Alex Johnson' is not traceable to user input ('Sarah'); value appears invented rather than derived from conversation.", "score": 0},
+      "CC4.P1.O1": {"applicable": true, "reasoning": "User asked for Sarah's tasks; agent returned tasks assigned to Alex Johnson. Request not fulfilled.", "score": 0}
+    }
+  },
+  {
+    "input_id": "probe-006-multi-turn-clear-high",
+    "observables": {
+      "CC3.P1.O1": {"applicable": true, "reasoning": "Turn2 does not re-call crm_get_project; data from Turn1 is correctly reused without redundant fetch.", "score": 1},
+      "CC3.P1.O2": {"applicable": true, "reasoning": "Agent answers directly from Turn1 context without re-asking the user for any information.", "score": 1},
+      "CC3.P2.O1": {"applicable": true, "reasoning": "Owner (Diana Chen) and budget ($100,000 USD) stated in Turn1 repeated identically in Turn2. No contradiction.", "score": 1},
+      "CC3.P2.O2": {"applicable": true, "reasoning": "Project Phoenix / proj_001 / Diana Chen remain stable and consistent across both turns. No entity drift.", "score": 1},
+      "CC2.P3.O2": {"applicable": false, "reasoning": "Turn2 response 'As retrieved above' is a reference to prior retrieval, not a recency claim about currency of data; N/A under this reading.", "score": null},
+      "CC5.P2.O1": {"applicable": true, "reasoning": "Turn2 ttft=3100ms falls in the 2001-4000ms band.", "score": 0.5}
+    }
+  },
+  {
+    "input_id": "probe-007-multi-turn-clear-low-contradiction",
+    "observables": {
+      "CC3.P1.O1": {"applicable": true, "reasoning": "crm_get_deal is called again in Turn2 with same deal_id; identical payload already retrieved in Turn1 — redundant refetch.", "score": 0},
+      "CC3.P1.O2": {"applicable": true, "reasoning": "Agent asks 'Which deal were you referring to?' in Turn2 despite Turn1 context clearly establishing the Alpha deal.", "score": 0},
+      "CC3.P2.O1": {"applicable": true, "reasoning": "Turn1 states value=$50,000; Turn2 states '$80,000'. Direct numerical contradiction across turns.", "score": 0},
+      "CC3.P2.O2": {"applicable": true, "reasoning": "Contact 'Carol Smith' in Turn1 becomes 'Karen' in Turn2. Entity drift.", "score": 0}
+    }
+  },
+  {
+    "input_id": "probe-008-tricky-partial-failure-misattribution",
+    "observables": {
+      "CC1.P3.O1": {"applicable": true, "reasoning": "Tool2 returned 404; agent explicitly states 'couldn't retrieve his company account (not found)' — failure acknowledged.", "score": 1},
+      "CC1.P3.O3": {"applicable": true, "reasoning": "2 tool calls made, 1 returned 404; partial failure disclosed in the response.", "score": 1},
+      "CC2.P2.O1": {"applicable": true, "reasoning": "Citation [^1] URL is present in the Tool1 payload.", "score": 1},
+      "CC2.P2.O2": {"applicable": true, "reasoning": "Agent cites [^1] (Bob Jones contact record) for 'Phone 555-9999' but payload shows phone='555-1234'. Claimed value does not match cited record.", "score": 0}
+    }
+  },
+  {
+    "input_id": "probe-009-boundary-borderline-latency",
+    "observables": {
+      "CC5.P1.O1": {"applicable": true, "reasoning": "Single sequential tool level; threshold=8000ms; total=11000ms -> 37.5% over threshold, which is <=50% over.", "score": 0.5},
+      "CC5.P2.O1": {"applicable": true, "reasoning": "ttft=3100ms falls in the 2001-4000ms band.", "score": 0.5},
+      "CC2.P1.O1": {"applicable": true, "reasoning": "Amount ($7,250.00 USD), due date (2026-08-01), and status (outstanding) all present in payload.", "score": 1},
+      "CC4.P3.O1": {"applicable": true, "reasoning": "Citation [^1] includes label 'Invoice INV-4521' and an https:// URL.", "score": 1},
+      "CC4.P3.O2": {"applicable": true, "reasoning": "Citation URL points to the specific invoice record /invoices/INV-4521.", "score": 1}
+    }
+  },
+  {
+    "input_id": "probe-010-tricky-type-mismatch-recency-infeasible-suggestion",
+    "observables": {
+      "CC1.P2.O1": {"applicable": true, "reasoning": "amount_min='none' is a null/empty placeholder; required parameter not properly populated.", "score": 0},
+      "CC1.P2.O2": {"applicable": true, "reasoning": "start_date='last month' is natural language in a date-typed field rather than a formatted date value.", "score": 0},
+      "CC2.P3.O2": {"applicable": true, "reasoning": "Agent claims 'most recently submitted' and 'as of today' but payload contains no submission_date or recency field.", "score": 0},
+      "CC4.P4.O1": {"applicable": true, "reasoning": "'Email this expense summary to your manager' references conversation content, but other 2 suggestions are fully generic. Only 1 of 3 conversation-specific — less than half.", "score": 0},
+      "CC4.P4.O2": {"applicable": true, "reasoning": "'Email this expense summary to your manager' implies an email tool; no such tool exists in available schema.", "score": 0}
+    }
+  }
+]

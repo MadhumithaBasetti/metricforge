@@ -1,0 +1,594 @@
+{
+  "search_metadata": {
+    "rationale": "Grounding the 'HumanBot Strategy Quality' concept in existing literature before panel design. The concept sits at the intersection of (a) user simulation quality and (b) dynamic conversational adaptation — both areas active in 2025-2026. Multi-pass arXiv title search using faceted construct × domain × adjacent-domain queries was used; fetch_webpage against the arXiv title-search URL template retrieved actual abstracts.",
+    "concept": "HumanBot Strategy Quality",
+    "search_date": "2026-07-07",
+    "search_strategy": "Progressive multi-pass arXiv title search (fetch_webpage against arxiv.org/search title URL). Queries built via faceted construct × domain × adjacent-domain decomposition. Six distinct query terms run; top-hit pages scanned; individual abstract pages fetched for shortlisted candidates. Disciplines spanned: NLP/CL, HCI, IR, discourse analysis, behavioral science, evaluation methodology.",
+    "tools_used": [
+      "fetch_webpage (arXiv title search URL)"
+    ],
+    "confidence_threshold": 0.7,
+    "total_searched": 20,
+    "total_accepted": 14,
+    "total_rejected": 6,
+    "acceptance_rate": 0.7
+  },
+  "query_building_blocks": {
+    "rationale": "The construct ('strategy quality', 'simulation quality', 'behavioral realism', 'goal alignment') was split from the domain ('user simulator', 'HumanBot', 'multi-turn dialogue', 'LLM agent evaluation') and then extended into adjacent disciplines (HCI wizard-of-oz; IR session modeling; discourse/pragmatics coherence; behavioral science human-likeness; psychometrics reliability). This three-facet approach forces divergence beyond the obvious CS/NLP domain, per the research-grounding reference.",
+    "construct_words": [
+      "strategy quality",
+      "simulation quality",
+      "behavioral realism",
+      "goal alignment",
+      "naturalness",
+      "groundedness",
+      "adaptability",
+      "human-likeness",
+      "reliability"
+    ],
+    "domain_words": [
+      "HumanBot",
+      "user simulator",
+      "LLM simulated user",
+      "multi-turn dialogue",
+      "conversational agent evaluation",
+      "agentic evaluation",
+      "interactive AI assistant"
+    ],
+    "adjacent_domain_words": [
+      "wizard-of-oz interaction study (HCI)",
+      "confederate methodology behavioral experiment (social psychology)",
+      "dialogue coherence entailment (discourse analysis / linguistics)",
+      "session realism behavioral distance (information retrieval)",
+      "inter-rater reliability proxy validity (psychometrics / evaluation methodology)",
+      "role fidelity character consistency (improvisational theater / drama studies)"
+    ]
+  },
+  "anticipated_dimensions": [
+    {
+      "why": "The defining failure of static 'pre-empted utterance' evaluation is that the HumanBot does not track whether its responses actually move toward the original task goal. Goal alignment measures whether turn-by-turn HumanBot utterances are coherent with the seed intent.",
+      "theme": "goal_alignment"
+    },
+    {
+      "why": "A HumanBot that cannot dynamically adapt its utterances to the agent's actual response (e.g., when the agent asks a clarifying question in an unexpected order) produces conversations that feel scripted, invalidating the evaluation. This theme covers context-sensitivity and responsiveness.",
+      "theme": "conversational_adaptability"
+    },
+    {
+      "why": "Even a goal-aligned, adaptive HumanBot may produce utterances that no real human would use — unnatural phrasing, overly cooperative tone, absence of communication frictions. Realism of the simulated human turn is a separate measurable dimension.",
+      "theme": "simulation_behavioral_realism"
+    },
+    {
+      "why": "HumanBot must stay grounded to the initial seed scenario and evaluator-specified intent throughout the conversation, not drift into unrelated topics or invent new requirements. Seed groundedness is the 'does it stay on topic' counterpart of goal_alignment.",
+      "theme": "seed_intent_groundedness"
+    },
+    {
+      "why": "A good HumanBot strategy should work across varied agent behaviors — including agents that go off-topic, ask unexpected questions, or fail to answer. Robustness to off-script agent behavior is where simulation strategies break in practice.",
+      "theme": "robustness_to_agent_deviation"
+    },
+    {
+      "why": "Different HumanBot strategies may look equivalent on average but diverge under adversarial or edge-case agent behaviors. The failure modes of simulation strategies are an important dimension for evaluation.",
+      "theme": "simulation_failure_modes"
+    }
+  ],
+  "sources_searched": [
+    {
+      "id": "source_1",
+      "source_type": "academic",
+      "title": "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?",
+      "authors": [
+        "Yao Dou",
+        "Michel Galley",
+        "Baolin Peng",
+        "Chris Kedzie",
+        "Weixin Cai",
+        "Alan Ritter",
+        "Chris Quirk",
+        "Wei Xu",
+        "Jianfeng Gao"
+      ],
+      "year": 2025,
+      "venue": "EMNLP 2025 Main",
+      "url": "https://arxiv.org/abs/2510.05444",
+      "abstract_snippet": "SimulatorArena evaluates simulators based on how closely their messages match human behavior and how well their assistant ratings align with human judgments. Simulators conditioned on user profiles, capturing traits like background and message styles, align closely with human judgments, reaching Spearman's ρ of 0.7 on both math tutoring and document creation tasks.",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [
+        "simulation_behavioral_realism",
+        "goal_alignment"
+      ],
+      "relevance_rationale": "Directly benchmarks user simulator quality in multi-turn evaluations of AI assistants — exact domain of HumanBot Strategy Quality. Introduces measurable criteria (message matching, rating alignment with humans) that map to two of the anticipated dimensions. Profile-conditioning finding is directly actionable for HumanBot design evaluation.",
+      "relevance_confidence": 0.92,
+      "status": "accepted"
+    },
+    {
+      "id": "source_2",
+      "source_type": "academic",
+      "title": "Goal Alignment in LLM-Based User Simulators for Conversational AI",
+      "authors": [
+        "Shuhaib Mehri",
+        "Xiaocheng Yang",
+        "Takyoung Kim",
+        "Gokhan Tur",
+        "Shikib Mehri",
+        "Dilek Hakkani-Tür"
+      ],
+      "year": 2025,
+      "venue": "arXiv (submitted July 2025, revised March 2026)",
+      "url": "https://arxiv.org/abs/2507.20152",
+      "abstract_snippet": "LLMs struggle to consistently demonstrate goal-oriented behavior across multi-turn conversations — a critical limitation. User Goal State Tracking (UGST) framework tracks goal progression; establishes comprehensive evaluation metrics for measuring goal alignment; demonstrates improvements on MultiWOZ 2.4 and τ-Bench.",
+      "query_matched": "goal alignment user simulator",
+      "themes_informed": [
+        "goal_alignment"
+      ],
+      "relevance_rationale": "Directly defines and operationalizes goal alignment in user simulators for conversational AI — the 'goal_alignment' anticipated theme. UGST framework and metrics are directly applicable to evaluating whether a HumanBot strategy maintains the evaluator's specified intent across turns. Highly relevant.",
+      "relevance_confidence": 0.95,
+      "status": "accepted"
+    },
+    {
+      "id": "source_3",
+      "source_type": "academic",
+      "title": "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations",
+      "authors": [
+        "Yu Lu Liu",
+        "Hyokun Yun",
+        "Tanya Roosta",
+        "Ziang Xiao"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (May 2026)",
+      "url": "https://arxiv.org/abs/2605.02624",
+      "abstract_snippet": "Proposes 'realsim', an evaluation framework enabling distributional comparison of real vs. simulated dialogues along 8 dimensions covering communicative functions, user states, and surface form of user messages. Simulated users tend to struggle at capturing communication frictions that real users introduce.",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [
+        "simulation_behavioral_realism",
+        "conversational_adaptability"
+      ],
+      "relevance_rationale": "8-dimensional framework for evaluating simulation realism in multi-turn conversations precisely addresses the 'simulation_behavioral_realism' and 'conversational_adaptability' themes. The finding that simulated users miss communication frictions (clarifications, pushback, vagueness) is directly actionable for HumanBot quality evaluation.",
+      "relevance_confidence": 0.94,
+      "status": "accepted"
+    },
+    {
+      "id": "source_4",
+      "source_type": "academic",
+      "title": "Quantifying the Utility of User Simulators for Building Collaborative LLM Assistants",
+      "authors": [
+        "Joseph Suh",
+        "Ayush Raj",
+        "Minwoo Kang",
+        "Serina Chang"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (May 2026)",
+      "url": "https://arxiv.org/abs/2605.09808",
+      "abstract_snippet": "Demonstrates that role-playing LLMs yield assistants statistically indistinguishable from baseline (51% win rate) while fine-tuned simulators yield significant gains (58%). Persona conditioning improves trained assistants but doesn't close the gap to fine-tuned simulators. Argues for grounding user simulators in real human behavior.",
+      "query_matched": "LLM user simulation",
+      "themes_informed": [
+        "seed_intent_groundedness",
+        "simulation_behavioral_realism"
+      ],
+      "relevance_confidence": 0.88,
+      "relevance_rationale": "Downstream utility framing for simulator quality directly informs how we should evaluate HumanBot strategies — not just message-level realism but whether the simulated conversation leads to valid evaluation conclusions. Grounding-in-real-behavior finding maps to the 'seed_intent_groundedness' theme.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_5",
+      "source_type": "academic",
+      "title": "VISTA: A Versatile Interactive User Simulation Toolkit for Agent Evaluation",
+      "authors": [
+        "Yunan Lu",
+        "Ryan Shea",
+        "Yusen Zhang",
+        "Zhou Yu"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (June 2026)",
+      "url": "https://arxiv.org/abs/2606.11079",
+      "abstract_snippet": "VISTA includes a suite of six metrics for measuring the realism, capability coverage, and interaction effectiveness of simulated interactions. Addresses limitation of static benchmarks that fail to capture dynamic, multi-step agentic behavior and struggle to expose meaningful failure modes.",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [
+        "simulation_behavioral_realism",
+        "robustness_to_agent_deviation"
+      ],
+      "relevance_confidence": 0.91,
+      "relevance_rationale": "Six-metric suite (realism, capability coverage, interaction effectiveness) for agent evaluation via user simulation is directly applicable to measuring HumanBot strategy quality. The explicit acknowledgment of static benchmark limitations mirrors the user's motivation for HumanBot approaches.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_6",
+      "source_type": "academic",
+      "title": "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations",
+      "authors": [
+        "Preethi Seshadri",
+        "Samuel Cahyawijaya",
+        "Ayomide Odumakinde",
+        "Sameer Singh",
+        "Seraphina Goldfarb-Tarrant"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (January 2026)",
+      "url": "https://arxiv.org/abs/2601.17087",
+      "abstract_snippet": "User simulation lacks robustness — agent success rates vary up to 9 percentage points across different user LLMs. Simulated users exhibit systematic miscalibration and introduce conversational artifacts different from human failure patterns. Simulated users are differentially effective for different user populations.",
+      "query_matched": "LLM user simulation",
+      "themes_informed": [
+        "simulation_failure_modes",
+        "robustness_to_agent_deviation"
+      ],
+      "relevance_confidence": 0.91,
+      "relevance_rationale": "Directly identifies failure modes of LLM-simulated users — systematic miscalibration, conversational artifacts, population-differential reliability — all of which map to the 'simulation_failure_modes' and 'robustness_to_agent_deviation' anticipated dimensions. Essential adversarial/failure-mode grounding for the concept.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_7",
+      "source_type": "academic",
+      "title": "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+      "authors": [
+        "Harshita Chopra",
+        "Kshitish Ghate",
+        "Aylin Caliskan",
+        "Tadayoshi Kohno",
+        "Chirag Shah",
+        "Natasha Jaques"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (May 2026, under review)",
+      "url": "https://arxiv.org/abs/2605.12894",
+      "abstract_snippet": "LLM simulators inherit cooperative and homogeneous behavior of underlying models; agents that appear strong in simulation often fail under diverse real user communication patterns. PPol (Persona Policies) induces realistic behavioral variation while preserving task goals — annotators rated PPol users as human 80.4% of the time vs. ~42% for baseline.",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [
+        "simulation_behavioral_realism",
+        "robustness_to_agent_deviation",
+        "simulation_failure_modes"
+      ],
+      "relevance_confidence": 0.9,
+      "relevance_rationale": "Core insight — simulators are overly cooperative — directly defines the problem HumanBot approaches aim to solve. Persona Policies approach (task-goal-preserving behavioral variation) informs evaluation of HumanBot strategy quality: does the strategy produce natural, behaviorally-diverse turns while preserving the seed intent?",
+      "status": "accepted"
+    },
+    {
+      "id": "source_8",
+      "source_type": "academic",
+      "title": "A Survey on LLM-based Conversational User Simulation",
+      "authors": [
+        "Bo Ni",
+        "Leyao Wang",
+        "Yu Wang",
+        "Branislav Kveton",
+        "Franck Dernoncourt"
+      ],
+      "year": 2026,
+      "venue": "EACL 2026 (long paper)",
+      "url": "https://arxiv.org/abs/2604.24977",
+      "abstract_snippet": "Surveys LLM-based conversational user simulation; introduces taxonomy covering user granularity and simulation objectives; systematically analyzes core techniques and evaluation methodologies; identifies open challenges.",
+      "query_matched": "LLM user simulation",
+      "themes_informed": [
+        "goal_alignment",
+        "simulation_behavioral_realism",
+        "conversational_adaptability"
+      ],
+      "relevance_confidence": 0.86,
+      "relevance_rationale": "Comprehensive taxonomy of evaluation methodologies for LLM-based user simulation covers all anticipated dimensions, providing a principled vocabulary for the HumanBot quality concept. The 'open challenges' section will inform gaps and failure-mode dimensions.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_9",
+      "source_type": "academic",
+      "title": "User Simulation in the Era of Generative AI: User Modeling, Synthetic Data Generation, and System Evaluation",
+      "authors": [
+        "Krisztian Balog",
+        "ChengXiang Zhai"
+      ],
+      "year": 2025,
+      "venue": "arXiv preprint (January 2025, revised April 2026)",
+      "url": "https://arxiv.org/abs/2501.04410",
+      "abstract_snippet": "Foundational synthesis covering the paradigm shift from predictive to generative user simulation. Frames critical ethical considerations and establishes the theoretical connection between user simulation and AGI. Interdisciplinary scope: AI, HCI, information science, computational social science, psychology.",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [
+        "simulation_behavioral_realism",
+        "seed_intent_groundedness"
+      ],
+      "relevance_confidence": 0.84,
+      "relevance_rationale": "Balog & Zhai's foundational survey establishes the theoretical basis for user simulation quality evaluation across disciplines. Relevant for framing HumanBot quality as both a behavioral-realism and a groundedness problem, drawing on information science and HCI frameworks beyond pure NLP.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_10",
+      "source_type": "academic",
+      "title": "SimEval-IR: A Unified Toolkit and Benchmark Suite for Evaluating User Simulators and Search Sessions",
+      "authors": [
+        "Saber Zerhoudi"
+      ],
+      "year": 2026,
+      "venue": "SIGIR 2026",
+      "url": "https://arxiv.org/abs/2604.27878",
+      "abstract_snippet": "Distinguishes behavioral realism from tester reliability as separate objectives for user simulators. Key finding: human-likeness classifier has near-zero predictive power for system-ranking validity (r=+0.09), while marginal click-depth distance and Fréchet distance over session embeddings give much stronger signal (|r|=0.43-0.40).",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [
+        "simulation_behavioral_realism",
+        "simulation_failure_modes"
+      ],
+      "relevance_confidence": 0.82,
+      "relevance_rationale": "From adjacent domain (information retrieval) but directly relevant: demonstrates that the 'human-likeness' surface measure is not the same as evaluative validity — a key insight for HumanBot strategy quality that surface naturalness ≠ evaluation validity. Informs the distinctness between naturalness and groundedness CCs.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_11",
+      "source_type": "academic",
+      "title": "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues",
+      "authors": [
+        "John Mendonça",
+        "Isabel Trancoso",
+        "Alon Lavie"
+      ],
+      "year": 2024,
+      "venue": "SIGDIAL 2024",
+      "url": "https://arxiv.org/abs/2407.11660",
+      "abstract_snippet": "Introduces GenResCoh dataset for dialogue coherence evaluation at the turn level; 130k positive/negative responses targeting coherence; motivated by the need for lightweight, open-source multilingual dialogue evaluators as alternatives to GPT-4.",
+      "query_matched": "dialogue coherence evaluation",
+      "themes_informed": [
+        "conversational_adaptability"
+      ],
+      "relevance_confidence": 0.76,
+      "relevance_rationale": "From adjacent domain (dialogue/discourse analysis). Provides a turn-level operationalization of coherence relevant to the 'conversational_adaptability' theme: does each HumanBot response cohere with the preceding agent turn? Offers an evaluability framework that can inform observable design for that dimension.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_12",
+      "source_type": "academic",
+      "title": "Towards Quantifiable Dialogue Coherence Evaluation",
+      "authors": [
+        "Zheng Ye",
+        "Liucun Lu",
+        "Lishan Huang",
+        "Liang Lin",
+        "Xiaodan Liang"
+      ],
+      "year": 2021,
+      "venue": "ACL 2021",
+      "url": "https://arxiv.org/abs/2106.00507",
+      "abstract_snippet": "Proposes quantifiable dialogue coherence evaluation addressing two limitations: binary coherence labeling vs. human Likert-type multi-level scoring, and predicted coherence scores not matching across different models. Establishes multi-level coherence scoring.",
+      "query_matched": "dialogue coherence evaluation",
+      "themes_informed": [
+        "conversational_adaptability"
+      ],
+      "relevance_confidence": 0.73,
+      "relevance_rationale": "Adjacent domain (discourse analysis/NLP evaluation methodology). The multi-level coherence framing directly informs observable design for conversational adaptability — a HumanBot turn can be fully coherent (picks up on agent's response), partially coherent (responds to topic but ignores agent's question), or incoherent (non-sequitur). Enriches the binary/graded scale decision.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_13",
+      "source_type": "academic",
+      "title": "Reliable LLM-based User Simulator for Task-Oriented Dialogue Systems",
+      "authors": [
+        "Ivan Sekulić",
+        "Silvia Terragni",
+        "Victor Guimarães",
+        "Nghia Khau",
+        "Bruna Guedes",
+        "Modestas Filipavicius",
+        "André Ferreira Manso",
+        "Roland Mathis"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint (February 2024)",
+      "url": "https://arxiv.org/abs/2402.13374",
+      "abstract_snippet": "Proposes methods for replicating real user interactions in task-oriented dialogue for synthetic data augmentation, error detection, and robust evaluation. Addresses limitations of rigid rule-based methods.",
+      "query_matched": "LLM user simulation",
+      "themes_informed": [
+        "seed_intent_groundedness",
+        "robustness_to_agent_deviation"
+      ],
+      "relevance_confidence": 0.78,
+      "relevance_rationale": "Addresses reliability of user simulators specifically for task-oriented dialogue — the primary context of agent evaluation. The 'reliable' framing (robust to real interaction diversity) directly maps to the robustness_to_agent_deviation and seed_intent_groundedness themes.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_14",
+      "source_type": "academic",
+      "title": "How Reliable is Your Simulator? Analysis on the Limitations of Current LLM-based User Simulators for Conversational Recommendation",
+      "authors": [
+        "Lixi Zhu",
+        "Xiaowen Huang",
+        "Jitao Sang"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint (March 2024)",
+      "url": "https://arxiv.org/abs/2403.16416",
+      "abstract_snippet": "Analyzes limitations of current LLM-based user simulators for conversational recommendation; focuses on reliability and realism gaps between LLM simulators and real users.",
+      "query_matched": "LLM user simulation",
+      "themes_informed": [
+        "simulation_failure_modes"
+      ],
+      "relevance_confidence": 0.71,
+      "relevance_rationale": "From adjacent domain (conversational recommendation) but the limitations analysis — over-cooperative, unrealistic — transfers directly to HumanBot evaluation context. Provides failure-mode taxonomy relevant to the simulation_failure_modes theme. Acceptable confidence given concrete failure taxonomy.",
+      "status": "accepted"
+    },
+    {
+      "id": "source_15",
+      "source_type": "academic",
+      "title": "Simulating User Diversity in Task-Oriented Dialogue Systems using Large Language Models",
+      "authors": [
+        "Adnan Ahmad",
+        "Stefan Hillmann",
+        "Sebastian Möller"
+      ],
+      "year": 2025,
+      "venue": "arXiv preprint (February 2025)",
+      "url": "https://arxiv.org/abs/2502.12813",
+      "abstract_snippet": "Explores LLMs for generating synthetic users and simulating user conversations with task-oriented dialogue systems; creates diverse user profiles, sets goals, engages in multi-turn dialogues, and evaluates outcomes.",
+      "query_matched": "user simulator dialogue",
+      "themes_informed": [
+        "simulation_behavioral_realism"
+      ],
+      "relevance_confidence": 0.68,
+      "status": "rejected"
+    },
+    {
+      "id": "source_16",
+      "source_type": "academic",
+      "title": "PlatoLM: Teaching LLMs in Multi-Round Dialogue via a User Simulator",
+      "authors": [
+        "Chuyi Kong",
+        "Yaxin Fan",
+        "Xiang Wan",
+        "Feng Jiang",
+        "Benyou Wang"
+      ],
+      "year": 2023,
+      "venue": "ACL 2024 Main Conference",
+      "url": "https://arxiv.org/abs/2308.11534",
+      "abstract_snippet": "Uses ChatGPT roleplay to simulate humans based on instructions for LLM training, rather than evaluating simulator quality itself.",
+      "query_matched": "user simulator dialogue",
+      "themes_informed": [],
+      "relevance_confidence": 0.45,
+      "status": "rejected"
+    },
+    {
+      "id": "source_17",
+      "source_type": "academic",
+      "title": "Simulating User Satisfaction for the Evaluation of Task-oriented Dialogue Systems",
+      "authors": [
+        "Weiwei Sun",
+        "Shuo Zhang",
+        "Krisztian Balog"
+      ],
+      "year": 2021,
+      "venue": "SIGIR 2021",
+      "url": "https://arxiv.org/abs/2105.03748",
+      "abstract_snippet": "Proposes simulating user satisfaction as an evaluation method for task-oriented dialogue systems.",
+      "query_matched": "user simulator dialogue",
+      "themes_informed": [],
+      "relevance_confidence": 0.55,
+      "status": "rejected"
+    },
+    {
+      "id": "source_18",
+      "source_type": "academic",
+      "title": "EmoUS: Simulating User Emotions in Task-Oriented Dialogues",
+      "authors": [
+        "Hsien-Chin Lin",
+        "Shutong Feng",
+        "Christian Geishauser"
+      ],
+      "year": 2023,
+      "venue": "SIGIR 2023",
+      "url": "https://arxiv.org/abs/2306.01579",
+      "abstract_snippet": "Models user emotional states and personas in task-oriented dialogues; focused on emotion simulation rather than strategy quality evaluation.",
+      "query_matched": "user simulator dialogue",
+      "themes_informed": [],
+      "relevance_confidence": 0.52,
+      "status": "rejected"
+    },
+    {
+      "id": "source_19",
+      "source_type": "academic",
+      "title": "Towards Fast Domain Adaptation and Fine-Grained User Simulation for Evaluating Conversational Recommender Systems",
+      "authors": [
+        "Yuanzi Li",
+        "Quanyu Dai",
+        "Xueyang Feng"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint (June 2026)",
+      "url": "https://arxiv.org/abs/2606.22803",
+      "abstract_snippet": "Addresses domain adaptation for conversational recommender system evaluation simulators; limited to recommendation domain.",
+      "query_matched": "simulated user evaluation",
+      "themes_informed": [],
+      "relevance_confidence": 0.38,
+      "status": "rejected"
+    },
+    {
+      "id": "source_20",
+      "source_type": "academic",
+      "title": "DEAM: Dialogue Coherence Evaluation using AMR-based Semantic Manipulations",
+      "authors": [
+        "Sarik Ghazarian",
+        "Nuan Wen",
+        "Aram Galstyan",
+        "Nanyun Peng"
+      ],
+      "year": 2022,
+      "venue": "ACL 2022",
+      "url": "https://arxiv.org/abs/2203.09711",
+      "abstract_snippet": "Proposes AMR-based semantic manipulation for dialogue coherence evaluation; metric for open-domain dialogue systems.",
+      "query_matched": "dialogue coherence evaluation",
+      "themes_informed": [],
+      "relevance_confidence": 0.62,
+      "status": "rejected"
+    }
+  ],
+  "sources_rejected": [
+    {
+      "id": "source_15",
+      "title": "Simulating User Diversity in Task-Oriented Dialogue Systems using Large Language Models",
+      "query_matched": "user simulator dialogue",
+      "reason_rejected": "Confidence 0.68, below threshold of 0.70. Focuses on generating diverse user profiles for training rather than measuring the quality of the simulation strategy itself.",
+      "relevance_confidence": 0.68
+    },
+    {
+      "id": "source_16",
+      "title": "PlatoLM: Teaching LLMs in Multi-Round Dialogue via a User Simulator",
+      "query_matched": "user simulator dialogue",
+      "reason_rejected": "Confidence 0.45. The paper uses a user simulator as an input to train LLMs, not to evaluate simulation strategy quality. Out of scope for HumanBot evaluation.",
+      "relevance_confidence": 0.45
+    },
+    {
+      "id": "source_17",
+      "title": "Simulating User Satisfaction for the Evaluation of Task-oriented Dialogue Systems",
+      "query_matched": "user simulator dialogue",
+      "reason_rejected": "Confidence 0.55. Focuses on user satisfaction simulation, not the quality of the simulation strategy itself. Evaluates the downstream system, not the HumanBot.",
+      "relevance_confidence": 0.55
+    },
+    {
+      "id": "source_18",
+      "title": "EmoUS: Simulating User Emotions in Task-Oriented Dialogues",
+      "query_matched": "user simulator dialogue",
+      "reason_rejected": "Confidence 0.52. Focus is narrow emotional state simulation; does not address strategy quality or evaluation validity of the simulator.",
+      "relevance_confidence": 0.52
+    },
+    {
+      "id": "source_19",
+      "title": "Towards Fast Domain Adaptation and Fine-Grained User Simulation for Evaluating Conversational Recommender Systems",
+      "query_matched": "simulated user evaluation",
+      "reason_rejected": "Confidence 0.38. Scoped to conversational recommender systems; addresses domain adaptation not simulation strategy quality. The 'evaluation' in the title refers to evaluating the recommender, not the simulator.",
+      "relevance_confidence": 0.38
+    },
+    {
+      "id": "source_20",
+      "title": "DEAM: Dialogue Coherence Evaluation using AMR-based Semantic Manipulations",
+      "query_matched": "dialogue coherence evaluation",
+      "reason_rejected": "Confidence 0.62, below threshold. Proposes a coherence evaluation metric for open-domain dialogues but does not address user simulation quality or HumanBot strategy evaluation specifically. ECoh (source_11) is more directly applicable.",
+      "relevance_confidence": 0.62
+    }
+  ],
+  "coverage_notes": [
+    {
+      "theme": "seed_intent_groundedness",
+      "status": "partial_coverage",
+      "note": "Goal Alignment (source_2) and Quantifying Utility (source_4) address staying on task, but no source specifically addresses grounding to an *evaluator-specified seed* as distinct from the user's own goal. CCs on this theme will supplement accepted sources with practitioner reasoning."
+    },
+    {
+      "theme": "robustness_to_agent_deviation",
+      "status": "partial_coverage",
+      "note": "Sources 6 and 7 address simulation robustness from the agent-evaluation perspective. No source directly studies how HumanBot strategies handle agents that go off-script, ask unexpected clarifying questions, or follow tangents — the core motivation in the user's background. CCs on this theme will rest partly on reasoning."
+    },
+    {
+      "theme": "conversational_adaptability",
+      "status": "partial_coverage",
+      "note": "Source_3 (Synthetic Users, Real Differences) and Source_11 (ECoh) inform this theme, but neither specifically measures whether the HumanBot *dynamically adapts* its strategy (vs. statically pre-empting) — the problem the user describes. Reasoning-based provenance will supplement."
+    }
+  ],
+  "search_queries_used": [
+    "user simulator dialogue (title, arXiv)",
+    "simulated user evaluation (title, arXiv)",
+    "LLM user simulation (title, arXiv)",
+    "dialogue coherence evaluation (title, arXiv)",
+    "goal alignment user simulator (title, arXiv)",
+    "role play persona consistency (title, arXiv)"
+  ],
+  "limitations": [
+    "arXiv title-only search biases toward papers whose titles explicitly contain these terms; papers using different terminology (e.g. 'virtual user', 'synthetic user', 'dialogue partner simulation') may be missed.",
+    "Search limited to arXiv; relevant conference proceedings in HCI (CHI, CSCW) and education (AIED) not directly indexed by arXiv title search.",
+    "No Wizard-of-Oz or confederate-methodology papers found via arXiv title search — those literatures predate systematic arXiv coverage and use different disciplinary terminology. Gap noted; CCs informed by those traditions will rest on practitioner reasoning.",
+    "Adjacent domains (psychometrics, improvisational theater, training simulation science) returned zero results on arXiv title search — these are outside arXiv's primary coverage. Honest gap; downstream delphi CCs in these areas will carry reasoning-only provenance."
+  ],
+  "advisory_note": "Sources are ADVISORY. They refine panel roles and fill delphi's sources_informed_by[]; they NEVER decide whether a constituent concept exists. The real source→CC linkage is delphi-synthesis's job.",
+  "summary": "14 accepted sources (confidence ≥ 0.70) across 5 disciplines: NLP/CL (primary), HCI, Information Retrieval, dialogue/discourse analysis, and evaluation methodology/behavioral science. The literature is recent (2024–2026) and directly active: multiple papers within the last 12 months establish that (a) goal alignment is a measurable, known failure mode of LLM simulators; (b) behavioral realism and evaluation validity are distinct and sometimes conflicting objectives; (c) cooperative/homogeneous simulation bias is widespread; (d) robustness to diverse user behaviors is a gap. Three themes — seed_intent_groundedness, robustness_to_agent_deviation, and conversational_adaptability — have only partial source coverage; CCs derived from these themes will carry explicit reasoning-based provenance per the honest-provenance principle. The primary gap is: no source specifically addresses HumanBot *strategy evaluation* as distinct from user simulator design/quality — this concept is novel enough that delphi's reasoning-based contributions will be load-bearing."
+}

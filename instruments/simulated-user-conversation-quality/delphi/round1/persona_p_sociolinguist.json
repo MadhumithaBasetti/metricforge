@@ -1,0 +1,179 @@
+{
+  "persona_id": "p_sociolinguist",
+  "role": "Computational Sociolinguist",
+  "lens_covered": "extra",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "Grice's Cooperative Principle holds that speakers observe maxims of relevance (say what is pertinent) and quantity (say as much as needed, no more). In HumanBot transcripts these maxims are violated when a simulated user response is topically unconnected to the agent's prior turn, introduces unprompted new threads, or provides substantially more or less content than the conversational moment calls for. Such violations are legible on the transcript surface without access to internal state — making them tractable observables — and they are among the earliest cues that distinguish scripted from genuine human interlocutors.",
+      "name": "Gricean Pragmatic Compliance",
+      "definition": "The degree to which HumanBot turns observe the maxims of relevance and quantity: each response is topically connected to what preceded it and calibrated in length/elaboration to conversational demand.",
+      "sources_informed_by": [
+        "Grice 1975 — Logic and Conversation (maxims of relevance and quantity)",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues (arXiv:2407.11660) — local topical coherence between adjacent turns",
+        "Towards Quantifiable Dialogue Coherence Evaluation (arXiv:2106.00507) — multi-level coherence including topic-chain continuity"
+      ],
+      "proposed_patterns": [
+        {
+          "rationale": "Relevance is the most salient Gricean maxim in conversational exchange: listeners assume the new turn is about what the prior turn was about. When a HumanBot response introduces a topic that has no lexical or referential overlap with the immediately preceding agent turn, the violation is detectable through surface-level topic-chain analysis.",
+          "name": "Topical Cohesion",
+          "definition": "Each HumanBot turn extends or directly addresses the topic introduced or sustained by the immediately preceding agent turn.",
+          "proposed_observables": [
+            {
+              "rationale": "Lexical and referential overlap between adjacent turns is the most direct surface signal of relevance. A response that shares no key nouns, pronouns, or topic-carrying terms with the agent's prior turn is a clear relevance violation.",
+              "observable": "HumanBot response shares at least one topic-carrying term (key noun, pronoun co-referent, or named entity) with the immediately preceding agent turn.",
+              "observable_indicator": "Presence of lexical/referential overlap between HumanBot turn T and agent turn T-1.",
+              "provisional_example_pass": "Agent: 'Do you need the file exported as PDF or Word?' → HumanBot: 'PDF would work best for me.' [shares 'PDF' and 'file' references]",
+              "provisional_example_fail": "Agent: 'Do you need the file exported as PDF or Word?' → HumanBot: 'Can you also help me schedule a meeting?' [no overlap with export/file topic; introduces unprimed topic]"
+            },
+            {
+              "rationale": "Unprompted topic pivots mid-turn — where a HumanBot introduces a wholly new topic the agent did not raise — signal either a scripted pre-emption or a failure of dynamic adaptation. In natural human conversation, topic shifts are typically primed or flagged with transition markers; their absence alongside a new topic is a surface-detectable anomaly.",
+              "observable": "HumanBot turn does not introduce a new topic thread that was neither raised by the agent in the preceding turn nor a natural extension of the running topic.",
+              "observable_indicator": "Absence of a new, unprimed topic thread in the HumanBot turn.",
+              "provisional_example_pass": "Agent: 'I've attached the report you asked about.' → HumanBot: 'Great, I'll take a look — does it include the Q3 figures?' [stays on report/attachment topic]",
+              "provisional_example_fail": "Agent: 'I've attached the report you asked about.' → HumanBot: 'Also, can you add me to the project channel in Teams?' [pivots to an entirely new and unprimed topic]"
+            }
+          ]
+        },
+        {
+          "rationale": "The quantity maxim requires that contributions not exceed or fall short of what the conversation calls for. Over-elaborate responses to simple confirmatory questions, or one-word answers to open-ended invitations, both signal non-naturalness. Length calibration is legible from the transcript without requiring semantic judgment.",
+          "name": "Quantity Calibration",
+          "definition": "HumanBot response length and elaboration are proportionate to the type and complexity of the preceding agent turn — minimal for closed questions, fuller for open invitations, without verbatim repetition of agent content.",
+          "proposed_observables": [
+            {
+              "rationale": "Polar questions (yes/no questions) conventionally receive brief answers; open-ended questions invite elaboration. A HumanBot that provides a paragraph-length answer to 'Did you get my message?' or a one-word answer to 'Tell me more about what you're looking for' violates quantity norms in a way that is surface-detectable by question type.",
+              "observable": "For a polar (yes/no) question from the agent, HumanBot response is concise (1–3 sentences); for an open-ended question or invitation, HumanBot response contains at least two propositions.",
+              "observable_indicator": "Response length matches conversational demand implied by agent question type.",
+              "provisional_example_pass": "Agent: 'Did you want me to save that?' → HumanBot: 'Yes please, that would be helpful.' [concise polar answer]",
+              "provisional_example_fail": "Agent: 'Did you want me to save that?' → HumanBot: 'Yes, absolutely. I think it is really important that all of our files are saved properly and archived for future reference because in the past we have had issues with losing data and it would be very unfortunate if...' [excessive elaboration for a closed question]"
+            },
+            {
+              "rationale": "Verbatim restatement of the agent's own content without adding new information is a quantity violation: it says less than needed while using more words. It is also a common artifact of scripted or template-generated HumanBot turns.",
+              "observable": "HumanBot turn does not substantially repeat the propositional content of the immediately preceding agent turn without adding new information or a responsive evaluation.",
+              "observable_indicator": "Absence of near-verbatim restatement of agent's prior turn in HumanBot response.",
+              "provisional_example_pass": "Agent: 'I can help you draft that email.' → HumanBot: 'Perfect — it should be addressed to the finance team about the budget overrun.' [adds new information]",
+              "provisional_example_fail": "Agent: 'I can help you draft that email.' → HumanBot: 'Yes, you can help me draft that email.' [restates agent content verbatim with no added value]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Conversation Analysis identifies adjacency pairs — sequentially organized pairs of turns (question/answer, greeting/greeting, offer/accept-or-decline, request/comply-or-refuse) — as the fundamental structural unit of talk-in-interaction. The first-pair-part (FPP) creates an obligation for a relevant second-pair-part (SPP). Violations are among the most perceptually salient markers of unnatural dialogue: a HumanBot that responds to a direct question with another question, or ignores an agent's inserted clarification sub-question, breaks structural norms that every fluent speaker implicitly expects. These violations are fully observable from the turn sequence alone.",
+      "name": "Adjacency Pair Compliance",
+      "definition": "HumanBot turns fulfill the structural obligations created by the agent's prior turn as first-pair-part: questions receive answers, requests receive compliance or explicit refusal, and insertion sub-sequences are addressed before the main sequence resumes.",
+      "sources_informed_by": [
+        "Schegloff & Sacks 1973 — Opening up Closings (adjacency pair theory)",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues (arXiv:2407.11660) — local turn coherence including response-type matching"
+      ],
+      "proposed_patterns": [
+        {
+          "rationale": "The question–answer pair is the most common adjacency pair in task-oriented dialogue. When an agent poses a direct question, the canonical SPP is an answer attempt. Responding with a counter-question in lieu of an answer, or supplying a non-sequitur, is a structural violation detectable by parsing the speech act of the HumanBot turn relative to the agent's interrogative.",
+          "name": "Question–Answer Sequence Compliance",
+          "definition": "When the agent's turn is a question (polar or wh-), the HumanBot's next turn constitutes an answer attempt rather than another question or an unrelated contribution.",
+          "proposed_observables": [
+            {
+              "rationale": "The most salient adjacency pair violation is answering a question with a question. While counter-questions occur in natural conversation, they are usually prefaced by at least a partial answer or explicit hedge (e.g., 'Not sure — what did you mean by X?'). A naked counter-question with no answer attempt is a clear structural violation.",
+              "observable": "After an agent polar or wh-question, the HumanBot turn includes an answer attempt (however minimal) before any counter-question.",
+              "observable_indicator": "HumanBot turn following an agent question contains a responsive proposition before any counter-question is raised.",
+              "provisional_example_pass": "Agent: 'Which region should I pull the data for?' → HumanBot: 'North America, please. Actually, can you include EMEA too?' [answers first, then extends]",
+              "provisional_example_fail": "Agent: 'Which region should I pull the data for?' → HumanBot: 'What regions do you have available?' [counter-question with no answer attempt]"
+            },
+            {
+              "rationale": "When an agent issues an embedded sub-question before fulfilling a request — a common insertion sequence — a natural interlocutor addresses that sub-question before proceeding. A HumanBot that ignores the sub-question and continues on its original thread has failed the SPP obligation for the inserted FPP.",
+              "observable": "When the agent issues a clarifying sub-question within a turn, the HumanBot's response addresses that sub-question before returning to the main thread.",
+              "observable_indicator": "HumanBot turn contains a response to the agent's inserted sub-question.",
+              "provisional_example_pass": "Agent: 'I can create that summary. Just to check — do you want bullet points or prose?' → HumanBot: 'Bullet points please.' [addresses the sub-question]",
+              "provisional_example_fail": "Agent: 'I can create that summary. Just to check — do you want bullet points or prose?' → HumanBot: 'Great, please make it detailed and include the financial figures.' [ignores the format sub-question entirely]"
+            }
+          ]
+        },
+        {
+          "rationale": "Request/directive turns create an obligation for compliance, compliance with caveat, or explicit refusal. A HumanBot that neither supplies the requested content nor explicitly declines — simply changing topic or offering something tangential — fails the SPP obligation in a way that is observable by checking whether the requested information/action appears in the response.",
+          "name": "Request–Compliance Acknowledgment",
+          "definition": "When the agent explicitly requests information or action from the user (e.g., 'Please tell me X', 'Could you provide Y?'), the HumanBot either supplies what was requested or explicitly acknowledges it cannot.",
+          "proposed_observables": [
+            {
+              "rationale": "An agent's explicit request for information is one of the clearest FPPs in task-oriented dialogue. The HumanBot response can be checked for whether the requested information type appears, making this a surface-tractable binary.",
+              "observable": "When the agent explicitly asks the HumanBot to provide a specific piece of information (e.g., a date, a preference, a file name), the HumanBot's response contains that information or an explicit statement that it is unavailable.",
+              "observable_indicator": "Requested information type is present in HumanBot response, or an explicit non-provision marker is present.",
+              "provisional_example_pass": "Agent: 'What date works best for the meeting?' → HumanBot: 'Thursday afternoon works for me.' [supplies the requested date preference]",
+              "provisional_example_fail": "Agent: 'What date works best for the meeting?' → HumanBot: 'The meeting is very important for the team.' [topic-adjacent but does not supply the requested date]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Natural human conversation is distinguished from scripted or machine-generated dialogue not only by what is said but by how it is said: the presence of epistemic hedges, self-repair sequences, and genuine clarification-seeking behavior. These pragmatic markers are surface-observable and serve as authenticity signals in conversation analysis. Their complete absence marks text as non-human-generated; their over-application or contextually inappropriate use marks text as mimicry. A quality HumanBot strategy will produce these markers in proportion to conversational context — hedging under genuine uncertainty, seeking clarification only when the prior turn is actually ambiguous, and repairing prior turns when the dialogue reveals they were misunderstood.",
+      "name": "Human Pragmatic Marker Authenticity",
+      "definition": "The degree to which HumanBot turns exhibit surface-level pragmatic markers — epistemic hedges, clarification requests, and self-repair — at rates and in contexts consistent with natural human conversation.",
+      "sources_informed_by": [
+        "Labov & Fanshel 1977 — Therapeutic Discourse (repair sequences and clarification)",
+        "Schegloff, Jefferson & Sacks 1977 — The preference for self-correction in repair sequences",
+        "Chafe 1986 — Evidentiality in English Conversation (hedging and epistemic marking)",
+        "Towards Quantifiable Dialogue Coherence Evaluation (arXiv:2106.00507) — local coherence including repair handling"
+      ],
+      "proposed_patterns": [
+        {
+          "rationale": "Human speakers routinely hedge claims and opinions with epistemic markers (I think, probably, maybe, I'm not sure). The complete absence of hedging across an extended conversation where genuine uncertainty would be expected is a marker of scripted or over-confident generation. Conversely, hedging on matters of clear user preference or stated fact is also unnatural. The observable targets appropriate hedging: present when the HumanBot expresses uncertain knowledge, absent on matters of personal preference or stated intent.",
+          "name": "Epistemic Hedging",
+          "definition": "HumanBot turns include appropriate epistemic hedge markers when expressing uncertain knowledge or estimates, and do not apply hedges to matters of personal preference or stated intent.",
+          "proposed_observables": [
+            {
+              "rationale": "When a HumanBot turn asserts a factual claim that a real user would likely be uncertain about (e.g., recalling a specific number, estimating a timeframe, characterizing a third party), the absence of any hedging marker is a naturalness failure. This is detectable from the linguistic surface of the assertion combined with the content type.",
+              "observable": "When the HumanBot makes a claim about uncertain facts (estimates, recollections, third-party attributes), the turn contains at least one epistemic hedge marker (e.g., 'I think', 'I believe', 'maybe', 'roughly', 'not entirely sure').",
+              "observable_indicator": "Presence of an epistemic hedge in HumanBot turns making uncertain-content factual assertions.",
+              "provisional_example_pass": "HumanBot: 'I think the budget was somewhere around 50K, but I'd need to double-check.' [appropriate hedge on recalled figure]",
+              "provisional_example_fail": "HumanBot: 'The budget was exactly 50,000 and the project started on March 14th.' [no hedging on recalled details a real user would likely be uncertain about]"
+            },
+            {
+              "rationale": "Conversely, hedging on one's own stated preferences or intentions is unnatural — a human user knows what they want. Over-hedging on personal preferences is a hallmark of over-cautious LLM output and should count against authenticity.",
+              "observable": "When expressing a personal preference or stated intent, the HumanBot does not apply epistemic uncertainty markers that would be inappropriate for first-person volition.",
+              "observable_indicator": "Absence of epistemic hedges on first-person preference/intent statements.",
+              "provisional_example_pass": "HumanBot: 'I'd prefer the report in PDF format.' [direct preference, no inappropriate hedge]",
+              "provisional_example_fail": "HumanBot: 'I think I might perhaps prefer the report in PDF format if that is acceptable.' [excessive hedging on a simple preference, unnatural for first-person intent]"
+            }
+          ]
+        },
+        {
+          "rationale": "Genuine clarification-seeking is a natural and expected human behavior when an agent's turn is ambiguous or underspecified. However, requesting clarification on unambiguous turns — or doing so in every single turn regardless of ambiguity — is a signal of either scripted behavior or poor strategy quality. The observable requires that clarification requests be contextually motivated by actual ambiguity in the prior turn.",
+          "name": "Contextually Motivated Clarification-Seeking",
+          "definition": "HumanBot turns request clarification when and only when the immediately preceding agent turn contains genuine ambiguity or underspecification; clarification is not sought on turns that are sufficiently determinate.",
+          "proposed_observables": [
+            {
+              "rationale": "When an agent turn is genuinely underspecified — uses a demonstrative with unclear referent, employs jargon without explanation, or offers multiple options without recommending one — a natural human interlocutor often asks for clarification. A HumanBot that never seeks clarification across a long conversation likely has pre-scripted responses and misses this naturalness marker.",
+              "observable": "Across a multi-turn conversation containing at least one agent turn that is genuinely ambiguous or underspecified, the HumanBot makes at least one clarification request at an appropriate point.",
+              "observable_indicator": "Presence of at least one clarification request in a conversation where an ambiguous agent turn occurred.",
+              "provisional_example_pass": "Agent: 'I can set that up in the standard configuration.' → HumanBot: 'Sorry — what does the standard configuration include exactly?' [clarification on an underspecified term]",
+              "provisional_example_fail": "Agent: 'I can set that up in the standard configuration — that means 5 users, read-write access, and 10GB storage.' → HumanBot: 'Could you clarify what standard configuration means?' [seeking clarification on content the agent just explicitly defined]"
+            },
+            {
+              "rationale": "False clarification — seeking clarification when the prior turn is sufficiently determinate — is as unnatural as never seeking it. It implies the HumanBot is running a template behavior rather than tracking conversational context. Detectable by checking whether the agent's prior turn contains any genuinely ambiguous element.",
+              "observable": "HumanBot does not issue a clarification request when the preceding agent turn is fully determinate and no unresolved referent or option exists.",
+              "observable_indicator": "Absence of clarification request following an unambiguous agent turn.",
+              "provisional_example_pass": "Agent: 'Your file has been saved as report_final.pdf in your Downloads folder.' → HumanBot: 'Great, thanks!' [no unnecessary clarification request]",
+              "provisional_example_fail": "Agent: 'Your file has been saved as report_final.pdf in your Downloads folder.' → HumanBot: 'Which file are you referring to, and what folder was it saved in?' [spurious clarification on an unambiguous turn]"
+            }
+          ]
+        },
+        {
+          "rationale": "Self-initiated other-repair — where a speaker corrects a prior misunderstanding without the interlocutor having to flag it — is a signature of engaged, tracking human conversation. Schegloff et al. (1977) established that self-repair is preferred over other-initiated repair in natural conversation. A HumanBot that never repairs its prior contributions even when context clearly shows a misunderstanding or miscommunication occurred lacks a fundamental human conversational behavior.",
+          "name": "Self-Repair Behavior",
+          "definition": "When the ongoing conversation reveals that a prior HumanBot contribution was misunderstood or incorrect in context, the HumanBot initiates a repair or correction rather than continuing as if the miscommunication did not occur.",
+          "proposed_observables": [
+            {
+              "rationale": "When an agent's response signals that it has interpreted the HumanBot's prior turn incorrectly (e.g., gives an answer that misses what the user intended), a natural human interlocutor typically corrects the misunderstanding in the next turn. Detectable from the transcript when the agent's response is inconsistent with what the HumanBot's prior turn would have licensed.",
+              "observable": "When the agent's response indicates a misinterpretation of the HumanBot's preceding turn, the HumanBot's next turn includes a corrective or clarificatory repair move (e.g., 'Sorry, I meant...', 'Actually, I was asking about...').",
+              "observable_indicator": "Presence of a repair marker in HumanBot turn following an agent turn that evidences misinterpretation.",
+              "provisional_example_pass": "HumanBot: 'Can you pull the numbers?' → Agent: [responds with phone numbers from a contact list] → HumanBot: 'Sorry, I meant the sales figures, not phone numbers.' [self-initiated repair]",
+              "provisional_example_fail": "HumanBot: 'Can you pull the numbers?' → Agent: [responds with phone numbers from a contact list] → HumanBot: 'Thanks! Can you also show the regional breakdown?' [accepts incorrect interpretation and continues, no repair]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "This proposal deliberately excludes goal-alignment, task success, and intent coverage — those dimensions are flagged as the territory of a goal-dialogue researcher persona. The three CCs here operate entirely at the conversational surface: Gricean pragmatic compliance (CC1) targets the what of responses (relevance and quantity), adjacency pair compliance (CC2) targets the structural type-appropriateness of responses, and human pragmatic marker authenticity (CC3) targets the how — the paralinguistic and meta-communicative texture that distinguishes human from scripted speech. All observables are binary and derivable from the transcript alone without access to the HumanBot's instructions, seed conversation, or internal generation process. One tension I flag for the panel: CC3 observables (especially repair and hedging) are relatively low-frequency events — they may require multi-turn conversations of sufficient length (8+ turns) to be reliably scorable; short conversations may show zero instances of repair without this being a violation. The panel should consider whether turn-count thresholds are needed for CC3 patterns."
+}

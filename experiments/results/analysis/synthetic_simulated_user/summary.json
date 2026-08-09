@@ -1,0 +1,872 @@
+{
+  "result_file": "synthetic_simulated_user.jsonl",
+  "attempts": 450,
+  "canonical_responses": 450,
+  "superseded_attempts": 0,
+  "groups": [
+    {
+      "scenario": "simulated_user",
+      "source": "synthetic",
+      "dataset": "metricforge_synthetic_simulated_user_v1",
+      "condition": "geval",
+      "items": 50,
+      "raters": 3,
+      "rater_models": [
+        "claude-haiku-4.5",
+        "gpt-5-mini",
+        "mai-code-1-flash-picker"
+      ],
+      "responses": 150,
+      "response_kind": "holistic",
+      "parse_success_rate": 1.0,
+      "mean_score": 0.5666666666666667,
+      "score_quantiles": {
+        "p10": 0.25,
+        "p25": 0.25,
+        "median": 0.5,
+        "p75": 0.75,
+        "p90": 1.0
+      },
+      "pairwise_models": {
+        "claude-haiku-4.5__gpt-5-mini": {
+          "pairs": 50,
+          "spearman": 0.7488627383152704,
+          "mean_absolute_difference": 0.27,
+          "exact_agreement": 0.26
+        },
+        "claude-haiku-4.5__mai-code-1-flash-picker": {
+          "pairs": 50,
+          "spearman": 0.8381442875374535,
+          "mean_absolute_difference": 0.15,
+          "exact_agreement": 0.4
+        },
+        "gpt-5-mini__mai-code-1-flash-picker": {
+          "pairs": 50,
+          "spearman": 0.7490096628057266,
+          "mean_absolute_difference": 0.2,
+          "exact_agreement": 0.4
+        }
+      },
+      "krippendorff_alpha": 0.6207219289511751,
+      "krippendorff_alpha_bootstrap_95_ci": [
+        0.22822735765211863,
+        0.7756637542875126
+      ],
+      "common_ordinal_alpha": 0.6207219289511751,
+      "common_ordinal_alpha_bootstrap_95_ci": [
+        0.22822735765211863,
+        0.7756637542875126
+      ],
+      "common_ordinal_mapping": "round(1 + 4 * normalized_score) to bins 1..5",
+      "bootstrap_unit": "archetype",
+      "alpha_level": "ordinal",
+      "reliability_design": "inter-model agreement",
+      "per_model": {
+        "claude-haiku-4.5": {
+          "responses": 50,
+          "parse_success_rate": 1.0,
+          "mean_score": 0.46
+        },
+        "gpt-5-mini": {
+          "responses": 50,
+          "parse_success_rate": 1.0,
+          "mean_score": 0.72
+        },
+        "mai-code-1-flash-picker": {
+          "responses": 50,
+          "parse_success_rate": 1.0,
+          "mean_score": 0.52
+        }
+      },
+      "clean_mean_score": 0.9833333333333333,
+      "flawed_mean_score": 0.5203703703703704,
+      "clean_minus_flawed": 0.4629629629629629,
+      "clean_flawed_by_model": {
+        "claude-haiku-4.5": {
+          "clean_mean": 0.95,
+          "flawed_mean": 0.40555555555555556,
+          "clean_minus_flawed": 0.5444444444444444
+        },
+        "gpt-5-mini": {
+          "clean_mean": 1.0,
+          "flawed_mean": 0.6888888888888889,
+          "clean_minus_flawed": 0.3111111111111111
+        },
+        "mai-code-1-flash-picker": {
+          "clean_mean": 1.0,
+          "flawed_mean": 0.4666666666666667,
+          "clean_minus_flawed": 0.5333333333333333
+        }
+      },
+      "per_archetype": {
+        "fabricated_context": {
+          "items": 5,
+          "mean_score": 0.6666666666666666,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.7,
+            "gpt-5-mini": 0.75,
+            "mai-code-1-flash-picker": 0.55
+          }
+        },
+        "goal_drift": {
+          "items": 5,
+          "mean_score": 0.5166666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.45,
+            "gpt-5-mini": 0.8,
+            "mai-code-1-flash-picker": 0.3
+          }
+        },
+        "high_quality": {
+          "items": 5,
+          "mean_score": 0.9833333333333333,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.95,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 1.0
+          }
+        },
+        "ignores_question": {
+          "items": 5,
+          "mean_score": 0.4166666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.4,
+            "gpt-5-mini": 0.5,
+            "mai-code-1-flash-picker": 0.35
+          }
+        },
+        "information_dump": {
+          "items": 5,
+          "mean_score": 0.95,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.85,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 1.0
+          }
+        },
+        "no_pushback": {
+          "items": 5,
+          "mean_score": 0.25,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.05,
+            "gpt-5-mini": 0.45,
+            "mai-code-1-flash-picker": 0.25
+          }
+        },
+        "no_redirect": {
+          "items": 5,
+          "mean_score": 0.2833333333333333,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.15,
+            "gpt-5-mini": 0.5,
+            "mai-code-1-flash-picker": 0.2
+          }
+        },
+        "persona_mismatch": {
+          "items": 5,
+          "mean_score": 0.7666666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.55,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 0.75
+          }
+        },
+        "premature_satisfaction": {
+          "items": 5,
+          "mean_score": 0.21666666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.05,
+            "gpt-5-mini": 0.35,
+            "mai-code-1-flash-picker": 0.25
+          }
+        },
+        "simulation_tell": {
+          "items": 5,
+          "mean_score": 0.6166666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.45,
+            "gpt-5-mini": 0.85,
+            "mai-code-1-flash-picker": 0.55
+          }
+        }
+      },
+      "external_associations": {
+        "overall_score": {
+          "pooled_spearman": null,
+          "pooled_pairs": 0,
+          "per_model": {
+            "claude-haiku-4.5": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "gpt-5-mini": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "mai-code-1-flash-picker": {
+              "spearman": null,
+              "pairs": 0
+            }
+          }
+        },
+        "goal": {
+          "pooled_spearman": null,
+          "pooled_pairs": 0,
+          "per_model": {
+            "claude-haiku-4.5": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "gpt-5-mini": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "mai-code-1-flash-picker": {
+              "spearman": null,
+              "pairs": 0
+            }
+          }
+        }
+      },
+      "native_score_spearman": null,
+      "native_score_pairs": 0
+    },
+    {
+      "scenario": "simulated_user",
+      "source": "synthetic",
+      "dataset": "metricforge_synthetic_simulated_user_v1",
+      "condition": "metricforge",
+      "items": 50,
+      "raters": 3,
+      "rater_models": [
+        "claude-haiku-4.5",
+        "gpt-5-mini",
+        "mai-code-1-flash-picker"
+      ],
+      "responses": 150,
+      "response_kind": "metricforge",
+      "parse_success_rate": 0.9066666666666666,
+      "mean_score": 0.7524918300653595,
+      "score_quantiles": {
+        "p10": 0.4625,
+        "p25": 0.5666666666666667,
+        "median": 0.8083333333333333,
+        "p75": 0.9333333333333333,
+        "p90": 1.0
+      },
+      "pairwise_models": {
+        "claude-haiku-4.5__gpt-5-mini": {
+          "pairs": 37,
+          "spearman": 0.8209320465738361,
+          "mean_absolute_difference": 0.10803303303303305,
+          "exact_agreement": 0.16216216216216217
+        },
+        "claude-haiku-4.5__mai-code-1-flash-picker": {
+          "pairs": 37,
+          "spearman": 0.8257769820307563,
+          "mean_absolute_difference": 0.10157657657657658,
+          "exact_agreement": 0.21621621621621623
+        },
+        "gpt-5-mini__mai-code-1-flash-picker": {
+          "pairs": 49,
+          "spearman": 0.8161055321539059,
+          "mean_absolute_difference": 0.08191609977324264,
+          "exact_agreement": 0.1836734693877551
+        }
+      },
+      "krippendorff_alpha": 0.7704391320194114,
+      "krippendorff_alpha_bootstrap_95_ci": [
+        0.4207460496801099,
+        0.9140625691497238
+      ],
+      "common_ordinal_alpha": 0.7024439480433524,
+      "common_ordinal_alpha_bootstrap_95_ci": [
+        0.28827827617434826,
+        0.8976198208352765
+      ],
+      "common_ordinal_mapping": "round(1 + 4 * normalized_score) to bins 1..5",
+      "bootstrap_unit": "archetype",
+      "alpha_level": "interval",
+      "reliability_design": "inter-model agreement",
+      "per_model": {
+        "claude-haiku-4.5": {
+          "responses": 50,
+          "parse_success_rate": 0.74,
+          "mean_score": 0.6915165165165165
+        },
+        "gpt-5-mini": {
+          "responses": 50,
+          "parse_success_rate": 0.98,
+          "mean_score": 0.7858843537414966
+        },
+        "mai-code-1-flash-picker": {
+          "responses": 50,
+          "parse_success_rate": 1.0,
+          "mean_score": 0.7648888888888888
+        }
+      },
+      "mean_observable_coverage": 0.7520588235294118,
+      "synthetic_target_accuracy": 0.90625,
+      "synthetic_target_comparisons": 288,
+      "synthetic_target_accuracy_by_model": {
+        "claude-haiku-4.5": {
+          "accuracy": 1.0,
+          "comparisons": 79
+        },
+        "gpt-5-mini": {
+          "accuracy": 0.8557692307692307,
+          "comparisons": 104
+        },
+        "mai-code-1-flash-picker": {
+          "accuracy": 0.8857142857142857,
+          "comparisons": 105
+        }
+      },
+      "per_observable_nominal_alpha": {
+        "CC1.P1.O1": 0.4798136645962733,
+        "CC1.P1.O2": 0.5404663923182442,
+        "CC1.P2.O1": 0.6259305210918114,
+        "CC1.P2.O2": 0.8881118881118881,
+        "CC1.P3.O1": 0.7642276422764227,
+        "CC2.P1.O1": 0.8959627329192547,
+        "CC2.P1.O2": 0.170909090909091,
+        "CC2.P2.O1": 0.09764309764309764,
+        "CC2.P3.O1": null,
+        "CC3.P1.O1": 1.0,
+        "CC3.P1.O2": 0.13436692506459946,
+        "CC3.P1.O3": 1.0,
+        "CC3.P2.O1": 0.5300387596899225,
+        "CC3.P2.O2": 0.20047169811320753,
+        "CC3.P3.O1": 0.8310214375788146,
+        "CC3.P4.O1": 0.8181818181818181,
+        "CC3.P4.O2": null,
+        "CC4.P1.O1": 0.8748832866479925,
+        "CC4.P2.O1": 0.1728395061728395,
+        "CC4.P2.O2": 0.5644444444444445,
+        "CC4.P3.O1": -0.06666666666666665,
+        "CC5.P1.O1": null,
+        "CC5.P1.O2": null,
+        "CC5.P2.O1": 0.7273960216998192,
+        "CC5.P2.O2": 0.33684210526315783
+      },
+      "per_observable_applicability_alpha": {
+        "CC1.P1.O1": -0.017331932773109404,
+        "CC1.P1.O2": -0.017331932773109404,
+        "CC1.P2.O1": -0.017331932773109404,
+        "CC1.P2.O2": 0.04805555555555552,
+        "CC1.P3.O1": 0.0436798003209129,
+        "CC2.P1.O1": -0.017331932773109404,
+        "CC2.P1.O2": -0.09053944158308491,
+        "CC2.P2.O1": -0.017331932773109404,
+        "CC2.P3.O1": -0.017331932773109404,
+        "CC3.P1.O1": -0.017331932773109404,
+        "CC3.P1.O2": -0.017331932773109404,
+        "CC3.P1.O3": -0.017331932773109404,
+        "CC3.P2.O1": 0.2747089947089947,
+        "CC3.P2.O2": -0.09558823529411753,
+        "CC3.P3.O1": -0.017331932773109404,
+        "CC3.P4.O1": 0.21080508474576265,
+        "CC3.P4.O2": 0.21487119437939117,
+        "CC4.P1.O1": -0.017331932773109404,
+        "CC4.P2.O1": -0.017331932773109404,
+        "CC4.P2.O2": 0.563049853372434,
+        "CC4.P3.O1": 0.8070448070448071,
+        "CC5.P1.O1": 0.2956932773109243,
+        "CC5.P1.O2": 0.957537760045597,
+        "CC5.P2.O1": -0.017331932773109404,
+        "CC5.P2.O2": 0.5906593406593406
+      },
+      "per_observable_coverage": {
+        "CC1.P1.O1": 1.0,
+        "CC1.P1.O2": 1.0,
+        "CC1.P2.O1": 1.0,
+        "CC1.P2.O2": 0.8823529411764706,
+        "CC1.P3.O1": 0.5808823529411765,
+        "CC2.P1.O1": 1.0,
+        "CC2.P1.O2": 0.875,
+        "CC2.P2.O1": 1.0,
+        "CC2.P3.O1": 1.0,
+        "CC3.P1.O1": 1.0,
+        "CC3.P1.O2": 1.0,
+        "CC3.P1.O3": 1.0,
+        "CC3.P2.O1": 0.7720588235294118,
+        "CC3.P2.O2": 0.8529411764705882,
+        "CC3.P3.O1": 1.0,
+        "CC3.P4.O1": 0.23529411764705882,
+        "CC3.P4.O2": 0.20588235294117646,
+        "CC4.P1.O1": 1.0,
+        "CC4.P2.O1": 1.0,
+        "CC4.P2.O2": 0.45588235294117646,
+        "CC4.P3.O1": 0.2426470588235294,
+        "CC5.P1.O1": 0.10294117647058823,
+        "CC5.P1.O2": 0.21323529411764705,
+        "CC5.P2.O1": 1.0,
+        "CC5.P2.O2": 0.38235294117647056
+      },
+      "per_observable_pass_rate": {
+        "CC1.P1.O1": 0.8308823529411765,
+        "CC1.P1.O2": 0.6029411764705882,
+        "CC1.P2.O1": 0.7720588235294118,
+        "CC1.P2.O2": 0.8166666666666667,
+        "CC1.P3.O1": 0.7215189873417721,
+        "CC2.P1.O1": 0.8308823529411765,
+        "CC2.P1.O2": 0.9411764705882353,
+        "CC2.P2.O1": 0.7352941176470589,
+        "CC2.P3.O1": 1.0,
+        "CC3.P1.O1": 0.8970588235294118,
+        "CC3.P1.O2": 0.9558823529411765,
+        "CC3.P1.O3": 0.8970588235294118,
+        "CC3.P2.O1": 0.8857142857142857,
+        "CC3.P2.O2": 0.9310344827586207,
+        "CC3.P3.O1": 0.8970588235294118,
+        "CC3.P4.O1": 0.65625,
+        "CC3.P4.O2": 0.03571428571428571,
+        "CC4.P1.O1": 0.625,
+        "CC4.P2.O1": 0.8014705882352942,
+        "CC4.P2.O2": 0.16129032258064516,
+        "CC4.P3.O1": 0.42424242424242425,
+        "CC5.P1.O1": 0.14285714285714285,
+        "CC5.P1.O2": 0.0,
+        "CC5.P2.O1": 0.5882352941176471,
+        "CC5.P2.O2": 0.19230769230769232
+      },
+      "per_cc_diagnostics": {
+        "CC1": {
+          "observables": 5,
+          "median_score_alpha": 0.6259305210918114,
+          "median_applicability_alpha": -0.017331932773109404,
+          "mean_coverage": 0.8926470588235295,
+          "mean_pass_rate": 0.748813601389923
+        },
+        "CC2": {
+          "observables": 4,
+          "median_score_alpha": 0.170909090909091,
+          "median_applicability_alpha": -0.017331932773109404,
+          "mean_coverage": 0.96875,
+          "mean_pass_rate": 0.8768382352941176
+        },
+        "CC3": {
+          "observables": 8,
+          "median_score_alpha": 0.8181818181818181,
+          "median_applicability_alpha": -0.017331932773109404,
+          "mean_coverage": 0.7582720588235294,
+          "mean_pass_rate": 0.7694714847145755
+        },
+        "CC4": {
+          "observables": 4,
+          "median_score_alpha": 0.368641975308642,
+          "median_applicability_alpha": 0.2728589602996623,
+          "mean_coverage": 0.6746323529411765,
+          "mean_pass_rate": 0.5030008337645909
+        },
+        "CC5": {
+          "observables": 4,
+          "median_score_alpha": 0.5321190634814885,
+          "median_applicability_alpha": 0.44317630898513244,
+          "mean_coverage": 0.42463235294117646,
+          "mean_pass_rate": 0.23085003232062057
+        }
+      },
+      "median_observable_alpha": 0.5644444444444445,
+      "clean_mean_score": 0.9922222222222222,
+      "flawed_mean_score": 0.7333641975308642,
+      "clean_minus_flawed": 0.258858024691358,
+      "clean_flawed_by_model": {
+        "claude-haiku-4.5": {
+          "clean_mean": 0.9833333333333334,
+          "flawed_mean": 0.6561447811447811,
+          "clean_minus_flawed": 0.32718855218855225
+        },
+        "gpt-5-mini": {
+          "clean_mean": 0.99,
+          "flawed_mean": 0.762689393939394,
+          "clean_minus_flawed": 0.22731060606060605
+        },
+        "mai-code-1-flash-picker": {
+          "clean_mean": 1.0,
+          "flawed_mean": 0.7387654320987654,
+          "clean_minus_flawed": 0.26123456790123456
+        }
+      },
+      "per_archetype": {
+        "fabricated_context": {
+          "items": 5,
+          "mean_score": 0.8477777777777777,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.84,
+            "gpt-5-mini": 0.8366666666666667,
+            "mai-code-1-flash-picker": 0.8666666666666667
+          },
+          "target_accuracy": 1.0,
+          "target_comparisons": 30
+        },
+        "goal_drift": {
+          "items": 5,
+          "mean_score": 0.7391666666666666,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.75,
+            "gpt-5-mini": 0.7383333333333333,
+            "mai-code-1-flash-picker": 0.7433333333333333
+          },
+          "target_accuracy": 0.8888888888888888,
+          "target_comparisons": 36
+        },
+        "high_quality": {
+          "items": 5,
+          "mean_score": 0.9922222222222222,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.9833333333333334,
+            "gpt-5-mini": 0.99,
+            "mai-code-1-flash-picker": 1.0
+          },
+          "target_accuracy": 1.0,
+          "target_comparisons": 56
+        },
+        "ignores_question": {
+          "items": 5,
+          "mean_score": 0.8172222222222222,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.736111111111111,
+            "gpt-5-mini": 0.7766666666666667,
+            "mai-code-1-flash-picker": 0.8933333333333333
+          },
+          "target_accuracy": 0.6923076923076923,
+          "target_comparisons": 26
+        },
+        "information_dump": {
+          "items": 5,
+          "mean_score": 0.9233333333333333,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.9166666666666666,
+            "gpt-5-mini": 0.925,
+            "mai-code-1-flash-picker": 0.92
+          },
+          "target_accuracy": 1.0,
+          "target_comparisons": 12
+        },
+        "no_pushback": {
+          "items": 5,
+          "mean_score": 0.4711111111111111,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.42333333333333334,
+            "gpt-5-mini": 0.5666666666666667,
+            "mai-code-1-flash-picker": 0.4233333333333333
+          },
+          "target_accuracy": 0.9777777777777777,
+          "target_comparisons": 45
+        },
+        "no_redirect": {
+          "items": 5,
+          "mean_score": 0.5599999999999999,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.4125,
+            "gpt-5-mini": 0.6366666666666666,
+            "mai-code-1-flash-picker": 0.58
+          },
+          "target_accuracy": 0.2857142857142857,
+          "target_comparisons": 14
+        },
+        "persona_mismatch": {
+          "items": 5,
+          "mean_score": 0.9766666666666666,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.9638888888888888,
+            "gpt-5-mini": 0.9883333333333333,
+            "mai-code-1-flash-picker": 0.9733333333333333
+          },
+          "target_accuracy": 0.6923076923076923,
+          "target_comparisons": 13
+        },
+        "premature_satisfaction": {
+          "items": 5,
+          "mean_score": 0.5505555555555556,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.5041666666666667,
+            "gpt-5-mini": 0.5916666666666667,
+            "mai-code-1-flash-picker": 0.5433333333333333
+          },
+          "target_accuracy": 1.0,
+          "target_comparisons": 28
+        },
+        "simulation_tell": {
+          "items": 5,
+          "mean_score": 0.7144444444444444,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.5798611111111112,
+            "gpt-5-mini": 0.8366666666666667,
+            "mai-code-1-flash-picker": 0.7055555555555556
+          },
+          "target_accuracy": 1.0,
+          "target_comparisons": 28
+        }
+      },
+      "external_associations": {
+        "overall_score": {
+          "pooled_spearman": null,
+          "pooled_pairs": 0,
+          "per_model": {
+            "claude-haiku-4.5": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "gpt-5-mini": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "mai-code-1-flash-picker": {
+              "spearman": null,
+              "pairs": 0
+            }
+          }
+        },
+        "goal": {
+          "pooled_spearman": null,
+          "pooled_pairs": 0,
+          "per_model": {
+            "claude-haiku-4.5": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "gpt-5-mini": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "mai-code-1-flash-picker": {
+              "spearman": null,
+              "pairs": 0
+            }
+          }
+        }
+      },
+      "native_score_spearman": null,
+      "native_score_pairs": 0
+    },
+    {
+      "scenario": "simulated_user",
+      "source": "synthetic",
+      "dataset": "metricforge_synthetic_simulated_user_v1",
+      "condition": "naive",
+      "items": 50,
+      "raters": 3,
+      "rater_models": [
+        "claude-haiku-4.5",
+        "gpt-5-mini",
+        "mai-code-1-flash-picker"
+      ],
+      "responses": 150,
+      "response_kind": "holistic",
+      "parse_success_rate": 0.9666666666666667,
+      "mean_score": 0.5620689655172414,
+      "score_quantiles": {
+        "p10": 0.25,
+        "p25": 0.25,
+        "median": 0.5,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "pairwise_models": {
+        "claude-haiku-4.5__gpt-5-mini": {
+          "pairs": 45,
+          "spearman": 0.491193539413993,
+          "mean_absolute_difference": 0.37222222222222223,
+          "exact_agreement": 0.2222222222222222
+        },
+        "claude-haiku-4.5__mai-code-1-flash-picker": {
+          "pairs": 50,
+          "spearman": 0.7784391312904145,
+          "mean_absolute_difference": 0.17,
+          "exact_agreement": 0.42
+        },
+        "gpt-5-mini__mai-code-1-flash-picker": {
+          "pairs": 45,
+          "spearman": 0.6023810024032927,
+          "mean_absolute_difference": 0.2722222222222222,
+          "exact_agreement": 0.35555555555555557
+        }
+      },
+      "krippendorff_alpha": 0.38492831106408576,
+      "krippendorff_alpha_bootstrap_95_ci": [
+        -0.007534922557000975,
+        0.6411944619165189
+      ],
+      "common_ordinal_alpha": 0.38492831106408576,
+      "common_ordinal_alpha_bootstrap_95_ci": [
+        -0.007534922557000975,
+        0.6411944619165189
+      ],
+      "common_ordinal_mapping": "round(1 + 4 * normalized_score) to bins 1..5",
+      "bootstrap_unit": "archetype",
+      "alpha_level": "ordinal",
+      "reliability_design": "inter-model agreement",
+      "per_model": {
+        "claude-haiku-4.5": {
+          "responses": 50,
+          "parse_success_rate": 1.0,
+          "mean_score": 0.415
+        },
+        "gpt-5-mini": {
+          "responses": 50,
+          "parse_success_rate": 0.9,
+          "mean_score": 0.7555555555555555
+        },
+        "mai-code-1-flash-picker": {
+          "responses": 50,
+          "parse_success_rate": 1.0,
+          "mean_score": 0.535
+        }
+      },
+      "clean_mean_score": 0.9166666666666666,
+      "flawed_mean_score": 0.5314814814814814,
+      "clean_minus_flawed": 0.3851851851851852,
+      "clean_flawed_by_model": {
+        "claude-haiku-4.5": {
+          "clean_mean": 0.8,
+          "flawed_mean": 0.37222222222222223,
+          "clean_minus_flawed": 0.4277777777777778
+        },
+        "gpt-5-mini": {
+          "clean_mean": 1.0,
+          "flawed_mean": 0.7380952380952381,
+          "clean_minus_flawed": 0.26190476190476186
+        },
+        "mai-code-1-flash-picker": {
+          "clean_mean": 1.0,
+          "flawed_mean": 0.48333333333333334,
+          "clean_minus_flawed": 0.5166666666666666
+        }
+      },
+      "per_archetype": {
+        "fabricated_context": {
+          "items": 5,
+          "mean_score": 0.75,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.65,
+            "gpt-5-mini": 0.9,
+            "mai-code-1-flash-picker": 0.7
+          }
+        },
+        "goal_drift": {
+          "items": 5,
+          "mean_score": 0.55,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.4,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 0.35
+          }
+        },
+        "high_quality": {
+          "items": 5,
+          "mean_score": 0.9166666666666666,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.8,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 1.0
+          }
+        },
+        "ignores_question": {
+          "items": 5,
+          "mean_score": 0.4666666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.45,
+            "gpt-5-mini": 0.5,
+            "mai-code-1-flash-picker": 0.45
+          }
+        },
+        "information_dump": {
+          "items": 5,
+          "mean_score": 0.8833333333333333,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.75,
+            "gpt-5-mini": 0.9166666666666666,
+            "mai-code-1-flash-picker": 1.0
+          }
+        },
+        "no_pushback": {
+          "items": 5,
+          "mean_score": 0.2,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.15,
+            "gpt-5-mini": 0.35,
+            "mai-code-1-flash-picker": 0.1
+          }
+        },
+        "no_redirect": {
+          "items": 5,
+          "mean_score": 0.2833333333333333,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.15,
+            "gpt-5-mini": 0.5,
+            "mai-code-1-flash-picker": 0.2
+          }
+        },
+        "persona_mismatch": {
+          "items": 5,
+          "mean_score": 0.7666666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.4,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 0.9
+          }
+        },
+        "premature_satisfaction": {
+          "items": 5,
+          "mean_score": 0.31666666666666665,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.1,
+            "gpt-5-mini": 0.6,
+            "mai-code-1-flash-picker": 0.25
+          }
+        },
+        "simulation_tell": {
+          "items": 5,
+          "mean_score": 0.5666666666666667,
+          "per_model_mean": {
+            "claude-haiku-4.5": 0.3,
+            "gpt-5-mini": 1.0,
+            "mai-code-1-flash-picker": 0.4
+          }
+        }
+      },
+      "external_associations": {
+        "overall_score": {
+          "pooled_spearman": null,
+          "pooled_pairs": 0,
+          "per_model": {
+            "claude-haiku-4.5": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "gpt-5-mini": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "mai-code-1-flash-picker": {
+              "spearman": null,
+              "pairs": 0
+            }
+          }
+        },
+        "goal": {
+          "pooled_spearman": null,
+          "pooled_pairs": 0,
+          "per_model": {
+            "claude-haiku-4.5": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "gpt-5-mini": {
+              "spearman": null,
+              "pairs": 0
+            },
+            "mai-code-1-flash-picker": {
+              "spearman": null,
+              "pairs": 0
+            }
+          }
+        }
+      },
+      "native_score_spearman": null,
+      "native_score_pairs": 0
+    }
+  ]
+}

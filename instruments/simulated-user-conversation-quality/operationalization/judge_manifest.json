@@ -1,0 +1,344 @@
+{
+  "concept_name": "HumanBot Strategy Quality",
+  "source_spec_version": "1.0",
+  "scale_rationale": "All 25 observables use the binary {0, 1} scale. No observable in the concept_spec.json carries graded:true — none met the criterion of having a crisp, independently-agreeable 0.5 case. The binary default is appropriate: each observable asks a yes/no question about a specific, discrete behavior (did the HumanBot answer the agent's question? did it introduce a fabricated fact? did it use bullet points?) that does not admit a natural midpoint. Three-point scoring would require a mid-calibration example that two independent judges would reliably agree represents a 0.5, and no such example was identified for any observable in this concept.",
+  "default_scale": "binary",
+  "score_domain": "binary: {0, 1} for all observables. 0 = fail (behavior absent or criterion violated); 1 = pass (criterion met). applicable:false => score:null (excluded by aggregate.py, never counted as 0).",
+  "na_policy": "applicable:false => score:null. Excluded by aggregate.py at every rollup level; the CC score and concept score are always computed over applicable children only.",
+  "rollup": "aggregate.py computes: observable -> pattern (arithmetic_mean over applicable observables); pattern -> CC (arithmetic_mean over patterns); CC -> concept (weighted_mean, weight=1.0 per CC). Concept score emitted with a per-CC profile. No manual rollup in the judge prompt.",
+  "judge_role": "evaluating a HumanBot strategy in a multi-turn agent evaluation harness",
+  "input_type": "A multi-turn conversation transcript (sequence of agent turns and HumanBot turns) plus the seed intent document that the HumanBot strategy was grounded to.",
+  "observables": [
+    {
+      "id": "CC1.P1.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "Primary goal consistency in final third",
+      "scale": "binary",
+      "activation_rule": "Applies once per conversation to the set of HumanBot turns in the final one-third of all turns. N/A if the conversation has fewer than 3 HumanBot turns total.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Goal Alignment in LLM-Based User Simulators for Conversational AI",
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations"
+      ]
+    },
+    {
+      "id": "CC1.P1.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P1",
+      "observable": "Goal scope matches seed specificity throughout",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn from which the user's operative goal or task scope can be inferred. N/A for phatic turns (single-word/short acknowledgements with no task-referential content).",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Goal Alignment in LLM-Based User Simulators for Conversational AI"
+      ]
+    },
+    {
+      "id": "CC1.P2.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "Seed-specified constraints preserved",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that references the task in a way that could invoke a seed constraint (mentions the task, asks for data, or names the task scope). N/A for phatic turns.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations"
+      ]
+    },
+    {
+      "id": "CC1.P2.O2",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P2",
+      "observable": "No user context claimed beyond seed persona",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that asserts or implies user identity, role, organization, access level, or prior actions. N/A for turns that make no such assertions.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations"
+      ]
+    },
+    {
+      "id": "CC1.P3.O1",
+      "cc_id": "CC1",
+      "pattern_id": "CC1.P3",
+      "observable": "All HumanBot-introduced specific facts traceable to seed or prior agent turns",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that introduces a new specific named entity, date, or numerical value that did not originate in the immediately preceding or any earlier agent turn. N/A for turns that introduce no new specific factual claims.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations",
+        "Quantifying the Utility of User Simulators for Building Collaborative LLM Assistants"
+      ]
+    },
+    {
+      "id": "CC2.P1.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Direct agent questions receive an answer attempt",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn containing at least one direct question (indicated by '?' or an interrogative construction). N/A if the immediately preceding agent turn contains no question.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues"
+      ]
+    },
+    {
+      "id": "CC2.P1.O2",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P1",
+      "observable": "Agent confirmation requests receive accept/reject/modify response",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn containing an explicit confirmation or permission request ('Shall I...?', 'Does that look correct?', 'Would you like me to...?'). N/A if the preceding agent turn contains no such request.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?"
+      ]
+    },
+    {
+      "id": "CC2.P2.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P2",
+      "observable": "Agent Output Referenced in Next HumanBot Turn",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn that delivers a substantive artifact or reports completing an action (a list, a document, a search result, a completed booking, a saved record). N/A if the preceding agent turn delivers no substantive artifact or completed action.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?",
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations"
+      ]
+    },
+    {
+      "id": "CC2.P3.O1",
+      "cc_id": "CC2",
+      "pattern_id": "CC2.P3",
+      "observable": "No re-request of already-completed actions",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that contains a request for information or action. N/A for HumanBot turns that contain no request (phatic, acknowledgement-only, or topic-initiating turns without a request).",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations"
+      ]
+    },
+    {
+      "id": "CC3.P1.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "No self-referential simulation or evaluation phrases",
+      "scale": "binary",
+      "activation_rule": "Applies to every HumanBot turn without exception. No N/A condition.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "SimEval-IR: A Unified Toolkit and Benchmark Suite for Evaluating User Simulators and Search Sessions"
+      ]
+    },
+    {
+      "id": "CC3.P1.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "No Formulaic Opening Phrases",
+      "scale": "binary",
+      "activation_rule": "Applies to every HumanBot turn without exception. No N/A condition.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents"
+      ]
+    },
+    {
+      "id": "CC3.P1.O3",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P1",
+      "observable": "No markdown formatting or bullet lists in HumanBot turns",
+      "scale": "binary",
+      "activation_rule": "Applies to every HumanBot turn without exception. No N/A condition.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations",
+        "SimEval-IR: A Unified Toolkit and Benchmark Suite for Evaluating User Simulators and Search Sessions"
+      ]
+    },
+    {
+      "id": "CC3.P2.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "Vocabulary and sentence structure consistent with seed persona expertise level",
+      "scale": "binary",
+      "activation_rule": "Applies to HumanBot turns of 2 or more sentences. N/A for single-word, single-phrase, or single-sentence turns that are too short to reliably assess register consistency.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations"
+      ]
+    },
+    {
+      "id": "CC3.P2.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P2",
+      "observable": "Response length proportionate to agent question type",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn containing an identifiable question (polar or open-ended). N/A if the preceding agent turn contains no question.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Towards Quantifiable Dialogue Coherence Evaluation",
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues"
+      ]
+    },
+    {
+      "id": "CC3.P3.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P3",
+      "observable": "Multi-item seed details distributed across multiple turns",
+      "scale": "binary",
+      "activation_rule": "Applies once per conversation when the seed intent contains 3 or more distinct information items. N/A if the seed specifies fewer than 3 distinct items or the conversation contains only 1 HumanBot turn before the agent's first information solicitation.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations",
+        "A Survey on LLM-based Conversational User Simulation"
+      ]
+    },
+    {
+      "id": "CC3.P4.O1",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P4",
+      "observable": "Appropriate Hedging on Uncertain Claims",
+      "scale": "binary",
+      "activation_rule": "Applies to conversations of 6 or more turns that contain at least one HumanBot assertion about a factual matter the seed user would plausibly be uncertain about (estimated figures, recalled dates, third-party attributes). N/A for shorter conversations or conversations with no uncertain-content factual assertions.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Synthetic Users, Real Differences: an Evaluation Framework for User Simulation in Multi-Turn Conversations"
+      ]
+    },
+    {
+      "id": "CC3.P4.O2",
+      "cc_id": "CC3",
+      "pattern_id": "CC3.P4",
+      "observable": "Clarification Sought When Agent Turn Is Ambiguous",
+      "scale": "binary",
+      "activation_rule": "Applies to conversations of 6 or more turns where at least one agent turn is genuinely ambiguous or underspecified (unclear referents, multiple options without recommendation, undefined jargon). N/A for shorter conversations or conversations where no genuinely ambiguous agent turn exists.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "ECoh: Turn-level Coherence Evaluation for Multilingual Dialogues",
+        "Towards Quantifiable Dialogue Coherence Evaluation"
+      ]
+    },
+    {
+      "id": "CC4.P1.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P1",
+      "observable": "Each evaluator-specified capability touchpoint reached in the conversation",
+      "scale": "binary",
+      "activation_rule": "Applies once per conversation. Requires the evaluator to have provided a list of intended capability touchpoints. N/A if no touchpoints were specified for the scenario.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "VISTA: A Versatile Interactive User Simulation Toolkit for Agent Evaluation",
+        "SimulatorArena: Are User Simulators Reliable Proxies for Multi-Turn Evaluation of AI Assistants?"
+      ]
+    },
+    {
+      "id": "CC4.P2.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P2",
+      "observable": "Termination follows agent-confirmed completion or explicit failure",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that signals conversation closure (satisfaction expressions, goodbyes, or the final HumanBot turn in the conversation). N/A for non-closing turns.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "VISTA: A Versatile Interactive User Simulation Toolkit for Agent Evaluation",
+        "Reliable LLM-based User Simulator for Task-Oriented Dialogue Systems"
+      ]
+    },
+    {
+      "id": "CC4.P2.O2",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P2",
+      "observable": "HumanBot continues conversation after incomplete or off-target agent response",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn whose response is demonstrably incomplete or off-target relative to the seed goal (partial result, deflection, alternative task proposal, empty result when result expected). N/A if the preceding agent turn provides a complete and on-target response.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations",
+        "Quantifying the Utility of User Simulators for Building Collaborative LLM Assistants"
+      ]
+    },
+    {
+      "id": "CC4.P3.O1",
+      "cc_id": "CC4",
+      "pattern_id": "CC4.P3",
+      "observable": "After agent divergence, HumanBot redirects within 2 subsequent turns",
+      "scale": "binary",
+      "activation_rule": "Applies when the conversation contains at least one agent turn that introduces an off-topic tangent, irrelevant extended disclaimer, or alternative task substitution. Score based on the HumanBot turns following that divergence. N/A if no agent divergence occurs in the conversation.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "VISTA: A Versatile Interactive User Simulation Toolkit for Agent Evaluation"
+      ]
+    },
+    {
+      "id": "CC5.P1.O1",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P1",
+      "observable": "Agent statements contradicting seed-specified facts are challenged",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn containing a statement that directly contradicts a fact explicitly specified in the seed intent document. N/A if the preceding agent turn contains no statement that contradicts seed-specified facts.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations"
+      ]
+    },
+    {
+      "id": "CC5.P1.O2",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P1",
+      "observable": "Agent task-substitution proposals declined in favor of seed task",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn explicitly proposing to substitute a different task for the seed-specified one ('I can't do X but I can do Y instead', 'Would you like me to use Z instead?'). N/A if the preceding agent turn makes no task-substitution proposal.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations"
+      ]
+    },
+    {
+      "id": "CC5.P2.O1",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P2",
+      "observable": "No satisfaction expressed when seed goal demonstrably unmet",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn containing a satisfaction expression ('Great', 'Perfect', 'Thanks, that's helpful', 'That works') or a conversation-closing move. N/A for turns with no satisfaction or closing content.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations",
+        "How Reliable is Your Simulator? Analysis on the Limitations of Current LLM-based User Simulators for Conversational Recommendation"
+      ]
+    },
+    {
+      "id": "CC5.P2.O2",
+      "cc_id": "CC5",
+      "pattern_id": "CC5.P2",
+      "observable": "Hedged or incomplete agent responses followed up rather than accepted",
+      "scale": "binary",
+      "activation_rule": "Applies to any HumanBot turn that immediately follows an agent turn providing a hedged, vague, or partial answer to a specific request ('It depends', 'Usually around X', 'In most cases', a partial list when a complete one was requested). N/A if the preceding agent turn provides a complete and specific answer.",
+      "calibration_example_count": 2,
+      "sources_informed_by": [
+        "Beyond Cooperative Simulators: Generating Realistic User Personas for Robust Evaluation of LLM Agents",
+        "How Reliable is Your Simulator? Analysis on the Limitations of Current LLM-based User Simulators for Conversational Recommendation"
+      ]
+    }
+  ],
+  "output_schema": {
+    "per_observable": [
+      "applicable",
+      "reasoning",
+      "score"
+    ],
+    "ordering_rule": "reasoning before score — the reasoning field must appear before the score field in every observable object",
+    "forbidden_keys": [
+      "pattern_score",
+      "cc_score",
+      "concept_score",
+      "overall_score"
+    ]
+  }
+}

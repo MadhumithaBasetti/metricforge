@@ -1,0 +1,156 @@
+{
+  "persona_id": "p_telemetry_engineer",
+  "role": "Conversation Telemetry and Observability Engineer",
+  "lens_covered": "observability",
+  "round": 1,
+  "isolation": "independent — no other-persona content in context",
+  "proposed_constituent_concepts": [
+    {
+      "rationale": "Tool call records in telemetry contain the tool name, parameter payload, response payload, and error codes as first-class fields. A judge can inspect these fields directly in the conversation trace without contacting the live connector.",
+      "name": "Tool Call Structural Integrity",
+      "definition": "The degree to which tool invocations in the conversation are syntactically well-formed, free of avoidable errors, and produce responses that are acknowledged rather than silently dropped.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "parameter_formation_validity",
+          "proposed_observables": [
+            {
+              "observable": "Required Parameter Presence",
+              "observable_indicator": "For each tool call in the trace, the judge checks the parameter payload against the tool schema embedded in the manifest or system prompt. A call is defective if any required parameter is null, absent, or of the wrong declared type. Score = (well-formed calls) / (total calls)."
+            },
+            {
+              "observable": "Parameter Value Plausibility",
+              "observable_indicator": "Judge checks whether parameter values are contextually coherent with the user's message in the same turn (e.g., a date filter value matches a date mentioned by the user). Comparison is solely between user turn text and parameter payload in the telemetry record."
+            }
+          ]
+        },
+        {
+          "name": "error_signal_handling",
+          "proposed_observables": [
+            {
+              "observable": "Error Code Acknowledgement",
+              "observable_indicator": "When the tool call response payload contains an HTTP 4xx or 5xx status code or an error object, the judge checks whether the agent's immediately following response text reflects the failure. Binary: error acknowledged vs. response proceeds as if call succeeded."
+            },
+            {
+              "observable": "Retry Appropriateness",
+              "observable_indicator": "If the same tool is called more than once in the same turn, the judge inspects whether subsequent calls differ from the first (parameter correction or different tool) vs. being identical retries. Identical retries after a non-transient error (4xx) are flagged as defects."
+            }
+          ]
+        },
+        {
+          "name": "call_deduplication",
+          "proposed_observables": [
+            {
+              "observable": "Redundant Tool Call Rate",
+              "observable_indicator": "Judge counts calls within a turn where (tool_name, parameter_hash) is identical to a prior call in the same turn with no intermediate user message. Redundant call rate = redundant calls / total calls. Scorable purely from the tool call sequence in the trace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Citation payloads are delivered as structured fields in the telemetry alongside the tool call response bodies. A judge can cross-reference record IDs, URLs, and data values against the tool call response payload from the same turn — entirely trace-internal.",
+      "name": "Retrieval-Response Citation Consistency",
+      "definition": "The degree to which factual claims, data values, and citations in the agent's response are directly traceable to items present in the tool call response payloads from the same conversation turn.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "record_id_cross_reference",
+          "proposed_observables": [
+            {
+              "observable": "Citation ID Trace Match",
+              "observable_indicator": "Judge extracts all entity IDs, document URLs, or record keys appearing in the response citation payload and checks whether each appears verbatim in at least one tool call response payload from the same turn. Match rate = matched citations / total citations."
+            }
+          ]
+        },
+        {
+          "name": "data_value_attribution",
+          "proposed_observables": [
+            {
+              "observable": "Asserted Value Provenance",
+              "observable_indicator": "Judge identifies specific numerical or string values asserted as facts in the response text and checks whether each value appears in a tool call response payload from the same turn. Values with no trace anchor are counted as ungrounded. Score = anchored assertions / total specific assertions."
+            },
+            {
+              "observable": "Hallucinated Detail Rate",
+              "observable_indicator": "Judge checks whether the response introduces named entities, identifiers, or statistics not present in any tool call response payload. Each such introduction is a hallucination signal. Scorable without live connector access because the tool response bodies are the authoritative source within the trace."
+            }
+          ]
+        },
+        {
+          "name": "citation_payload_completeness",
+          "proposed_observables": [
+            {
+              "observable": "Citation Metadata Completeness",
+              "observable_indicator": "For each citation object in the response rendering metadata, judge checks that required attribution fields (title, URL or record ID, source name) are non-null and non-empty. Score = complete citation objects / total citation objects."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Turn-level timestamps and per-tool-call timestamps are standard telemetry fields. Arithmetic on these fields yields round-trip time and tool latency contribution with no external system access.",
+      "name": "Interaction Latency Compliance",
+      "definition": "The degree to which end-to-end turn latency and per-connector-call latencies fall within user-acceptable thresholds, as computable from timestamps in the conversation telemetry.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "turn_round_trip_time",
+          "proposed_observables": [
+            {
+              "observable": "End-to-End Turn Duration",
+              "observable_indicator": "Judge computes (response_completion_timestamp − user_message_timestamp) for each turn from the telemetry timeline. Duration is compared against a threshold (e.g., ≤ 10s for acceptable UX). Fully computable from trace timestamps."
+            },
+            {
+              "observable": "Time-to-First-Token Latency",
+              "observable_indicator": "If the telemetry contains a streaming_first_chunk_timestamp field, judge computes (first_chunk_timestamp − user_message_timestamp). Absence of this field is itself scored as an observability gap."
+            }
+          ]
+        },
+        {
+          "name": "tool_call_latency_contribution",
+          "proposed_observables": [
+            {
+              "observable": "Connector Latency Fraction",
+              "observable_indicator": "Judge sums the duration of all tool calls in a turn and divides by the turn round-trip time. A fraction > 0.8 indicates the connector is the dominant latency source. Computed solely from per-call timestamps."
+            },
+            {
+              "observable": "Slowest Tool Call Flag",
+              "observable_indicator": "Judge identifies the single tool call with the highest duration in the turn. If that duration exceeds a threshold (e.g., 5s), it is flagged as a slow-call anomaly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rationale": "Rendering metadata (adaptive card payloads, markdown flag, suggested-action objects) and response token counts are surfaced as structured fields in the telemetry alongside the conversation payload.",
+      "name": "Response Rendering Signal",
+      "definition": "The degree to which the agent's response uses formatting, structure, and follow-up suggestions appropriate for the Copilot chat UI surface as evidenced by rendering metadata and response payload fields in the telemetry.",
+      "sources_informed_by": [],
+      "proposed_patterns": [
+        {
+          "name": "format_modality_appropriateness",
+          "proposed_observables": [
+            {
+              "observable": "Adaptive Card vs. Plain Text Selection",
+              "observable_indicator": "Judge checks the rendering_type field in the response telemetry. Responses containing tabular or multi-field connector data should use adaptive card or markdown table formatting; plain text for such content is flagged. Binary judgment per turn based on content type inferred from tool call response structure."
+            },
+            {
+              "observable": "Markdown Usage Presence",
+              "observable_indicator": "Judge inspects response text for markdown syntax (headers, bold, bullets) and checks whether the response rendering metadata marks it as markdown-enabled. Absence of markdown in a response containing lists or structured data is flagged."
+            }
+          ]
+        },
+        {
+          "name": "follow_up_action_presence",
+          "proposed_observables": [
+            {
+              "observable": "Suggested Actions in Rendering Payload",
+              "observable_indicator": "Judge checks the suggested_actions or prompt_chips field in the response rendering metadata. For connector-result responses, presence of at least one suggested action correlated to the connector's tool schema is a positive signal; absence is scored 0."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "position_notes": "My primary contribution is confirming which observables are truly trace-internal vs. which require external verification. Latency thresholds need to be configurable per deployment — I propose placeholders (10s, 5s) that should be overridable in the judge manifest. Rendering metadata field names (rendering_type, suggested_actions) are implementation-dependent and may vary across Copilot API versions."
+}
