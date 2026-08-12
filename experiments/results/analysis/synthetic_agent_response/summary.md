@@ -4,6 +4,6 @@ Reliability is inter-model agreement across the configured fixed model raters.
 
 | Scenario | Source | Dataset | Condition | Items | Raters | Parse rate | Mean | Alpha | Coverage | Synthetic target accuracy |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| agent_response | synthetic | metricforge_synthetic_agent_response_v1 | geval | 50 | 3 | 1.000 | 0.673 | 0.791 | - | - |
-| agent_response | synthetic | metricforge_synthetic_agent_response_v1 | metricforge | 50 | 3 | 0.980 | 0.799 | 0.966 | 0.860 | 0.861 |
-| agent_response | synthetic | metricforge_synthetic_agent_response_v1 | naive | 50 | 3 | 0.947 | 0.468 | 0.689 | - | - |
+| agent_response | synthetic | metricforge_synthetic_agent_response_v1 | geval | 200 | 3 | 1.000 | 0.680 | 0.835 | - | - |
+| agent_response | synthetic | metricforge_synthetic_agent_response_v1 | metricforge | 200 | 3 | 0.960 | 0.800 | 0.968 | 0.861 | 0.879 |
+| agent_response | synthetic | metricforge_synthetic_agent_response_v1 | naive | 200 | 3 | 0.977 | 0.472 | 0.728 | - | - |

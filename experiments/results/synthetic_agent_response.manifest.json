@@ -2,9 +2,9 @@
   "output_file": "synthetic_agent_response.jsonl",
   "prompt_set": "agent-response-quality-v1",
   "prompt_set_sha256": "91915c77a37ca9449bf3d35d063a74f12ad4c209f9f620f786ef7f4da054e996",
-  "dataset_sha256": "21cd546778b0ab27efe373db1711e7b7d843cd1bf0f8d3e98f6a10ae322e889c",
+  "dataset_sha256": "23d73eca0162fb1cccb2a143b9736da05afc588f646120d7e64cd711e47fc7d5",
   "scenario": "agent_response",
-  "items": 50,
+  "items": 200,
   "conditions": [
     "naive",
     "geval",
@@ -16,9 +16,9 @@
     "mai-code-1-flash-picker"
   ],
   "raters": 3,
-  "planned_requests": 450,
-  "executed_requests": 450,
-  "resumed_requests": 0,
+  "planned_requests": 1800,
+  "executed_requests": 4,
+  "resumed_requests": 1796,
   "model_matches": [
     "claude-haiku-4.5",
     "gpt-5-mini",
@@ -45,6 +45,10 @@
     {
       "id": "claude-haiku-4.5",
       "name": "Claude Haiku 4.5"
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5"
     },
     {
       "id": "claude-opus-4.8",
@@ -91,28 +95,24 @@
       "name": "GPT-5 mini"
     },
     {
+      "id": "mai-code-1-flash-picker",
+      "name": "MAI-Code-1-Flash"
+    },
+    {
       "id": "gemini-3.1-pro-preview",
       "name": "Gemini 3.1 Pro"
-    },
-    {
-      "id": "gemini-3.5-flash",
-      "name": "Gemini 3.5 Flash"
-    },
-    {
-      "id": "claude-opus-5",
-      "name": "Claude Opus 5"
     },
     {
       "id": "gemini-3.6-flash",
       "name": "Gemini 3.6 Flash"
     },
     {
-      "id": "grok-4.5",
-      "name": "Grok 4.5"
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash"
     },
     {
-      "id": "mai-code-1-flash-picker",
-      "name": "MAI-Code-1-Flash"
+      "id": "grok-4.5",
+      "name": "Grok 4.5"
     }
   ],
   "replicate_design": "one_fixed_call_per_model",

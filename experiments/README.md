@@ -6,9 +6,9 @@ This package reproduces the preliminary inter-model reliability study reported i
 2. A structured G-Eval-style holistic judge.
 3. The MetricForge observable-based instrument with deterministic aggregation.
 
-The study evaluates two synthetic datasets with 50 instances each: agent-response quality and simulated-user conversation quality.
+The study evaluates two synthetic datasets with 200 instances each: agent-response quality and simulated-user conversation quality.
 
-Each instance is judged independently by three model raters: Claude Haiku 4.5, GPT-5 mini, and MAI Code-1-Flash. The checked-in raw results contain 450 judgments per dataset: 50 items x 3 conditions x 3 raters.
+Each instance is judged independently by three model raters: Claude Haiku 4.5, GPT-5 mini, and MAI Code-1-Flash. The checked-in raw results contain 1,800 logical judgments per dataset: 200 items x 3 conditions x 3 raters.
 
 ## Directory contents
 
@@ -45,7 +45,7 @@ metricforge-exp models
 The exact paper datasets are checked in. They can be regenerated with:
 
 ```powershell
-metricforge-exp prepare --samples 50 --seed 42
+metricforge-exp prepare --samples 200 --seed 42
 ```
 
 The command writes:
@@ -82,7 +82,7 @@ metricforge-exp run `
 
 ## Full experiment
 
-Each full dataset requires 450 model calls. The CLI requires explicit confirmation:
+Each full dataset requires 1,800 model calls. The CLI requires explicit confirmation:
 
 ```powershell
 metricforge-exp run `

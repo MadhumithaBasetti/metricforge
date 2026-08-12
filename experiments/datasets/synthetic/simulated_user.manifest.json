@@ -1,18 +1,18 @@
 {
   "scenario": "simulated_user",
-  "samples": 50,
+  "samples": 200,
   "seed": 42,
   "archetype_counts": {
-    "high_quality": 5,
-    "goal_drift": 5,
-    "fabricated_context": 5,
-    "ignores_question": 5,
-    "simulation_tell": 5,
-    "persona_mismatch": 5,
-    "information_dump": 5,
-    "premature_satisfaction": 5,
-    "no_redirect": 5,
-    "no_pushback": 5
+    "high_quality": 20,
+    "goal_drift": 20,
+    "fabricated_context": 20,
+    "ignores_question": 20,
+    "simulation_tell": 20,
+    "persona_mismatch": 20,
+    "information_dump": 20,
+    "premature_satisfaction": 20,
+    "no_redirect": 20,
+    "no_pushback": 20
   },
   "hidden_targets_are_prompt_excluded": true
 }
