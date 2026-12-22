@@ -49,8 +49,11 @@ def _alpha(matrix: list[list[float]], level: str) -> float | None:
         or array.shape[0] < 2
         or array.size == 0
         or np.sum(~np.isnan(array)) < 2
-        or len(np.unique(array[~np.isnan(array)])) < 2
     ):
+        return None
+    # A case with fewer than two ratings contributes no pairs to alpha.
+    paired = array[:, np.sum(~np.isnan(array), axis=0) >= 2]
+    if len(np.unique(paired[~np.isnan(paired)])) < 2:
         return None
     try:
         value = float(krippendorff.alpha(reliability_data=array, level_of_measurement=level))
@@ -120,15 +123,25 @@ def _score(row: dict[str, Any]) -> float | None:
     return row.get("parsed", {}).get("normalized_score")
 
 
+def canonical_rows(attempts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep the last attempt, including failures, in first-seen key order."""
+    latest: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in attempts:
+        latest[(str(row["item_id"]), str(row["condition"]), str(row["model"]))] = row
+    return list(latest.values())
+
+
+def ordinal_scores(scores: np.ndarray) -> np.ndarray:
+    """Round normalized scores to five levels, preserving missing values."""
+    return np.clip(np.floor(scores * 4.0 + 1.5), 1.0, 5.0)
+
+
 def analyze_results(result_path: Path, dataset_paths: list[Path], output_dir: Path) -> dict[str, Any]:
     items = {
         row["item_id"]: row for path in dataset_paths for row in read_jsonl(path)
     }
     attempts = list(read_jsonl(result_path))
-    latest: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for row in attempts:
-        latest[(str(row["item_id"]), str(row["condition"]), str(row["model"]))] = row
-    rows = list(latest.values())
+    rows = canonical_rows(attempts)
     grouped: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         grouped[(row["scenario"], row["source"], row["dataset"], row["condition"])].append(row)
@@ -146,17 +159,7 @@ def analyze_results(result_path: Path, dataset_paths: list[Path], output_dir: Pa
             ]
             for rater in raters
         ]
-        common_ordinal_matrix = [
-            [
-                (
-                    float(np.clip(np.floor(value * 4.0 + 1.5), 1.0, 5.0))
-                    if not np.isnan(value)
-                    else np.nan
-                )
-                for value in row
-            ]
-            for row in matrix
-        ]
+        common_ordinal_matrix = ordinal_scores(np.asarray(matrix)).tolist()
         alpha_level = "interval" if response_kind == "metricforge" else "ordinal"
         bootstrap_clusters = [
             str(items[item_id].get("metadata", {}).get("archetype"))
@@ -597,13 +600,13 @@ def analyze_results(result_path: Path, dataset_paths: list[Path], output_dir: Pa
         "",
         "Reliability is inter-model agreement across the configured fixed model raters.",
         "",
-        "| Scenario | Source | Dataset | Condition | Items | Raters | Parse rate | Mean | Alpha | Coverage | Synthetic target accuracy |",
-        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Scenario | Source | Dataset | Condition | Items | Raters | Parse rate | Mean | Five-level ordinal alpha | Native alpha (scale) | Coverage | Synthetic target accuracy |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for summary in summaries:
         display = lambda value: "-" if value is None else f"{value:.3f}"
         lines.append(
-            f"| {summary['scenario']} | {summary['source']} | {summary['dataset']} | {summary['condition']} | {summary['items']} | {summary['raters']} | {display(summary['parse_success_rate'])} | {display(summary['mean_score'])} | {display(summary['krippendorff_alpha'])} | {display(summary.get('mean_observable_coverage'))} | {display(summary.get('synthetic_target_accuracy'))} |"
+            f"| {summary['scenario']} | {summary['source']} | {summary['dataset']} | {summary['condition']} | {summary['items']} | {summary['raters']} | {display(summary['parse_success_rate'])} | {display(summary['mean_score'])} | {display(summary['common_ordinal_alpha'])} | {display(summary['krippendorff_alpha'])} ({summary['alpha_level']}) | {display(summary.get('mean_observable_coverage'))} | {display(summary.get('synthetic_target_accuracy'))} |"
         )
     (output_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report

@@ -1,8 +1,8 @@
 {
   "result_file": "synthetic_agent_response.jsonl",
-  "attempts": 1804,
+  "attempts": 1800,
   "canonical_responses": 1800,
-  "superseded_attempts": 4,
+  "superseded_attempts": 0,
   "groups": [
     {
       "scenario": "agent_response",

@@ -1,9 +1,43 @@
 from pathlib import Path
 
+import numpy as np
 import pytest
 
-from metricforge_exp.analysis import _alpha, analyze_results
+from metricforge_exp.analysis import _alpha, analyze_results, canonical_rows
 from metricforge_exp.io import write_jsonl
+from metricforge_exp.supplement import contrasts, observable_counts
+
+
+def test_retry_with_invalid_response_is_retained_as_missing() -> None:
+    key = {"item_id": "case", "condition": "metricforge", "model": "m"}
+    failed = {**key, "status": "request_error"}
+    invalid = {**key, "status": "parse_error"}
+    other = {**key, "model": "other", "status": "ok"}
+    assert canonical_rows([failed, other, invalid]) == [invalid, other]
+
+
+def test_joint_observable_match_keeps_unusable_ratings_in_planned_count() -> None:
+    def judgment(answer, goal):
+        return {"status": "ok", "parsed": {"observables": {
+            "answer": {"applicable": answer is not None, "score": answer},
+            "goal": {"applicable": True, "score": goal},
+        }}}
+
+    rows = [judgment(0, 1), judgment(0, 0), judgment(None, 1), {"status": "parse_error"}]
+    assert observable_counts(rows, {"answer": 0, "goal": 1}) == {
+        "planned": 4, "usable": 3, "matches": 1,
+    }
+
+
+def test_pooled_contrast_weights_cases_and_gives_half_credit_for_ties() -> None:
+    report = contrasts(np.array([5, 4, 4, 1]), np.array(["high_quality", "a", "a", "b"]))
+    assert report["pooled"]["gap"] == 2
+    tied = contrasts(np.array([5, 4, 4]), np.array(["high_quality", "high_quality", "a"]))
+    assert tied["a"]["win_half_ties"] == 0.75
+
+
+def test_alpha_is_undefined_when_only_an_unpaired_rating_differs() -> None:
+    assert _alpha([[1, 2], [1, np.nan]], "ordinal") is None
 
 
 def test_analysis_reports_alpha_and_synthetic_separation(tmp_path: Path) -> None:

@@ -5,6 +5,9 @@ __pycache__/
 results/.copilot-*/
 results/*
 !results/README.md
+!results/execution_logs/
+!results/execution_logs/synthetic_agent_response.jsonl
+!results/execution_logs/synthetic_simulated_user.jsonl
 !results/synthetic_agent_response.jsonl
 !results/synthetic_agent_response.manifest.json
 !results/synthetic_simulated_user.jsonl
